@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a reproducible seven-frame SR18-style LiDAR sample. Orbit, replay, and download a binary PCD frame in your browser.">
+<title>SR18 Studio · Point cloud demo</title>
+<style>
+  :root { color-scheme:dark; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0b1419; color:#e8f3f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  main { margin:auto; max-width:1100px; padding:34px clamp(16px,4vw,44px) 42px; }
+  header,.bar,footer { display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; }
+  header { justify-content:space-between; margin-bottom:22px; }
+  h1 { margin:0; font-size:clamp(2rem,6vw,3.25rem); line-height:1.1; letter-spacing:-.04em; }
+  p { margin:.35rem 0 0; color:#abc2c9; }
+  a { color:#8ce9d5; }
+  figure { margin:0; border:1px solid #31484f; border-radius:18px; overflow:hidden; background:#0e1e27; }
+  canvas { display:block; width:100%; height:clamp(250px,55vh,540px); touch-action:none; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  figcaption { padding:10px 14px; color:#abc2c9; border-top:1px solid #31484f; font-size:.9rem; }
+  .bar { margin-top:15px; }
+  button,select { border:1px solid #466469; border-radius:8px; padding:7px 11px; background:#142831; color:#e8f3f5; font:inherit; }
+  button { cursor:pointer; }
+  #play { min-width:68px; color:#0b2824; background:#8ce9d5; border-color:#8ce9d5; font-weight:650; }
+  label { display:flex; align-items:center; gap:8px; }
+  .scrub { flex:1 1 220px; }
+  input[type=range] { flex:1; min-width:70px; accent-color:#8ce9d5; }
+  output { color:#8ce9d5; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  :focus-visible { outline:2px solid #e1faf4; outline-offset:3px; }
+  footer { margin-top:24px; font-size:.9rem; }
+</style>
+<main>
+  <header><div><h1>SR18 Studio</h1><p>Explore a seven-frame synthetic LiDAR sequence.</p></div>
+    <a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
+  </header>
+  <figure>
+    <canvas id="cloud" tabindex="0" aria-label="3D point cloud. Drag or use arrow keys to orbit."></canvas>
+    <figcaption>Drag or use the arrow keys to orbit. Each frame has 10,800 points from the sample generator.</figcaption>
+  </figure>
+  <div class="bar">
+    <button id="play" type="button">Play</button>
+    <label class="scrub">Frame <input id="seek" type="range" min="1" max="7" step="1" value="1" aria-label="Frame"></label>
+    <output id="status" for="seek">1 / 7 · 0.0 s</output>
+    <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <button id="reset" type="button">Reset view</button>
+    <button id="download" type="button">Download frame (PCD)</button>
+  </div>
+  <noscript><p>Enable JavaScript to explore the point cloud.</p></noscript>
+  <footer>
+    <a href="https://github.com/makephysical-netizen/sr18-studio#reproduce-the-sample">Generate all seven frames</a>
+    <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/COMPATIBILITY.md">Windows Viewer results</a>
+    <a href="https://github.com/makephysical-netizen/sr18-studio/issues">Share feedback</a>
+  </footer>
+</main>
+<script>
+const offsets = [0, 1.2, 3.2, 4.4, 6.4, 7.6, 9.6];
+const channels = 18;
+const columns = 600;
+const pointCount = channels * columns;
+const colors = Array.from({length: channels}, (_, channel) => {
+  const fraction = channel / (channels - 1);
+  return `rgb(${60 + 61 * fraction} ${115 + 113 * fraction} ${227 - 47 * fraction})`;
+});
+
+function forEachPoint(frame, visit) {
+  for (let column = 0; column < columns; column++) {
+    const angle = 2 * Math.PI * column / columns;
+    const pointTime = 1000 + offsets[frame] + column / 5000;
+    const z = 0.25 * Math.sin(3 * angle + frame * 0.4);
+    for (let channel = 0; channel < channels; channel++) {
+      const radius = 1.5 + channel * 0.04;
+      visit(radius * Math.cos(angle), radius * Math.sin(angle), z + channel * 0.02,
+        (column + 11 * channel) % 256, pointTime, channel);
+    }
+  }
+}
+
+function makePCD(frame) {
+  const header = new TextEncoder().encode([
+    '# .PCD v0.7', 'VERSION 0.7', 'FIELDS x y z intensity timestamp channel contamination',
+    'SIZE 4 4 4 4 8 1 1', 'TYPE F F F F F U U', 'COUNT 1 1 1 1 1 1 1',
+    `WIDTH ${pointCount}`, 'HEIGHT 1', 'VIEWPOINT 0 0 0 1 0 0 0',
+    `POINTS ${pointCount}`, 'DATA binary', ''
+  ].join('\n'));
+  const points = new DataView(new ArrayBuffer(pointCount * 26));
+  let offset = 0;
+  forEachPoint(frame, (x, y, z, intensity, time, channel) => {
+    points.setFloat32(offset, x, true);
+    points.setFloat32(offset + 4, y, true);
+    points.setFloat32(offset + 8, z, true);
+    points.setFloat32(offset + 12, intensity, true);
+    points.setFloat64(offset + 16, time, true);
+    points.setUint8(offset + 24, channel);
+    offset += 26;
+  });
+  return new Blob([header, points.buffer], {type: 'application/octet-stream'});
+}
+
+const canvas = document.querySelector('#cloud');
+const ctx = canvas.getContext('2d');
+const play = document.querySelector('#play');
+const seek = document.querySelector('#seek');
+const status = document.querySelector('#status');
+const speed = document.querySelector('#speed');
+let frame = 0;
+let sampleTime = 0;
+let lastTick = null;
+let animation = 0;
+let azimuth = -0.7;
+let elevation = 0.58;
+let drag = null;
+
+function draw() {
+  const {width, height} = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const pixelWidth = Math.round(width * pixelRatio);
+  const pixelHeight = Math.round(height * pixelRatio);
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const scale = Math.min(width * 0.19, height * 0.195);
+  const horizontalCos = Math.cos(azimuth), horizontalSin = Math.sin(azimuth);
+  const verticalCos = Math.cos(elevation), verticalSin = Math.sin(elevation);
+  const project = (x, y, z) => {
+    const lateral = x * horizontalCos + y * horizontalSin;
+    const depth = y * horizontalCos - x * horizontalSin;
+    const zoom = scale / (1 - (depth * verticalCos + z * verticalSin) * 0.09);
+    return [width / 2 + lateral * zoom, height / 2 - (z * verticalCos - depth * verticalSin) * zoom];
+  };
+  ctx.strokeStyle = '#29404a';
+  ctx.beginPath();
+  for (let mark = -2; mark <= 2; mark += 0.5) {
+    ctx.moveTo(...project(-2, mark, -0.35));
+    ctx.lineTo(...project(2, mark, -0.35));
+    ctx.moveTo(...project(mark, -2, -0.35));
+    ctx.lineTo(...project(mark, 2, -0.35));
+  }
+  ctx.stroke();
+  const size = Math.max(1, Math.min(width / 540, 2));
+  forEachPoint(frame, (x, y, z, _intensity, _time, channel) => {
+    const [screenX, screenY] = project(x, y, z);
+    ctx.fillStyle = colors[channel];
+    ctx.fillRect(screenX, screenY, size, size);
+  });
+}
+
+function showFrame(index) {
+  frame = index;
+  seek.value = index + 1;
+  status.value = `${index + 1} / ${offsets.length} · ${offsets[index].toFixed(1)} s`;
+  draw();
+}
+
+function pause() {
+  cancelAnimationFrame(animation);
+  animation = 0;
+  lastTick = null;
+  play.textContent = 'Play';
+}
+
+function tick(now) {
+  if (lastTick !== null) sampleTime += (now - lastTick) / 1000 * Number(speed.value);
+  lastTick = now;
+  const index = offsets.findLastIndex(offset => offset <= sampleTime);
+  if (index !== frame) showFrame(index);
+  if (index === offsets.length - 1) pause();
+  else animation = requestAnimationFrame(tick);
+}
+
+play.addEventListener('click', () => {
+  if (animation) { pause(); return; }
+  if (frame === offsets.length - 1) { sampleTime = 0; showFrame(0); }
+  play.textContent = 'Pause';
+  animation = requestAnimationFrame(tick);
+});
+seek.addEventListener('input', () => {
+  pause();
+  const index = Number(seek.value) - 1;
+  sampleTime = offsets[index];
+  showFrame(index);
+});
+
+function orbit(dx, dy) {
+  azimuth += dx;
+  elevation = Math.max(-1.45, Math.min(1.45, elevation + dy));
+  draw();
+}
+canvas.addEventListener('pointerdown', event => {
+  if (drag || event.button !== 0) return;
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  orbit((event.clientX - drag.x) * 0.009, (event.clientY - drag.y) * 0.009);
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+});
+canvas.addEventListener('lostpointercapture', () => { drag = null; });
+canvas.addEventListener('keydown', event => {
+  const directions = {ArrowLeft:[-0.12,0], ArrowRight:[0.12,0], ArrowUp:[0,-0.12], ArrowDown:[0,0.12]};
+  if (!(event.key in directions)) return;
+  event.preventDefault();
+  orbit(...directions[event.key]);
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  azimuth = -0.7;
+  elevation = 0.58;
+  draw();
+});
+document.querySelector('#download').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(makePCD(frame));
+  link.download = `sr18-synthetic-frame-${frame + 1}.pcd`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+new ResizeObserver(draw).observe(canvas);
+showFrame(0);
+</script>
+</html>
