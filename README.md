@@ -1,18 +1,24 @@
 # SR18 Studio
 
-SR18 Studio is my independent hobby project for exploring the Benewake SR18 on macOS. I use the Benewake SR18 SDK to receive sensor data, view 3D point clouds, replay recordings, and export point data.
+SR18 Studio is my personal project for exploring Benewake SR18 LiDAR scans on an Apple silicon Mac. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV.
 
-Here I share setup notes, what I tested, and a synthetic playback sample you can generate with Python alone. The Studio steps use a local macOS review build. See [Benewake SR18](https://github.com/BenewakeTechnology/SR18) for the sensor specification and upstream SDK resources.
+**[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
-## First point cloud
+The macOS app is currently a local preview. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
 
-Python 3.9 or later can create the sample without a sensor or any Python package dependencies.
+## Reproduce the sample
+
+With Python 3.9 or later, clone the repository and generate the same data shown in the browser demo. The script uses the Python standard library.
 
 ```sh
+git clone https://github.com/makephysical-netizen/sr18-studio.git
+cd sr18-studio
 python3 examples/make_pcd_timing_sample.py timing-sample
 ```
 
-The command prints the frame and point counts and creates seven `.pcd` files plus `frame-times.txt` in the new folder. Use a new folder name for another run.
+Expect seven binary `.pcd` files with 10,800 points per frame and a `frame-times.txt` timing manifest. Use a fresh output directory to run it again.
+
+## Test in the macOS preview
 
 In SR18 Studio 1.6.4 on an Apple silicon Mac, choose **Open RAW / PCD…**, select the `timing-sample` folder itself, and click **Open**. The app should show **7** frames and **10,800** points in the current frame. Drag to orbit the cloud. Use **Next** to step or press **Play** to reach **7 / 7**. Enable **Loop** to return to frame 1 after frame 7. Use the same picker for an individual RAW or PCD file.
 
@@ -30,7 +36,7 @@ Click the globe **Language** button beside **Diagnostics**. The menu lists 22 la
 
 ## Connect a sensor
 
-On an Apple silicon Mac with SR18 Studio installed, connect the SR18 data adapter, select it under **Data RX**, keep **Listen only · no commands** selected, and choose **Connect and Listen**. Select **Diagnostics** if the adapter appears but no points or telemetry arrive. Recordings describe the data received by the app.
+On an Apple silicon Mac with the Studio preview installed, connect the SR18 data adapter, select it under **Data RX**, keep **Listen only · no commands** selected, and choose **Connect and Listen**. Select **Diagnostics** if the adapter appears but no points or telemetry arrive. For hardware and SDK resources, see [Benewake SR18](https://github.com/BenewakeTechnology/SR18).
 
 ## Compatibility
 
@@ -38,4 +44,4 @@ Two-way RAW and PCD exchange was verified with Studio 1.6.2 and SR18_LIDAR_VIEW 
 
 ## Share a result
 
-If you try the sample or your own SR18, you can share what happened in an issue. Include the Studio and macOS versions, input type, and steps to reproduce. Diagnostic excerpts are helpful after removing local paths, device identifiers, and any capture details you wish to keep private.
+If you run into a problem or want support for a specific setup, [open an issue](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose). Include the browser or Studio version, OS, input type, and the steps you tried. Remove local paths, device identifiers, and private capture details before sharing diagnostics.
