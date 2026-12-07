@@ -1,0 +1,32 @@
+name: SR18 Studio bug report
+description: Report an installation, connection, playback, or export problem
+title: "[Bug] "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Studio version, macOS version, and Mac model
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input source
+      options:
+        - Synthetic timing sample
+        - Live SR18
+        - RAW recording
+        - PCD file or sequence
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps, expected result, and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional diagnostics
+      description: Remove local paths, device identifiers, and private capture details before sharing.
