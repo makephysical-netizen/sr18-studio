@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+timing-sample/
+*.pcd
+*.raw
+*.dll
+*.lib
+*.dylib
+*.app/
+*.zip
