@@ -6,6 +6,18 @@ SR18 Studio is my personal project for exploring Benewake SR18 LiDAR scans on an
 
 The macOS app is currently a local preview. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
 
+## Read a point cloud in Python
+
+**[Download the developer sample ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-sample-v0.1.0/SR18_Developer_Sample_0.1.0.zip)** with seven synthetic PCD frames, a Python reader, a data dictionary and checksums. Extract it and open a terminal in the extracted folder. With Python 3.9 or later, run:
+
+```sh
+python3 read_pcd.py sample/12_00_00_000.pcd
+```
+
+Expect 10,800 points across 18 channels. Add `--channel 7` to select 600 points.
+
+The sample's Python reader and [generator](examples/make_pcd_timing_sample.py) are licensed under [MIT](https://opensource.org/license/mit). The seven original synthetic PCD files and their timing manifest are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribute the data to makephysical-netizen, link to the [source release](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-sample-v0.1.0) and license, and indicate changes. The ZIP contains both notices. These terms cover the listed sample files. The macOS app, Benewake SDK, logos and hardware recordings are outside their scope.
+
 ## Reproduce the sample
 
 With Python 3.9 or later, clone the repository and generate the same data shown in the browser demo. The script uses the Python standard library.
