@@ -1,11 +1,11 @@
 name: SR18 Studio bug report
-description: Report an installation, connection, playback, or export problem
+description: Report a browser demo, installation, connection, playback, or export problem
 title: "[Bug] "
 body:
   - type: input
     id: versions
     attributes:
-      label: Studio version, macOS version, and Mac model
+      label: Browser and OS, or Studio version, macOS version, and Mac model
     validations:
       required: true
   - type: dropdown
@@ -13,6 +13,7 @@ body:
     attributes:
       label: Input source
       options:
+        - Browser demo
         - Synthetic timing sample
         - Live SR18
         - RAW recording
