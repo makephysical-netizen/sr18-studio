@@ -6,6 +6,12 @@ SR18 Studio is my personal project for exploring Benewake SR18 LiDAR scans on an
 
 The macOS app is currently a local preview. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
 
+## SR18 Studio Developer Kit 0.1.0
+
+[Download the Developer Kit (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-kit-v0.1.0/SR18_Studio_Developer_Kit_0.1.0.zip) · [Release notes and checksum](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0)
+
+Try the Python CLI and ROS 2 Jazzy playback with the included synthetic scans. The ZIP includes a local wheel, Python and ROS 2 examples, and the Web App source. Open `Quick-Start.html` inside the extracted ZIP. Live USB capture requires a separately obtained compatible SDK. Kit code uses MIT and the synthetic data uses CC BY 4.0.
+
 ## Read a point cloud in Python
 
 **[Download the developer sample ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-sample-v0.1.0/SR18_Developer_Sample_0.1.0.zip)** with seven synthetic PCD frames, a Python reader, a data dictionary and checksums. Extract it and open a terminal in the extracted folder. With Python 3.9 or later, run:
