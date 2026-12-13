@@ -6,11 +6,30 @@ SR18 Studio is my personal project for exploring Benewake SR18 LiDAR scans on an
 
 The macOS app is currently a local preview. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
 
+## Measure a region in a point cloud
+
+[Download SR18 PCD Region 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip) · [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip.sha256) · [Release notes](https://github.com/makephysical-netizen/sr18-studio/releases/tag/pcd-region-v0.1.0)
+
+**How close is the nearest point inside a box?** Extract the ZIP and open `Measure.html`. Drag a box in the top and side views. On the included synthetic frame, the default box contains **847 returns**. The closest one is **1.5 m** from the file origin. Switch between the 4-field Web PCD and the 7-field Viewer-style PCD to check that both give the same answer.
+
+Try it with a binary PCD from your own SR18. The tool runs locally. No sensor, account or app installation is needed. An empty box means the distance is unknown.
+
+For Python 3.9+, run these commands from the extracted folder to check the files and move the crop box to +Y.
+
+```sh
+python3 -ISB verify.py
+python3 -ISB region.py samples/4-field.pcd --box -0.5 0.5 0.5 2.5 -0.1 0.4
+```
+
+Expect 572 returns and 1.62268 m. The ZIP includes an optional offline wheel, expected JSON and a guide in English and Chinese. Tools and original text use MIT. The synthetic data and sample results use CC BY 4.0. See `NOTICE.txt` for credit and changes.
+
+**中文**　解压后打开 `README.html` 看中文指南，或直接打开 `Measure.html` 拖框测距。中文自检用 `python3 -ISB verify.py --lang zh`。空区代表距离未知。
+
 ## SR18 Studio Developer Kit 0.1.0
 
 [Download the Developer Kit (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-kit-v0.1.0/SR18_Studio_Developer_Kit_0.1.0.zip) · [Release notes and checksum](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0)
 
-Try the Python CLI and ROS 2 Jazzy playback with the included synthetic scans. The ZIP includes a local wheel, Python and ROS 2 examples, and the Web App source. Open `Quick-Start.html` inside the extracted ZIP. Live USB capture requires a separately obtained compatible SDK. Kit code uses MIT and the synthetic data uses CC BY 4.0.
+Try the Python CLI and ROS 2 Jazzy (ROS2) playback with the included synthetic MCAP recording. The ZIP includes a local wheel, Python and ROS 2 examples, and the Web App source. Open `Quick-Start.html` inside the extracted ZIP. Live USB capture requires a separately obtained compatible SDK. Kit code uses MIT and the synthetic data uses CC BY 4.0.
 
 ## Read a point cloud in Python
 
