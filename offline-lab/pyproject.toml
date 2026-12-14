@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sr18-offline-lab"
+version = "0.1.0"
+description = "Offline LiDAR exercises for anonymous zone counts, point cloud exchange and synthetic reference checks"
+authors = [{name = "makephysical-netizen"}]
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE.txt"]
+dependencies = []
+keywords = ["lidar", "sr18", "point-cloud", "pcd", "mcap", "ros2", "gazebo", "cvat", "geopackage"]
+
+[project.urls]
+Guide = "https://makephysical-netizen.github.io/sr18-studio/offline-lab.html"
+Source = "https://github.com/makephysical-netizen/sr18-studio/tree/offline-lab-v0.1.0/offline-lab"
+Issues = "https://github.com/makephysical-netizen/sr18-studio/issues"
+
+[project.scripts]
+sr18-lab = "sr18_lab.cli:main"
+
+[tool.setuptools]
+packages = ["sr18_lab"]
+
+[tool.setuptools.package-data]
+sr18_lab = ["samples/*.csv"]
