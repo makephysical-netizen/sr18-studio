@@ -2,6 +2,21 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+## Count zone visits and run sensor-free LiDAR exercises
+
+- [Browser demo for entry, exit, dwell and uncertain intervals](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)
+- [Offline Lab 0.1.0 ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip)
+- [Pure Python wheel](https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl)
+- [Source, examples and tests](https://github.com/makephysical-netizen/sr18-studio/tree/main/offline-lab)
+- [Jazzy MCAP playback, Gazebo Harmonic and Nav2](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#ros)
+- [LAS, PLY, CloudCompare, PDAL, QGIS, GeoPackage and M3C2](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#survey)
+- [Trajectory scoring, KISS-ICP comparison and CVAT cuboids](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#learning)
+- [Fixed-view PCD sequence to anonymous tracks and zone counts](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence)
+- [IMU delay, camera projection and repeated observations](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#evidence)
+- [Known limits and verification](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#verification)
+
+Use python3 -m sr18_lab demo my-run from the extracted root with Python 3.9 or newer. The zone tool requires tracks that already have anonymous IDs. The ROS, simulator and desktop examples use separate external tools. The public fixtures are synthetic. They do not validate a physical mode, calibration or application.
+
 ## Test LiDAR mounting height, a low obstacle or a chassis blind spot
 
 - [Interactive SR18 Mount Planner](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)

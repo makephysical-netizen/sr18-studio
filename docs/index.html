@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Test LiDAR mounting height and blind spots, try a seven-frame SR18 sample, convert MCAP to PCD and CSV, measure a PCD region, or check RAW and ROS 2 MCAP files locally for IMU gaps and missing angles.">
+<meta name="description" content="Explore SR18 point clouds, try zone counts and ROS 2 Jazzy exercises, test LiDAR placement, convert MCAP to PCD and CSV or inspect RAW and IMU timing.">
 <title>SR18 Studio · 3D LiDAR demo, MCAP to PCD and CSV, capture checks</title>
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/">
 <meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/">
@@ -36,6 +36,7 @@
 </style>
 <main>
   <header><div><h1>SR18 Studio</h1><p>Explore a seven-frame synthetic LiDAR sequence.</p></div>
+    <a href="offline-lab.html">Offline Lab</a>
     <a href="mount-planner.html">Mounting &amp; blind spots</a>
     <a href="point-cloud-roundtrip.html">MCAP to PCD and CSV</a> <a href="quality.html">Check a recording</a>
     <a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
@@ -53,6 +54,11 @@
     <button id="download" type="button">Download frame (PCD)</button>
   </div>
   <noscript><p>Enable JavaScript to explore the point cloud.</p></noscript>
+  <section aria-labelledby="lab-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
+    <h2 id="lab-title" style="font-size:1.05rem;margin:0">Did the track cross the zone?</h2>
+    <p><a href="offline-lab.html">Replay eight anonymous tracks</a> and export visits, dwell and gaps. Have PCD files instead? <a href="offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence">Build tracks from a fixed sensor</a>. Use the full lab for ROS 2 Jazzy, Gazebo, CVAT, PCD to LAS and QGIS exercises. No sensor needed.</p>
+    <p><a id="download-lab" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Download the full lab (ZIP)</a> · <a id="download-lab-wheel" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl">Python wheel</a> · <a href="offline-lab-guide.html">Guides and test results</a></p>
+  </section>
   <section aria-labelledby="mount-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
     <h2 id="mount-title" style="font-size:1.05rem;margin:0">Can your LiDAR see a low box?</h2>
     <p>Move the box, tilt the mount or add a post in the <a href="mount-planner.html">interactive 360° planner</a>. Select <strong>Try sample PCD</strong> to compare the model with a fictional scan. The sample uses an illustrative beam grid.</p>

@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Guides and verification · SR18 Offline Lab 0.1.0</title>
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html">
+<meta name="description" content="Run a local LiDAR exercise with Python, ROS 2 Jazzy, Gazebo, QGIS, CloudCompare or CVAT. Find commands, reference outputs and limitations.">
+<style>*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:#fafbf8;color:#162e30;margin:0}html{scroll-padding-top:28px}a{color:#006856;text-underline-offset:.22em;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}header{background:#0d2c2e;color:#f8fffa}header div{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1180px;margin:auto;padding:20px 30px}header a{color:#a5f2cf;font-weight:600}header strong{font-size:1.2em;letter-spacing:-.025em}main{display:grid;grid-template-columns:214px minmax(0,1fr);gap:38px;max-width:1180px;margin:auto;padding:26px 30px 50px}aside{position:sticky;top:24px;align-self:start}nav a{display:block;padding:.45em .4em;border-bottom:1px solid #dce4de;font-size:.94em;text-decoration:none;font-weight:530}nav a:hover{background:#e4f3ed}section{padding:16px 0 36px;border-bottom:2px solid #aec3bc;margin-bottom:16px;min-width:0}section:target .meta{color:#005949}article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(28px,3.2vw,41px);line-height:1.14;letter-spacing:-.04em;margin:.4em 0 .55em}h2,h3{line-height:1.28;letter-spacing:-.02em;margin:1.36em 0 .5em}p{margin:.6em 0 1em}code{font: .91em/1.55 ui-monospace,Menlo,Consolas,monospace;background:#e8eeec;border-radius:4px;padding:.1em .23em}pre{background:#102c2d;padding:18px;color:#e4fcf5;font-size:14px;line-height:1.5;border-radius:10px;overflow-x:auto;white-space:pre}pre code{font-size:1em;color:inherit;padding:0;background:none}ul,ol{padding-left:1.5em}li{margin-bottom:.5em}.meta{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#4b645d;font-size:.85em;font-weight:560;flex-wrap:wrap}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;font-size:.9em;min-width:520px;width:100%}th,td{border-bottom:1px solid #cedbd6;padding:10px 12px;text-align:left;vertical-align:top}th{background:#dfede4}td{background:white}footer{font-size:.9em;color:#49665e}footer pre{white-space:pre-wrap}summary{cursor:pointer;color:#006856;font-weight:650}:focus-visible{outline:3px solid #108379;outline-offset:3px}
+@media(max-width:760px){header div{padding:16px}main{display:block;padding:14px 16px}aside{position:static}nav{display:flex;gap:0 10px;flex-wrap:wrap}nav a{padding:.4em 0;font-size:.86em}pre{font-size:13px}}
+@media print{nav,header,.meta{display:none}main{display:block;padding:0}section+section{break-before:page}body{font-size:10.5pt}pre,td,th{white-space:pre-wrap;background:white;color:#111}pre{border:1px solid #777;break-inside:avoid}table{min-width:0}tr{break-inside:avoid}}</style>
+</head>
+<body id="top">
+<header><div><strong>SR18 Offline Lab &nbsp; / &nbsp; 0.1.0</strong><a href="offline-lab.html">Zone counter</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Get the ZIP ↓</a></div></header>
+<main><aside><nav aria-label="Sections"><a href="#start">Quick start</a><a href="#ros">ROS 2 and Gazebo</a><a href="#survey">Survey and 3D tools</a><a href="#learning">Odometry and CVAT</a><a href="#evidence">Sensors and trials</a><a href="#records">Record templates</a><a href="#verification">Test record</a></nav></aside><article>
+<section id="start"><div class="meta"><span>01 / 7 · Quick start</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/README.md">Markdown source</a></div><h1 id="start-sr18-offline-lab">SR18 Offline Lab</h1>
+<p><strong><a href="https://makephysical-netizen.github.io/sr18-studio/offline-lab.html">Try the zone counter</a></strong> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Download the full ZIP</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl">Get the Python wheel</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/offline-lab-v0.1.0">Checksums</a></p>
+<p>Can you tell whether an object crossed a zone if the track disappears halfway through? Try track E in the browser. Then try a known box, an intentionally bad mapping run or ten labelled point clouds. All these exercises work without a sensor.</p>
+<p>I built this as a hobby project for working with LiDAR data. I am independent of Benewake. Everything here runs locally. The bundled inputs are synthetic.</p>
+<h2 id="start-start-in-one-minute">Start in one minute</h2>
+<p>Unzip the full kit, open a terminal in the folder that contains this README and run the following commands. You need Python 3.9 or later. On Windows you can substitute <code>py -3</code> for <code>python3</code>.</p>
+<pre><code class="language-sh">python3 -m sr18_lab demo my-run
+python3 -m sr18_lab check-cuboids my-run/cuboids/sly.zip
+</code></pre>
+<p>Open <code>my-run/summary.json</code>. You should see <strong>8 matched events, 3.0 m³, 10 labelled frames and a 15 ms offset</strong>. The generated files include a pair of point clouds for a survey tool and a sample CVAT archive. The command never opens a port, talks to a sensor or fetches data. Choose a fresh output name for each run.</p>
+<h2 id="start-pick-a-task">Pick a task</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Where to start</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which visits count?</td>
+<td><a href="https://makephysical-netizen.github.io/sr18-studio/offline-lab.html">Play the eight tracks</a></td>
+<td><code>my-run/visits/events.csv</code> and <code>unknown.csv</code></td>
+</tr>
+<tr>
+<td>I have PCD files but no tracks.</td>
+<td><a href="#start-start-with-a-fixed-pcd-sequence">Build short track segments</a></td>
+<td>Check which visits remain after removing a scan</td>
+</tr>
+<tr>
+<td>Will ROS 2 replay the data?</td>
+<td><a href="#ros">Build the Jazzy package</a></td>
+<td>Seven clouds, 280 IMU messages, a TF chain and a restart</td>
+</tr>
+<tr>
+<td>What does an obstacle layer retain?</td>
+<td><a href="#ros-compare-obstacle-observations">Compare two Nav2 paths</a></td>
+<td>A shared timeline of valid returns, gaps and missing sectors</td>
+</tr>
+<tr>
+<td>Can a simulated sensor see the reference objects?</td>
+<td><a href="#ros-run-the-gazebo-exercise">Try Gazebo Harmonic</a></td>
+<td>18 rings, two simulated rates and five surfaces</td>
+</tr>
+<tr>
+<td>Can I use PCD in GIS or a 3D tool?</td>
+<td><a href="#survey">Local geometry exchange</a></td>
+<td>LAS, PLY, CSV, PCD and a GeoPackage in metres</td>
+</tr>
+<tr>
+<td>Did the surface move?</td>
+<td><a href="#survey-measure-a-known-box">Volume and change</a></td>
+<td>Coverage, missing cells, volume and an optional M3C2 check</td>
+</tr>
+<tr>
+<td>Is my trajectory any good?</td>
+<td><a href="#learning">Score a loop</a></td>
+<td>Two wall spans, per-pose errors and a failure case</td>
+</tr>
+<tr>
+<td>Can I round-trip 3D boxes?</td>
+<td><a href="#learning-round-trip-ten-labelled-frames">CVAT exercise</a></td>
+<td>Frame association, 4,030 ordered points and 112 corners</td>
+</tr>
+<tr>
+<td>Can I trust a sensor transform?</td>
+<td><a href="#evidence">IMU and camera checks</a></td>
+<td>Held-out errors, missing motion and clock offsets</td>
+</tr>
+<tr>
+<td>What can I measure outdoors?</td>
+<td><a href="#evidence-record-repeated-observations">Repeated observations and stem sections</a></td>
+<td>Observed distances, unknown trials and refused fits</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="start-install-the-python-commands">Install the Python commands</h2>
+<p>The wheel contains the standard library tools and small fixtures. Get the ZIP for the separate ROS package, lesson files, optional examples and browser app. No package registry account is needed.</p>
+<pre><code class="language-sh">python3 -m venv .lab
+.lab/bin/python -m pip install --no-index --no-deps ./sr18_offline_lab-0.1.0-py3-none-any.whl
+.lab/bin/sr18-lab --version
+.lab/bin/sr18-lab demo another-run
+.lab/bin/python -m pip uninstall -y sr18-offline-lab
+</code></pre>
+<p>Use <code>.lab\Scripts\python.exe</code> and <code>.lab\Scripts\sr18-lab.exe</code> on Windows. If you have only the ZIP, running <code>python3 -m sr18_lab</code> from the extracted root works without installation. Run <code>python3 -m unittest discover -s tests</code> there to repeat the core tests. The examples that need additional tools say so in their guides.</p>
+<h2 id="start-count-visits-from-a-csv">Count visits from a CSV</h2>
+<pre><code class="language-sh">python3 -m sr18_lab zones my-run/tracks.csv visits-2 \
+  --truth my-run/truth.csv --bounds -1 -1 1 1 --margin 0.10 --gap-ms 450
+</code></pre>
+<p>Start with existing anonymous <strong>tracks</strong> in one local frame. You supply the detections and their IDs. The columns are <code>time_ns,track,x_m,y_m,visible</code>. Use increasing integer nanoseconds within each ID. Repeat an identical observation if needed. Conflicting duplicates are refused. IDs start with a letter or digit and may contain ASCII letters, digits, underscores and hyphens, up to 32 characters. Leave both coordinates empty when <code>visible</code> is 0. Use 1 for an observed position.</p>
+<p>Bounds are <code>xmin ymin xmax ymax</code> in metres. An observation inside the smaller rectangle starts a visit. An observation outside the larger rectangle ends it. The band in between retains an established state. At the start of a track, a position in that band is uncertain. A long gap, occlusion or jump across the zone without an interior sample cannot establish a crossing.</p>
+<ul>
+<li><code>events.csv</code> reports the first observed sample of each transition. <code>bracket_ns</code> is the interval over which that transition could have occurred. <code>dwell_ns</code> sums observed inside intervals in the uninterrupted visit.</li>
+<li><code>unknown.csv</code> records gaps. A visit that resumes inside can later have an <code>open_start</code> exit. Partial starts and ends are separate from observed entries and exits.</li>
+<li><code>tracks.csv</code> accounts for every interval between the first and last sample of each track. Sum across tracks to get track time. This can exceed elapsed wall time.</li>
+<li><code>--truth</code> compares track ID, exact observation time, event, edge and movement with independent labels. The supplied reference is for the default settings.</li>
+</ul>
+<p>Import nanosecond columns as <strong>text</strong> in spreadsheet software. Browser inputs are limited to 4 MiB, 15,000 rows and 64 tracks. The Python CSV reader accepts up to one million track rows and 256 MiB. Split large jobs into independent sessions.</p>
+<h2 id="start-start-with-a-fixed-pcd-sequence">Start with a fixed PCD sequence</h2>
+<p>Use the full ZIP for this separate example. The browser and the <code>zones</code> command take tracks. This example starts one step earlier and builds short anonymous tracks from point clouds taken at a fixed position.</p>
+<p>Run in the extracted root with Python 3.9 or later. The <code>-S</code> option keeps this example independent of installed packages.</p>
+<pre><code class="language-sh">python3 -S -m examples.pcd_visits make fixed
+python3 -S -m examples.pcd_visits run fixed/sequence.csv counted --axes local --unit m --height 0.3 1.2 --truth fixed/truth.csv
+python3 -S -m examples.pcd_visits run fixed/gap.csv interrupted --axes local --unit m --height 0.3 1.2
+</code></pre>
+<p>Both runs use the same two moving patches. In the second, the scan that would show both entries is missing.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Inspect</th>
+<th style="text-align:right">Full sequence</th>
+<th style="text-align:right">One missing scan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observed entries</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Observed exits</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Complete through visits</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Segments already inside on first observation</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Elapsed time between the scans on either side of the gap</td>
+<td style="text-align:right">0 s</td>
+<td style="text-align:right">0.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open <code>offline-lab.html</code> from the ZIP and drop <code>counted/tracks.csv</code> on the map. Try <code>interrupted/tracks.csv</code> next. The second pair of exits has <code>open_start</code> in <code>visits/events.csv</code>. The example ends the old segments at the first missed observation. It starts new IDs when the patches reappear. It never fills a gap with an invented path.</p>
+<h3 id="start-use-a-short-stationary-recording">Use a short stationary recording</h3>
+<p>Put an ordered <code>sequence.csv</code> beside your PCD files. Each row needs a strictly increasing integer time in nanoseconds. Use source timestamps. List one or more clear background scans first. All frames must share the same fixed sensor pose, axes and units.</p>
+<pre><code class="language-csv">time_ns,role,file
+200000000,empty,background.pcd
+400000000,scan,frame-01.pcd
+600000000,missing,
+800000000,scan,frame-03.pcd
+</code></pre>
+<ul>
+<li>Use <code>empty</code> for a reference with the area of interest empty and some background returns in the chosen height range. Use <code>scan</code> for observations and <code>missing</code> for a missing frame. Keep the filename blank only for <code>missing</code>. Use simple PCD filenames in the same folder. Nested paths and compressed PCD are unsupported.</li>
+<li>Give <code>--axes local</code> or <code>--axes ros</code> for coordinates already in the analysis frame. With <code>--axes sdk</code>, the local XYZ values are <code>(Y, -X, Z)</code>. Give <code>--unit m</code>, <code>cm</code> or <code>mm</code> for input coordinates. The height interval and <code>--bounds xmin ymin xmax ymax</code> are always in local metres. Pre-transform tilted or moving data into a fixed frame before using the example.</li>
+<li>The default zone spans −1 m to +1 m in X and Y. Set the same bounds, margin and gap in the browser if you change them. The example accepts up to 3,000 rows, 512 MiB of PCD data in total, 32 MiB per PCD and 100,000 segment rows. Check <code>fits_browser_limits</code> before importing.</li>
+<li>The detector subtracts occupied 10 cm XY cells in the height window, including the eight neighbours of each reference cell. It joins touching foreground cells, including diagonals. It keeps components of at least four cells that span no more than 12 cells on either axis. Each occupied cell has equal weight in the center.</li>
+<li>A link requires exactly one candidate in both directions within <code>0.10 m + speed × elapsed seconds</code>. The default <code>--speed</code> is 2 m/s and <code>--gap-ms</code> is 450. Even a unique match can be wrong. Clutter, sparse returns, a changed background, merged targets or sensor motion can split or swap segments. This example does not classify objects or estimate the number of people.</li>
+<li>Inspect <code>frames.csv</code> for rejected components, ambiguous links and lost segments. In <code>report.json</code>, <code>scene_gap_ns</code> sums intervals touching a missing frame or exceeding the gap threshold. Uncertainty within individual observed segments is accounted for separately in <code>visits/unknown.csv</code>. The two measures have different denominators. If no component is seen, <code>visits</code> is null and there is no visits directory. That outcome cannot confirm an empty area.</li>
+</ul>
+<p>The supplied labels assume the clean sequence, the example's initial ID order and the default settings. To evaluate a different clip, establish independent event labels and align IDs first. Avoid collecting identifiable information.</p>
+<h2 id="start-record-your-own-trial">Record your own trial</h2>
+<p>Use the <a href="#records">blank study, reception and observation templates</a> to pair closed files with independent references, verify hashes and flag missing context. Keep populated records outside the code folder.</p>
+<h2 id="start-boundaries-and-feedback">Boundaries and feedback</h2>
+<p>Exit code 0 means the command completed. Read the report for per-item exclusions. Code 2 means invalid input or an I/O failure. Code 3 means a comparison missed its reference or a requested conclusion was withheld. The report is retained in that case. A completed exercise cannot establish physical accuracy, return modes, calibration or vehicle suitability.</p>
+<p>See the <a href="#verification">verification record</a>, <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/NOTICE.txt">licensing notes</a> and <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/LICENSE">MIT licence</a>. To <a href="https://github.com/makephysical-netizen/sr18-studio/issues">report an issue</a>, include the command, OS, Python or tool version and the smallest synthetic input that reproduces it. Please remove real recordings, locations, device identifiers and private paths.</p>
+<a href="#top">Back to top ↑</a></section><section id="ros"><div class="meta"><span>02 / 7 · ROS 2 and Gazebo</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/ros2/sr18_offline_lab/README.md">Markdown source</a></div><h1 id="ros-sr18-offline-lab-for-ros-2-jazzy">SR18 Offline Lab for ROS 2 Jazzy</h1>
+<p>Generate a small bag, play and check it twice, then try a simulated scene or compare two stationary costmaps. Everything uses synthetic data. No serial driver, sensor SDK, device, robot, planner or controller is needed.</p>
+<p>This is a source package. It is not registered in a ROS distribution. Test only in a dedicated ROS domain with no connection to a robot or a running deployment.</p>
+<h2 id="ros-use-the-container">Use the container</h2>
+<p>Start here if Docker is already available. Run these commands in the directory containing this README and the Dockerfile. Pull the pinned <a href="https://hub.docker.com/_/ros">ROS base image</a> once while online. The subsequent build and replay need no network.</p>
+<pre><code class="language-sh">docker pull ros:jazzy-ros-base-noble@sha256:c7f97b40c5f31c00622bad14535a1fda6cc4d650f3c4c1b21e898cb68e68f75c
+docker build --pull=false --network none -t sr18-offline-lab:0.1.0 .
+docker run --rm --network none --read-only --user 1000:1000 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /tmp:rw,nosuid,nodev,size=300m --shm-size=128m sr18-offline-lab:0.1.0
+</code></pre>
+<p>The image runs <code>seven</code> as an unprivileged user. The image keeps the package inventory at <code>/lab/versions.tsv</code>. The generated bag is temporary. Remove only your own test image when finished using <code>docker image rm sr18-offline-lab:0.1.0</code>. The pinned build was verified on Linux ARM64. The separate Linux x86-64 check used an existing Jazzy base. Gazebo, display libraries, Nav2 and the scan converter are optional and external to the core recipe.</p>
+<h2 id="ros-build-from-source">Build from source</h2>
+<p>Start on <a href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html">Ubuntu 24.04 with ROS 2 Jazzy</a> and ROS apt sources configured. The install step uses the network. From the top of the extracted lab, open Bash and choose a new workspace.</p>
+<pre><code class="language-sh">sudo apt update
+sudo apt install ros-jazzy-ros-base ros-jazzy-rosbag2-storage-mcap \
+  ros-jazzy-tf2-ros-py ros-jazzy-ros2launch python3-colcon-common-extensions
+source /opt/ros/jazzy/setup.bash
+mkdir -p lab-ws/src
+cp -R ros2/sr18_offline_lab lab-ws/src/
+cd lab-ws
+colcon build --packages-select sr18_offline_lab --cmake-args -DBUILD_TESTING=OFF
+source install/setup.bash
+export ROS_DOMAIN_ID=72
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+ros2 run sr18_offline_lab seven
+</code></pre>
+<p>Use a free nonzero domain from 1 to 101. Repeat the two source commands and exports in each new shell. To retain a new, local bag for inspection, use <code>ros2 run sr18_offline_lab seven --keep my-bag</code> and run <code>ros2 bag info my-bag</code>. Close the test shell to remove the overlay from your environment.</p>
+<h2 id="ros-read-the-result">Read the result</h2>
+<p>Each of two independent player processes starts paused. A local subscriber waits for discovery and the TF chain before resuming it. Look for these values in the final JSON.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Per playback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/sr18_lab/points</code></td>
+<td>7 PointCloud2 messages, 1,728 samples each, 12,096 total</td>
+</tr>
+<tr>
+<td>Cloud fields</td>
+<td>x, y, z, intensity, ring, channel and <code>t</code> in nanoseconds from scan start</td>
+</tr>
+<tr>
+<td><code>/sr18_lab/imu</code></td>
+<td>280 Imu messages at 5 ms spacing, no attitude estimate</td>
+</tr>
+<tr>
+<td><code>lab_base</code> → <code>lab_lidar</code> → <code>lab_imu</code></td>
+<td>0.45 m + 0.02 m along Z</td>
+</tr>
+<tr>
+<td>Cloud header times</td>
+<td>0.2 s spacing, 1.2 s from first to last</td>
+</tr>
+<tr>
+<td><code>all_fields_and_point_bytes_match</code></td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bag stores two streams. The test broadcasts the synthetic static TF separately. Replaying the retained bag by itself will not publish TF. Disk readback must preserve every CDR byte. The transport check accepts an otherwise identical message ending with the zero bytes needed to reach a four-byte boundary. The JSON reports how often that happened and retains the strict raw equality result.</p>
+<h2 id="ros-run-the-gazebo-exercise">Run the Gazebo exercise</h2>
+<p>Use an environment with the <a href="https://gazebosim.org/docs/harmonic/ros_installation/">Gazebo Harmonic integration</a>, working rendering and ROS 2 Jazzy. The worlds have no external assets.</p>
+<pre><code class="language-sh">sudo apt install ros-jazzy-ros-gz ros-jazzy-rosgraph-msgs xvfb xauth
+LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a ros2 run sr18_offline_lab sim_check --hz 5
+LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a ros2 run sr18_offline_lab sim_check --hz 10
+</code></pre>
+<p>The check starts a server, a <a href="https://github.com/gazebosim/ros_gz/tree/ros2/ros_gz_bridge">ROS message bridge</a> and static TF. It reads nine clouds from <code>/sr18_sim/lidar/points</code>, checks the <code>/clock</code> stream, and compares the wall, side, post, ramp and low box with their known surfaces. It stops its own processes. A <code>gz_frame_id</code> warning from the SDFormat parser can appear. The actual output frame must still be <code>lab_lidar</code>.</p>
+<p>To explore the scene in a graphical session, run <code>ros2 launch sr18_offline_lab sim.launch.py hz:=5 gui:=true</code>. Press Ctrl+C in its foreground terminal when done. For a separate RViz2 session on the same domain, use <code>lab_world</code> as the fixed frame and add <code>/sr18_sim/lidar/points</code> as PointCloud2 with Best Effort reliability. With the default <code>gui:=false</code> the GPU lidar still needs a rendering context.</p>
+<p>The synthetic sensor is one metre above the reference frame, with a uniform illustrative −8 to +40 degree vertical span. The two modes have 600 or 300 columns and 18 rows per scan. A slot without a finite XYZ is a missed return. Rates refer to simulation time. Noise, material response, beam calibration and multi-return behavior are outside the model. The virtual 10 Hz result cannot verify a hardware mode.</p>
+<h2 id="ros-compare-obstacle-observations">Compare obstacle observations</h2>
+<p>With an unused domain, run the following in the sourced native workspace. Both configurations use a stationary costmap only.</p>
+<pre><code class="language-sh">sudo apt install ros-jazzy-nav2-costmap-2d ros-jazzy-pointcloud-to-laserscan \
+  ros-jazzy-sensor-msgs-py ros-jazzy-lifecycle-msgs
+ros2 run sr18_offline_lab observe --csv observations.csv
+</code></pre>
+<p>The check runs the <a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/obstacle/">Nav2 obstacle layer</a> with PointCloud2, then uses <a href="https://github.com/ros-perception/pointcloud_to_laserscan">pointcloud_to_laserscan</a> and a LaserScan input. The two paths receive the same synthetic XYZ sequence. They share the same floor-relative 0.05–0.60 m height window and a 0.30 m sensor height. The scan filter uses sensor-relative heights. Only the low-box fixture changes its ray intersections with pitch. The inputs are already levelled. This is not a dynamic TF or material simulation.</p>
+<ul>
+<li><code>config/cloud.yaml</code> and <code>config/scan.yaml</code> use 5 cm cells. <code>config/project.yaml</code> is the projection profile. The two 56-step runs include distances 1.25 m and 2.25 m, with level and 4° downward sampling.</li>
+<li><code>transparent_proxy</code> deliberately supplies the distant background alone. A missed detection illustrates missing information. It cannot predict how real glass reflects light.</li>
+<li>Distinguish <code>stale</code> from <code>seen</code>. A costmap may retain a previous mark during silence, a ray gap or a scan with no finite returns. The first measured appearance and clearing times are host observations after publication. They depend on CPU load, scheduling and map sampling.</li>
+<li>Read every row, including failures. An unambiguous observation that contradicts the fixture fails the run. Missing data and proxy misses remain in the output. The expected counts are in the <a href="#verification">test record</a>.</li>
+</ul>
+<p>If another publisher is already present, close only your own test processes or choose an unused domain. A missing optional ROS executable means the native packages above are unavailable. Running <code>seven</code> does not install those tools.</p>
+<h2 id="ros-why-did-an-obstacle-mark-disappear">Why did an obstacle mark disappear?</h2>
+<p>Install the optional <a href="https://github.com/SteveMacenski/spatio_temporal_voxel_layer">Spatio-Temporal Voxel Layer</a> on the same isolated Jazzy system if you observed stale marks. From a sourced shell, use the built package.</p>
+<pre><code class="language-sh">sudo apt install ros-jazzy-spatio-temporal-voxel-layer
+ros2 run sr18_offline_lab observe --path retention --csv retention.csv
+</code></pre>
+<p>This separate experiment checks two distances and four observation conditions on each of three paths. It starts with an empty region, publishes two target clouds and then spends about 1.2 seconds in one condition. The CSV distinguishes a longer range observed along the ray (<code>farther_returns</code>) from a silent stream, no finite returns or a sector gap (<code>unknown</code>).</p>
+<ul>
+<li>The two ordinary paths can clear a marked cell when they receive valid farther returns. During a gap a mark can persist.</li>
+<li><code>config/expiry.yaml</code> isolates a timer. It uses the same point stream, a 0.60 s linear decay and no sensor-based clearing. Footprint updates keep map publications active near the stationary origin, outside the measured regions. The timer can erase a mark even without a new sighting.</li>
+<li>Read the two time columns separately. One starts at the last target publication. The other starts at the first probe. Empty time cells mean no transition was observed in the window. Host scheduling affects both measurements.</li>
+</ul>
+<p>The exercise measures memory in a stationary grid. Expiry provides no evidence of available space. These settings are intentionally different to distinguish two mechanisms. They are not recommended operating parameters.</p>
+<p><a href="#start">Back to Offline Lab</a></p>
+<a href="#top">Back to top ↑</a></section><section id="survey"><div class="meta"><span>03 / 7 · Survey and 3D tools</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/guides/survey.md">Markdown source</a></div><h1 id="survey-from-a-pcd-to-a-measured-surface">From a PCD to a measured surface</h1>
+<p>Start in the lab root. If you have no sensor data, <code>python3 -m sr18_lab demo my-run</code> creates local coordinates, six independent controls and two small surfaces. Keep the entire run directory together.</p>
+<h2 id="survey-know-your-frame">Know your frame</h2>
+<p>Use <code>exchange</code> for XYZ geometry. If you need timestamps, rings, intensity or message layout later, keep the original and use <a href="https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html">Point Cloud Roundtrip</a> for the message-preserving workflow.</p>
+<pre><code class="language-sh">python3 -m sr18_lab exchange my-run/local-input.csv check-local \
+  --axes local --unit mm --rpy 0 0 90 --translate 3 4 1 \
+  --controls my-run/controls.csv
+</code></pre>
+<p>For this sample only, the input is in millimetres, yaw is 90 degrees and the offset is (3, 4, 1) metres. Check <code>check-local/report.json</code> for the transformation matrix, control residuals, discarded points, quantization and file hashes.</p>
+<ol>
+<li>Use a scalar ASCII or uncompressed binary PCD, or a CSV with the exact header <code>x,y,z</code>. The reader requires finite coordinates, at most 200,000 retained points and a PCD under 32 MiB. Split larger inputs first.</li>
+<li>Declare the source. <code>--axes sdk</code> maps to <code>(y, -x, z)</code> for the matching SR18 convention. <code>ros</code> and <code>local</code> retain XYZ. Origin triples in sensor frames and zero <code>distance_cm</code> returns are omitted. A local origin can be a valid control. Never infer axes from a file extension.</li>
+<li>Declare <code>--unit m</code>, <code>cm</code> or <code>mm</code>. The transform uses metres and column vectors. Apply roll about X, pitch about Y, yaw about Z, then translation. Give controls as <code>id,x,y,z,local_x_m,local_y_m,local_z_m</code>. Use independent target values. The program evaluates the pose you supply.</li>
+<li>Keep the project local. The GeoPackage uses undefined Cartesian SRS −1 for its features. It contains the required geographic definitions as unused records. There is no EPSG claim, scale adjustment or global registration. A missing ellipsoid warning is expected in some GIS tools. Do not assign a geographic CRS without a survey basis.</li>
+</ol>
+<h2 id="survey-open-the-same-geometry">Open the same geometry</h2>
+<ul>
+<li><strong>PDAL</strong> reads <code>check-local/local.las</code>. Try <code>pdal info --summary check-local/local.las</code>. Inspect point count, bounds, scale and offsets. The default LAS 1.2 format 0 coordinate step is 0.0001 m. Unavailable attributes are zero. Zero return numbers have no return-mode meaning.</li>
+<li><strong>QGIS</strong> opens <code>check-local/local.gpkg</code> as a vector layer. Open the attribute table to compare <code>x_m</code>, <code>y_m</code> and <code>z_m</code>. Load <code>my-run/occluded-0.25/coverage.gpkg</code> separately. Style by <code>status</code> before plotting <code>dz_m</code>. An empty difference is unknown.</li>
+<li><strong>CloudCompare</strong> can import <code>check-local/local.ply</code>. Accept the XYZ mapping. The PLY route works in builds without a LAS reader. Check the six coordinates before processing larger data.</li>
+<li><strong>Blender</strong> can import the PLY as a mesh of vertices. For visible dots, open a fresh, empty scene at one metre per unit. Run the optional script with a local Blender executable. The script adds a mesh and instanced markers with a display radius of 18 mm. It does not clear or save your scene. The example is static.</li>
+</ul>
+<pre><code class="language-sh">blender --background --factory-startup --offline-mode --disable-autoexec \
+  --python-exit-code 1 --python examples/blender_cloud.py -- check-local/local.ply
+</code></pre>
+<p>For interactive viewing, start Blender on a fresh scene without <code>--background</code>. The default cube may cover part of a cloud. Hide it in the Outliner, select the new Lab object and use View → Frame Selected. The script intentionally accepts only the small binary XYZ PLY variant written here.</p>
+<h2 id="survey-measure-a-known-box">Measure a known box</h2>
+<p>The synthetic support is 4 × 3 m. A 2 × 2 m patch is 0.75 m above the reference. Its added volume is <strong>3 m³</strong>. The scene is registered and has a single height per surface except in the negative cases.</p>
+<pre><code class="language-sh">python3 -m sr18_lab surfaces my-run/surfaces/base.csv my-run/surfaces/current.csv box-run \
+  --bounds 0 0 4 3 --step .25 --spread .02 --noise .005 --registered --single-surface
+</code></pre>
+<p>Use a new output folder and change <code>--step</code> to <code>.5</code> for the second grid. <code>--spread</code> is the largest permitted vertical range within a cell in either scan. <code>--noise</code> is the magnitude threshold for the change label. All dimensions are in metres. A noise threshold does not subtract small contributions from the arithmetic volume.</p>
+<ul>
+<li>Bounds include the lower edges and exclude the upper edges. Columns advance in X and rows in Y. Each paired cell uses the difference between the two mean heights. Added and removed quantities are positive magnitudes. Net is added minus removed.</li>
+<li>The registration and single-surface options are declarations by the caller. Withhold either if unsure. A missing cell, excessive vertical spread or a missing declaration suppresses the total and returns code 3. Inspect <code>grid.csv</code> and <code>coverage.gpkg</code> even on refusal.</li>
+<li>With a step of 0.25 m, expect 192 cells. At 0.50 m, expect 48 cells. <code>occluded.csv</code> is missing 0.25 m². <code>layers.csv</code> adds a second height. Neither supports a full volume.</li>
+</ul>
+<h3 id="survey-check-in-cloudcompare">Check in CloudCompare</h3>
+<p>Open <code>base.ply</code> and <code>current.ply</code> from the same output directory. Select both clouds and use <strong>Tools → Volume → Compute 2.5D volume</strong>. Set Ground to base, Ceil to current, projection to Z, average height and leave empty cells empty. Set the step <strong>before</strong> editing the grid.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Edit grid center X, Y</th>
+<th>Width X, Y between outer cell centers</th>
+<th>Check size</th>
+<th>Surface</th>
+<th>Volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.25 m</td>
+<td>2, 1.5</td>
+<td>3.75, 2.75</td>
+<td>16 × 12</td>
+<td>12.000 m²</td>
+<td>3.000 m³</td>
+</tr>
+<tr>
+<td>0.50 m</td>
+<td>2, 1.5</td>
+<td>3.50, 2.50</td>
+<td>8 × 6</td>
+<td>12.000 m²</td>
+<td>3.000 m³</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>Update</strong> and check both area and volume. On the tested version the automatic bounds returned the correct volume with a larger area. In the occluded example the tool still reports a partial total. Our check refuses to extrapolate. The distinction matters when comparing two scans.</p>
+<h2 id="survey-check-signed-changes">Check signed changes</h2>
+<pre><code class="language-sh">python3 -m venv .change-env
+.change-env/bin/python -m pip install &quot;py4dgeo==1.2.1&quot;
+PYTHONPATH=. .change-env/bin/python examples/change.py change-run
+</code></pre>
+<p>The script generates horizontal surfaces and runs <a href="https://py4dgeo.readthedocs.io/en/latest/m3c2.html">py4dgeo M3C2</a>. It uses the known upward normal, a 0.24 m cylinder radius, a 0.24 m half-length along the normal and a 0.001 m assumed registration error. A small probe checks the cylinder in both directions. It includes the test point 0.18 m along the normal and excludes the ones 0.27 m along it and 0.26 m off axis. With py4dgeo 1.2.1, setting the half-length below the radius can still include points outside that shorter interval.</p>
+<p>Open <code>change-run/change-map.svg</code> in a browser. Each panel covers 4 m by 3 m and uses the same local axes. The repeated surface should show no resolved change. The second panel shows a 30 mm rise and a 10 mm fall. In the third, 60 core points lack support. The white strip excludes the step edge. Use <code>differences.csv</code> for individual estimates and <code>report.json</code> for the parameters. The third-party library may create a log in the current directory. Real surfaces need their own normals, registration checks and noise measurements.</p>
+<p>See the <a href="https://www.cloudcompare.org/doc/wiki/index.php?title=2.5D_Volume">CloudCompare volume guide</a>, <a href="https://www.geopackage.org/spec/">GeoPackage specification</a> and <a href="#verification">lab verification</a>.</p>
+<a href="#top">Back to top ↑</a></section><section id="learning"><div class="meta"><span>04 / 7 · Odometry and CVAT</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/guides/learning.md">Markdown source</a></div><h1 id="learning-can-a-good-looking-map-be-wrong">Can a good-looking map be wrong?</h1>
+<h2 id="learning-score-a-loop">Score a loop</h2>
+<p>Try a three-minute synthetic trajectory from the included lesson. You need no mapping libraries for this part. The estimate was generated with the plane example. The reference comes from the analytic path. We never fit a transform to the reference when scoring.</p>
+<pre><code class="language-sh">python3 -m sr18_lab grade lesson/estimated.csv lesson/reference.csv score-a
+</code></pre>
+<p>Compare <code>score-a/score.json</code> with <code>lesson/expected.json</code>. Use 1e-9 as an absolute tolerance for this fixed-input numerical comparison. File digests assume the supplied LF line endings. Compare 901 poses, 896 one-second relative pairs, position APE RMSE of about 0.006176 m and position RPE RMSE of about 0.000174 m. The per-pose values are in <code>score-a/residuals.csv</code>.</p>
+<ul>
+<li>Both files must use <code>time_ns,x_m,y_m,z_m,qx,qy,qz,qw</code>. Poses map sensor coordinates into one common fixed frame. Supply unit quaternions in XYZW order and monotonically increasing integer nanoseconds.</li>
+<li>Each timestamp must match exactly. Choose <code>--lag-ns</code> for relative pose errors. Pairs without an exact time difference are excluded from RPE. The program stops if there are no such pairs.</li>
+<li>Absolute pose error compares the estimate and reference at one timestamp. Relative pose error compares the two rigid displacements across a lag. Translation uses the Euclidean norm in metres. Rotation uses the shortest angular difference in degrees. There is no scale fitting, interpolation or automatic time shift.</li>
+<li>Only use APE and RPE with an independent reference in a known common frame. A small start-to-end displacement does not establish that the intermediate poses are correct.</li>
+</ul>
+<h2 id="learning-make-the-data-and-map-yourself">Make the data and map yourself</h2>
+<p>The following POSIX commands set up a separate optional environment. Run them in the lab root. The fixed scoring exercise above remains available if a package has no binary for your machine.</p>
+<pre><code class="language-sh">python3 -m venv .loop-env
+.loop-env/bin/python -m pip install numpy scipy
+PYTHONPATH=. .loop-env/bin/python examples/loop.py warmup --seconds 30
+PYTHONPATH=. .loop-env/bin/python examples/loop.py loop-a --seconds 180 --trial A
+PYTHONPATH=. .loop-env/bin/python examples/loop.py loop-b --seconds 180 --trial B
+</code></pre>
+<p>Start with the 151-frame warm-up. Open <code>warmup/map.pcd</code> and compare the two wall spans in <code>warmup/evaluation/score.json</code> with 11.0 m and 10.5 m. The software looks only near these reference walls. Inspect the whole trajectory as well. This measurement can look good even for a bad map. Do not use the <code>--lab-map</code> option outside the generated room.</p>
+<p>The two longer runs have slightly different routes and independent noise seeds. They use 18 illustrative elevation angles, 240 columns and instantaneous scans at 5 Hz. This sampling grid was chosen for the exercise. There is no per-ray timing, calibrated beam table, real IMU or motion compensation. Nothing here measures physical hardware.</p>
+<p><code>run.json</code> gives the local elapsed time and the registration cost. <code>settings.json</code> gives the algorithm settings. <code>condition.csv</code> in the plane example records retained correspondences, iterations, conditioning and convergence for each update. Review rows with <code>converged=False</code>. These poses remain in the score. The small teaching implementation uses organized input and local normals. It is specific to this scene.</p>
+<h2 id="learning-keep-a-failing-run">Keep a failing run</h2>
+<pre><code class="language-sh">.loop-env/bin/python -m pip install &quot;kiss-icp==1.3.0&quot;
+PYTHONPATH=. .loop-env/bin/python examples/loop.py comparison --seconds 180 --trial A --engine kiss
+</code></pre>
+<p>This runs <a href="https://github.com/PRBonn/kiss-icp">KISS-ICP</a> with separate settings and the same generated observations. The slow, regularly spaced sweeps can give a large orientation error on this fixture. In one run the two wall spans looked close, yet positional APE was almost 3 m. Keep that outcome for the lesson. These settings and this room cannot rank algorithms for a real mobile platform.</p>
+<p>To share a result with a colleague, send the synthetic estimate, reference, algorithm settings and score. Ask them to score the same inputs, then compare both file hashes, pose count, pair count, errors, Python version and elapsed time. Regenerating a map with another library version is a separate test.</p>
+<h2 id="learning-round-trip-ten-labelled-frames">Round-trip ten labelled frames</h2>
+<ol>
+<li>Run <code>python3 -m sr18_lab make cuboids boxes</code>. Inspect <code>boxes/boxes.csv</code>. Frames run from <code>frame_000.pcd</code> to <code>frame_009.pcd</code>. The label set contains <code>box</code> and <code>ignore</code> as cuboids. The latter is a separate class, not an automatic exclusion flag.</li>
+<li>Use the 3D point cloud workflow in <a href="https://docs.cvat.ai/docs/annotation/manual-annotation/modes/3d-object-annotation/">CVAT</a>. Create a local task with those two classes and the ten PCD files in <code>frames.zip</code> in lexical order. Extract the PCD files first if the task creation dialog needs individual inputs.</li>
+<li>Import <code>boxes/sly.zip</code> as <strong>Sly Point Cloud Format 1.0</strong> annotations for the task. Export the same format <strong>with media</strong> to a new ZIP. Keep the original name of each frame. CVAT may change the order of ZIP members or allocate new internal keys.</li>
+<li>Run <code>python3 -m sr18_lab check-cuboids exported.zip</code>. Expect ten box labels, four ignore labels, 112 ordered corners and 4,030 ordered XYZ points. A labels-only export requires <code>--labels-only</code>. Its result explicitly omits the point check.</li>
+</ol>
+<p>The fixture uses local metres, right-handed Z up and yaw in radians. A box is given by center, roll, pitch, yaw, length, width and height. The small converter accepts only yaw rotations, one box and at most one ignore cuboid per frame. To repack a working copy, put the ten XYZ-only PCD files in <code>frames</code> and run <code>python3 -m sr18_lab pack-cuboids boxes/boxes.csv frames repacked</code>. This is a narrow format exercise. The built-in verifier always compares with the original synthetic scene.</p>
+<p>The verification used the actual CVAT backend import and export functions with a disposable test database. The web upload workflow may vary by installation. Treat exports from real tasks as private. They can contain contributor details.</p>
+<p><a href="#start">Back to the lab</a> · <a href="#verification">Verification</a></p>
+<a href="#top">Back to top ↑</a></section><section id="evidence"><div class="meta"><span>05 / 7 · Sensors and trials</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/guides/evidence.md">Markdown source</a></div><h1 id="evidence-what-can-these-observations-establish">What can these observations establish?</h1>
+<p>All examples run in the lab root after <code>python3 -m sr18_lab demo my-run</code>. They exercise arithmetic, reporting and refusal rules. The simulated motion, projections and geometry are independent examples. Do not fuse them into a sensor recording.</p>
+<h2 id="evidence-compare-signed-gyro-motion">Compare signed gyro motion</h2>
+<pre><code class="language-sh">python3 -m sr18_lab motion my-run/motion/imu.csv motion-result \
+  --markers my-run/motion/markers.csv --rpy 0 0 0
+</code></pre>
+<p>The IMU columns are <code>time_ns,ax,ay,az,wx,wy,wz</code> in nanoseconds, m/s² and rad/s. Begin at rest for at least 0.5 seconds. Apply the known IMU-to-reference rotation with <code>--rpy</code> in degrees, roll then pitch then yaw. The tool estimates a constant initial gyro bias, writes the transformed samples and flags non-increasing times or gaps. The default gap limit is 12 ms. Set it for your own sample interval.</p>
+<p>The optional markers use <code>start_ns,end_ns,axis,reference_deg,split</code>. They describe non-overlapping signed changes about one axis (<code>x</code>, <code>y</code> or <code>z</code>) from an <strong>independent</strong> observation. Mark both signs on all three axes twice, once as <code>fit</code> and again as <code>holdout</code>. Leave enough data at each end for the time search. Record intervals with changing rates. An entire motion bracketed by long stops often tells you little about timing.</p>
+<p>The program integrates each rate over candidate intervals. It adds each trial offset to reference times and picks the smallest vector error on the fit set. The grid is 1 ms and the default range is ±40 ms. Review <code>offsets.csv</code> and <code>residuals.csv</code>. Flat or boundary minima, a missing sign, a gap, or excessive held-out error block acceptance. The synthetic input uses analytic gyro intervals with a +15 ms offset and constant rest acceleration as a separate control. The first 0.5 seconds supply a rest check only.</p>
+<p>No marker file gives a trace and a limited report with exit code 3. The script cannot determine the position of the IMU, absolute clock synchronization or a real sensor's axis convention. Those require independent evidence.</p>
+<h2 id="evidence-check-an-existing-camera-transform">Check an existing camera transform</h2>
+<pre><code class="language-sh">python3 -m sr18_lab project my-run/projection/pairs.csv \
+  my-run/projection/camera.json projected
+</code></pre>
+<p>Use rectified pinhole observations only. <code>camera_from_lidar</code> maps LiDAR points into the camera frame with X right, Y down and Z forward. Rotation is a right-handed 3 × 3 matrix, translation is in metres and the camera-minus-LiDAR clock offset is in nanoseconds. Pair measurements using an independent clock source before running this check.</p>
+<p>Follow the exact header of <code>pairs.csv</code>. Use a distinct frame ID for each timestamp pair. Split whole frames into <code>reference</code> and <code>holdout</code> groups. Both must include static and moving observations. Each group needs at least three paired observations. A blank pixel pair means the reference point is outside the image. An in-frame prediction then triggers an overlap mismatch.</p>
+<p>Review <code>mask.csv</code> before looking at <code>overlay.svg</code>. The overlay combines the first 5,000 paired projections across frames. White circles show reference pixels, green dots show projected pixels and orange lines show discrepancies. The default maximums are 3 ms and 2 pixels. These are teaching thresholds. The script does not solve camera parameters, correct distortion or model occlusion.</p>
+<h2 id="evidence-record-repeated-observations">Record repeated observations</h2>
+<pre><code class="language-sh">python3 -m sr18_lab visibility my-run/visibility/visibility.csv repeat-check --repeats 3
+</code></pre>
+<p>Use one row for each independently labelled observation. The grouping key includes site, condition, device, mount, target, range, pitch and slope. Give every trial in a group a unique anonymous ID. Store <code>present</code> or <code>absent</code> for truth and <code>seen</code>, <code>clear</code> or <code>unknown</code> for the observation. A measured dimension requires a detected target and a reference dimension.</p>
+<p>For example, keep a level test and a slope test separate. Record a dropped frame as unknown. Report a miss only if an evaluable observation said clear when the target was present. Use the sampled distances in the report. Gaps between them can hide blind bands. The example's edge condition removes observations by design and cannot establish performance in vegetation.</p>
+<p>The same observation table can distinguish unloaded from loaded targets or two conditions at a single work site. Set the dimension and tolerance independently, use a separate control and record obscured regions. It cannot infer pallet openings, crop rows, dust performance, a moving platform's pose or suitability for a task.</p>
+<h2 id="evidence-fit-a-stem-section">Fit a stem section</h2>
+<pre><code class="language-sh">python3 -m sr18_lab sections my-run/sections/points.csv my-run/sections/tape.csv stems
+</code></pre>
+<p>Begin with separately identified, vertical stems and a local vertical datum. Give each tree its own measured section height, tape diameter and range. The synthetic 1.3 m height is just one example. The default slice has a half-width of 25 mm. Retain the selected points and the tape record together.</p>
+<p>The program fits a circle on unique horizontal coordinates, then checks conditioning, radius, observed arc, angular sectors and radial residuals. It needs at least 12 unique points, a 150° arc, ten occupied 15° sectors, a radius from 0.02 to 1 m and RMS residual no greater than 8 mm or 5% of radius, whichever is smaller. Review short arcs, noncircular sections and missing points separately. With the supplied data, T1 and T2 fit. Four other cases are refused. The measurement CSV rounds displayed values to nine decimal places for reproducible comparisons. The reported digits do not imply measurement accuracy. These heuristics require validation against real measurements before field use.</p>
+<p><a href="#start">Back to the lab</a> · <a href="#verification">Verification</a></p>
+<a href="#top">Back to top ↑</a></section><section id="records"><div class="meta"><span>06 / 7 · Record templates</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/recipes/README.md">Markdown source</a></div><h1 id="records-bring-your-own-evidence">Bring your own evidence</h1>
+<p>These are blank, English templates. Copy them to a <strong>private, non-synced folder</strong> before editing. Record only where authorized. Keep raw files and capture notes local. Never commit a completed card or an unreviewed report with the code.</p>
+<h2 id="records-match-a-recording-to-its-references">Match a recording to its references</h2>
+<p>Use <code>record-template.csv</code>. Each row links one file to one trial. Place the card and its files in the same directory and use short local basenames. Select opaque run and trial IDs, not people, sites or serial numbers. Use a new run ID for each study.</p>
+<ol>
+<li>For each trial, provide a <code>capture</code> and a <code>reference</code> row. Use a lowercase SHA-256 of each closed file. Examples of local hashing tools are <code>shasum -a 256</code> on macOS and <code>sha256sum</code> on Ubuntu.</li>
+<li>Enter the same device alias, mount revision, axes convention, clock identifier and reference ID on all rows of that trial. Describe the axes, units, position of the sensor origin, reference instrument and uncertainty in the local evidence. A clock label does not establish synchronization.</li>
+<li>Use integer nanoseconds in the stated time base. For a still reference file, use its applicability interval. Mark the review state as <code>unknown</code>, <code>local_only</code> or <code>review_requested</code>. No option grants permission to distribute.</li>
+<li>Run <code>python3 examples/check_record.py /path/to/your/card.csv</code> in the lab root. A mismatch or missing role returns 3. An invalid card returns 2. There is no parsing of recordings or automatic assertion that a measurement is physically correct.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Additional roles</th>
+<th>Independent evidence to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target</code></td>
+<td>None</td>
+<td>Two independent trials at different measured distances from the same origin</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td>timing, pose</td>
+<td>Two traversals, start and end references, two wall spans and separate pose truth if available</td>
+</tr>
+<tr>
+<td><code>low_box</code></td>
+<td>timing, events</td>
+<td>Empty scene, insert, hold, remove, occlusion, distance and dimensions</td>
+</tr>
+<tr>
+<td><code>terrain</code></td>
+<td>timing</td>
+<td>Surface type, measured slope, reference object, mounting angle and repeated observations</td>
+</tr>
+<tr>
+<td><code>receiver</code></td>
+<td>timing, quality</td>
+<td>Exact transport, driver, mode readback, packet counts and evidence of a restored baseline</td>
+</tr>
+<tr>
+<td><code>imu</code></td>
+<td>timing, events, mount, calibration</td>
+<td>Signed rotations and resets, static control and independent cloud directions</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>timing, mount, calibration</td>
+<td>Paired timestamps, allowed image area, intrinsics, transform direction and holdouts</td>
+</tr>
+<tr>
+<td><code>mount</code></td>
+<td>mount</td>
+<td>Measured platform envelope, sensor pose, separate upright and inverted controls</td>
+</tr>
+<tr>
+<td><code>volume</code> or <code>repeat</code></td>
+<td>None</td>
+<td>Same local datum, scale, independent volume or change value, missing-area mask</td>
+</tr>
+<tr>
+<td><code>warehouse</code></td>
+<td>mount</td>
+<td>Separate unloaded and loaded states, beam height, openings, distance, bearing and occlusion</td>
+</tr>
+<tr>
+<td><code>orchard</code></td>
+<td>pose</td>
+<td>Row control, height grid, independent cross-track reference, separate turns and missing plants</td>
+</tr>
+<tr>
+<td><code>stem</code></td>
+<td>None</td>
+<td>Stem labels, local section heights, tape readings, view coverage and distance</td>
+</tr>
+<tr>
+<td><code>industry</code></td>
+<td>quality</td>
+<td>One approved site and condition at a time, a static reference and pre-declared tolerances</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td>timing, pose, quality</td>
+<td>An approved recording with a common clock, independent reference and explicit invalid intervals</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each role appears at most once per trial. Use an index file as the role when several related observations are needed. The checker hashes only the card's named files. A matching index does not verify its contents. A second copy of a capture does not count as independent evidence. Keep an original, unmodified master and record any processing in your notes.</p>
+<h2 id="records-compare-reception-without-guessing-configuration">Compare reception without guessing configuration</h2>
+<p>Use <code>receiver-template.csv</code> for a receive-only baseline and for separately authorized comparisons. Keep the measured driver version, exact adapter identity, firmware status and host details local. Record <strong>elapsed</strong> time, bytes, packet totals, CRC rejects, sequence gaps and angular gaps separately. Watch each stable condition for at least ten minutes and retain the quality report. A longer test is useful for infrequent faults. Mark an unknown or unavailable counter explicitly.</p>
+<p>Receiving measurements does not prove that a configuration path exists. Confirm the specific unit, supported harness, interface levels, firmware, authorized tool, readback method and restoration procedure with the supplier before attempting a change. No command in this package configures a device.</p>
+<p>Verify rate against independent readback, elapsed time and the number of angular samples per turn. Multi-return evaluation requires distinct ranges from the same firing in repeated complete sweeps. Packet counts alone cannot establish it. Repeat the original baseline after a verified restoration. Keep unrelated test environments separate.</p>
+<h2 id="records-repeated-observations">Repeated observations</h2>
+<p><code>observation-template.csv</code> is the blank input for <code>python3 -m sr18_lab visibility</code>. See the <a href="#evidence">evidence guide</a>. Use separate condition labels and reference tables for different targets, devices or applications. This common schema does not replace a dedicated, validated detector.</p>
+<p><a href="#start">Back to the lab</a></p>
+<a href="#top">Back to top ↑</a></section><section id="verification"><div class="meta"><span>07 / 7 · Test record</span><a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/VERIFICATION.md">Markdown source</a></div><h1 id="verification-offline-lab-010-verification">Offline Lab 0.1.0 verification</h1>
+<p>I tested the public workflows with generated inputs. This is a hobby project. No sensor, manufacturer software, field recording, calibration or location is required for these checks. A passing exercise establishes the specific software behavior below.</p>
+<h2 id="verification-reproduce-the-core-checks">Reproduce the core checks</h2>
+<pre><code class="language-sh">python3 -m unittest discover -s tests
+python3 -m sr18_lab demo test-run
+python3 -m sr18_lab grade lesson/estimated.csv lesson/reference.csv score
+</code></pre>
+<p>The suite covers 103 tests including invalid inputs, boundary cases, file protection and seeded trials. The browser comparison additionally used 601 input sets. Python and the browser agreed on 9,146 events, 19,329 uncertain intervals and per-track time accounting. The browser has smaller file limits than Python. The built-in eight-track exercise contains three duplicates, four entries, four exits, two through visits, one return and 2.2 track-seconds with uncertain occupancy. A crossing is scored only when the observation supports it.</p>
+<p>A separate fixed-view PCD exercise generated two background scans and 17 observations of two moving patches. All four reference events matched. Removing the scan at entry produced two partial starts, no observed entries and two observed exits. The test suite checks merges, splits, reordered points, empty results, duplicate times and missing frames. The example has no object classes or identity model. This is a synthetic tracking exercise.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>What was checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple silicon Mac, Python 3.9.6, 3.12.16 and 3.14.3</td>
+<td>Standard library tests, fresh virtual environments, offline wheel install, demo, 901-pose score and uninstall</td>
+</tr>
+<tr>
+<td>Ubuntu 24.04.5 ARM64 virtual machine, Python 3.12.3</td>
+<td>Core tests, separate clean install, regeneration of the two loops, native Jazzy, ARM64 Docker build, simulator, Nav2 and desktop geometry tools</td>
+</tr>
+<tr>
+<td>Separate Linux x86-64 machine, Ubuntu 24.04.5 container, Python 3.12.3</td>
+<td>Offline install with a temporary pip runner, score and uninstall, plus a fresh colcon build of the core ROS exercise in an existing Jazzy base</td>
+</tr>
+<tr>
+<td>CVAT server 2.85.0</td>
+<td>Official Sly importer and exporter in an isolated test database, AMD64 container under emulation on ARM64</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Mac and the Ubuntu guest share hardware. The x86-64 test used a separate computer. There was no native Windows check of this package. The Python commands do not require a sensor SDK. The ROS source package, desktop programs and optional algorithms have independent prerequisites.</p>
+<h2 id="verification-ros-2">ROS 2</h2>
+<p>On each of the native ARM64 guest, ARM64 container and separate x86-64 container, both replays produced seven clouds and 280 IMU messages. Both TF links were received. The composed Z offset was 0.47 m. MCAP bytes matched exactly on disk. Transport added three trailing alignment bytes per cloud and none per IMU. All point bytes and decoded fields matched. The temporary bag was removed after each check.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gazebo Harmonic and Jazzy</th>
+<th>5 Hz simulated</th>
+<th>10 Hz simulated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Samples per cloud</td>
+<td>600 × 18</td>
+<td>300 × 18</td>
+</tr>
+<tr>
+<td>Clouds checked</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>First interval</td>
+<td>198 ms</td>
+<td>98 ms</td>
+</tr>
+<tr>
+<td>Median interval</td>
+<td>200 ms</td>
+<td>100 ms</td>
+</tr>
+<tr>
+<td>Largest reference-surface residual</td>
+<td>10.51 mm</td>
+<td>21.49 mm</td>
+</tr>
+<tr>
+<td>No return in last cloud</td>
+<td>8,227 slots</td>
+<td>4,114 slots</td>
+</tr>
+</tbody>
+</table></div>
+<p>The simulation checked ring order, angular spacing, timestamps, static TF and five surfaces. An early launch test reused an old publisher. The final launch checks for publishers, allows a waiting subscriber, refuses a second simulation on the same domain and was restarted at both rates. The 5 Hz graphical launch also published the expected cloud under a virtual display.</p>
+<p><strong>Nav2 observation test.</strong> The PointCloud2 and projected LaserScan paths each ran 56 steps. Both produced 14 seen targets, 24 expected clear observations, 6 misses and 12 stale states across silence, missing sectors or no returns. The six misses comprise four background-only proxies and two low-box observations without a ray in the height window. Measurements of the enabled paths used Nav2 costmap 1.3.14 and pointcloud_to_laserscan 2.0.2. These are constructed examples of what can fail. They do not estimate a real-world miss rate.</p>
+<p><strong>Mark retention.</strong> Two additional runs compared three paths across two distances and four probe conditions, for 48 rows. The PointCloud2 and LaserScan layers each retained all 12 marks during unknown observations. After valid farther returns they each cleared 4 of 4 marks. The first unmarked updates arrived 13–59 ms and 19–99 ms after the respective probes. With STVL 2.5.5 and a 0.60 s timer, all 16 marks expired 619–718 ms after the last target, including the 12 unknown probes. Expiry does not establish removal. See the <a href="#ros-why-did-an-obstacle-mark-disappear">separate retention exercise</a>.</p>
+<h2 id="verification-survey-and-3d-exchange">Survey and 3D exchange</h2>
+<ul>
+<li>Six transformed controls were read back through PyQGIS 3.34.4 with zero coordinate difference. Ten coverage layers totalled 1,200 polygons. Area, status, row, column and missing differences were checked. There is no claimed geodetic reference.</li>
+<li>PDAL 2.10.2 and laspy 2.7.0 read the synthetic LAS files. CloudCompare 2.11.3 read the binary PLY files and exported XYZ. The largest difference on six controls was below 0.000001 m. Both 768-point surfaces matched exactly. This build lacked a LAS plugin.</li>
+<li>In the CloudCompare 2.5D Volume dialog, the two matched grids both returned 12.000 m² and 3.000 m³. The incomplete example returned 11.750 m² and 2.813 m³ in the dialog. The extra-layer example returned 2.991 and 2.989 m³. The lab refuses totals in both negative examples.</li>
+<li>The py4dgeo 1.2.1 M3C2 exercise used 672 core points. The repeat scan had no significant changes. The known changes produced 336 rises of 0.03 m and 336 falls of 0.01 m. A separate coverage gap left 60 unknown results. A probe checked both ends of the 0.24 m half-length cylinder. All 2,016 plotted cells matched their CSV positions and classes.</li>
+<li>Blender 5.1.0 imported the six controls and two 768-point clouds with one metre per unit. Maximum control difference was below 0.000001 m. This tests static geometry import and the instanced marker setup. No live renderer or stream recovery was tested.</li>
+</ul>
+<h2 id="verification-scores-and-limitations">Scores and limitations</h2>
+<p>The supplied 901-pose lesson gives a positional APE RMSE of 0.006176 m and a one-second RPE RMSE of 0.000174 m. The fixed-input score agreed within 1e-9 across the test environments. Last digits can vary with math libraries. The two separate 180-second plane runs had positional APE RMSEs of 0.00618 and 0.00730 m. Both wall-span errors were below 0.001 m on this geometry. Frame 799 of run A reached the iteration limit and remains in the score. The same condition appeared in the ARM64 guest.</p>
+<p>The optional KISS-ICP 1.3.0 comparison on these synthetic, slow-turning scans produced positional APE RMSEs of 2.975 and 3.040 m despite an end displacement under 0.18 m for each. Keep both results. This is a controlled failure example with a chosen parameter set. It does not predict the performance of either method on a physical LiDAR.</p>
+<p>The CVAT backend re-export preserved 10 frame associations, 4,030 ordered points, 10 ordinary labels, 4 ignore labels and 112 corners. A labels-only export was checked separately. This evaluates a data format, without an image stream or a browser-based annotation session.</p>
+<p>The motion fixture recovered a known +15 ms offset. The camera check matched 88 in-frame points out of 96, with separate static and moving holdouts. Reversed time offsets, wrong units, an invalid transform direction, reflected axes and changed geometry were rejected or flagged. The visibility exercise separated 6 unknown trials from 50 misses in 120 constructed observations. Two stem sections passed the exercise and four were withheld. None of these demonstrations determines actual axis signs, hardware modes, registration accuracy, crop or tree measurement performance, or fitness for navigation.</p>
+<p><a href="#start">Commands and installation</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/offline-lab/NOTICE.txt">Data and code licences</a></p>
+<a href="#top">Back to top ↑</a></section>
+<footer>Independent hobby project by makephysical-netizen. Synthetic exercises only.<details><summary>Licences</summary><pre>SR18 Offline Lab 0.1.0
+https://github.com/makephysical-netizen/sr18-studio/tree/main/offline-lab
+
+I built this as a hobby project. Product names identify compatible formats
+and tools. I am independent of their maintainers and the manufacturer.
+
+Code, guides, blank templates, settings, the browser app and tests use
+the MIT license in LICENSE. The bounded PCD reader is adapted from SR18
+Mount Planner 0.1.0, also by makephysical-netizen under that license.
+
+The original synthetic observations in sr18_lab/samples and lesson, the web
+exercise, synthetic data generated by this package and their reference
+results use CC BY 4.0. To share or adapt them, credit &quot;SR18 Offline Lab
+synthetic exercises&quot; by makephysical-netizen (2026), give the source URL
+above, link to https://creativecommons.org/licenses/by/4.0/ and indicate
+changes. The code license and data license apply to their respective parts.
+
+No sensor recording, manufacturer library, firmware, measured calibration,
+logo, third-party package or container image is bundled. Outside programs
+mentioned in the examples have separate terms. Your own inputs and results
+remain subject to their original rights. Check permissions before sharing.
+
+The geometry, timings and predictions are for offline evaluation and
+teaching. Do not use these exercises as a hardware acceptance test or to
+command a machine.
+
+MIT License
+
+Copyright (c) 2026 makephysical-netizen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer>
+</article></main></body></html>

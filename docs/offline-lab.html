@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SR18 Offline Lab · LiDAR zone counts, ROS 2 Jazzy, Gazebo, CVAT and survey tools</title>
+<meta name="description" content="Count entries, exits and dwell from anonymous tracks. Try eight tracks in your browser or download local PCD to LAS, GeoPackage, ROS 2 Jazzy, Gazebo and CVAT exercises.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/offline-lab.html">
+<meta property="og:title" content="Did it cross the zone? Try these eight LiDAR tracks.">
+<meta property="og:description" content="Play the synthetic example and see which crossings you can actually count. No sensor or sign-in needed.">
+<style>
+:root{--bg:#f5f6f3;--ink:#142b2b;--sub:#4d6260;--rule:#d4dfdb;--sea:#006653;--aqua:#63ecb4;--amber:#f8bd66;--night:#0e272a;--pale:#e3f1e8;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;color:var(--ink);background:var(--bg);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,figure,dl,dd,ol{margin:0}
+body{min-width:300px}
+a{color:var(--sea);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #4088ec;outline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=range],summary{cursor:pointer}
+button,.button{min-height:38px;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #bfd0ca;border-radius:8px;padding:8px 13px;color:var(--ink);text-decoration:none;background:white;font-size:14px;font-weight:600;line-height:1.3}
+button:hover,.button:hover{background:#ebf5f0;border-color:#8ab0a2}
+button:disabled{opacity:.48;cursor:default}
+button.primary,.button.primary{background:var(--sea);color:white;border-color:var(--sea)}
+button.primary:hover,.button.primary:hover{background:#004b40}
+main,header,footer{max-width:1232px;margin:auto;padding-inline:28px}
+header,.row,.tools,.brand,nav,.legend,.bar,.units{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:14px}
+header{padding-block:18px;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;text-decoration:none;color:var(--ink);font-size:17px;font-weight:740;letter-spacing:-.02em}
+.brand span{font-weight:460;color:var(--sub)}
+nav{gap:21px;font-weight:600;font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a.button:hover{text-decoration:none}
+.hero{align-items:end;margin:30px 0 23px;flex-wrap:wrap}
+h1{font-size:clamp(30px,3.3vw,47px);line-height:1.13;letter-spacing:-.045em;font-weight:680}
+.hero p{color:var(--sub);font-size:16px;max-width:730px;margin-top:10px}
+.tools{gap:8px;flex-wrap:wrap}
+.panel{background:white;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+.scope{display:flex;flex-direction:column;background:var(--night);color:#f2fcf8;border-radius:14px;position:relative;overflow:hidden;min-width:0}
+.scope.drag{outline:4px dashed var(--aqua);outline-offset:-12px}
+.scope .row{padding:17px 20px 6px;flex-wrap:wrap;z-index:1}
+.eyebrow,.code{font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.scope .eyebrow{color:#b6d7cf}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--aqua);font-weight:600}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#view{display:block;width:100%;height:100%;min-height:295px;max-height:465px;flex:1}
+.scope select,.bar select{color:#ebfbf4;background:#17383a;border-color:#416062}
+select{min-height:34px;max-width:210px;padding:4px 8px;border:1px solid var(--rule);border-radius:7px;font-size:13px}
+.legend{gap:15px;flex-wrap:wrap;color:#b6cdc6;padding:2px 20px 14px;font-size:12px}
+.legend i{display:inline-block;width:13px;border-top:2px solid var(--aqua);margin:0 6px 3px 0}
+.legend i.dash{border-top:2px dashed var(--amber)}
+.legend i.dot{border-top:2px dotted #93bdb2}
+.bar{padding:13px 18px;gap:12px;background:#092124;border-top:1px solid #355051}
+.bar button{min-width:75px;background:#cefae3;border:0;color:#10342e}
+.bar button:hover{background:#fff}
+.bar output{font:13px var(--mono);color:#edf9f3;white-space:nowrap}
+#seek{flex:1;min-width:45px;accent-color:var(--aqua);width:100%}
+aside{display:flex;flex-direction:column}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border-radius:14px 14px 0 0;overflow:hidden}
+.stats div{background:#fff;padding:15px 18px}
+.stats dt{font-size:13px;color:var(--sub)}
+.stats dd{font-size:30px;letter-spacing:-.035em;font-weight:680;line-height:1.2;overflow-wrap:anywhere}
+.stats div:last-child{background:#fff8e8}
+.stats div:first-child{background:#e5f6ef}
+.note{font-size:13px;line-height:1.55;color:var(--sub)}
+#summary{padding:12px 18px;border-bottom:1px solid var(--rule)}
+.settings{padding:17px 18px 18px}
+h2{font-size:19px;letter-spacing:-.025em;font-weight:680}
+h3{font-size:16px;letter-spacing:-.01em}
+.settings h2{font-size:16px}
+.reset{padding:0;background:none;color:var(--sea);border:0;min-height:26px;font-size:13px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 11px}
+label{display:block;font-size:12px;font-weight:550;color:var(--sub)}
+input[type=number]{display:block;min-width:0;width:100%;background:#fcfdfb;margin-top:4px;padding:6px 9px;border:1px solid #c6d4d0;border-radius:7px;color:var(--ink);font-size:14px}
+#status:not(:empty){margin:0 0 16px;background:var(--pale);padding:10px 15px;border-radius:8px;overflow-wrap:anywhere}
+#status.error:not(:empty){color:#862f29;background:#ffe6e1}
+#apply{width:100%;margin-top:12px}
+#apply.ready{background:#e5f6ef;color:var(--sea);border-color:#b1d8cb}
+.entries{margin-top:16px;padding:20px 22px 15px}
+.entries>.row{flex-wrap:wrap}
+.entries h2{margin-bottom:3px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+.scroll{margin-top:16px;overflow:auto}
+td,th{padding:9px 12px;border-bottom:1px solid #e1e8e5;white-space:nowrap}
+th{font-size:12px;color:var(--sub);background:#f6f8f6;font-weight:600}
+td:first-child button{color:var(--sea);background:none;border:0;padding:0;font:600 13px var(--mono);text-decoration:underline;text-underline-offset:.2em;min-height:25px}
+td em{color:var(--sea);font-weight:650;font-style:normal}
+tr.selected td{background:#f1f9f4}
+#pager{padding-top:10px}
+details{margin-top:15px;padding:15px 20px}
+summary{font-size:14px;font-weight:650}
+details p,details ul{margin:.75em 0 0;color:var(--sub);font-size:14px}
+code,pre{font-family:var(--mono);font-size:.93em}
+pre{padding:15px;border-radius:9px;background:#102d2e;color:#d7fae8;overflow:auto;margin:12px 0}
+#kit{padding:36px 0 16px}
+#kit>p{max-width:740px;margin:10px 0 14px;color:var(--sub)}
+#kit h2{font-size:27px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.paths a{padding:15px 2px 7px;border-top:2px solid #71a294;text-decoration:none;color:var(--ink)}
+.paths a:hover h3{text-decoration:underline}
+.paths p{color:var(--sub);margin-top:6px;font-size:14px}
+footer{padding-block:20px 44px;border-top:1px solid var(--rule)}
+footer pre{white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr) 300px}.legend{gap:10px}#view{min-height:260px}.bar{padding:12px;gap:7px}.brand span{display:none}}
+@media(max-width:815px){main,header,footer{padding-inline:16px}.lab{grid-template-columns:1fr}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats dd{font-size:24px}.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.paths{grid-template-columns:1fr}.hero{margin:22px 0 17px}#view{height:auto;aspect-ratio:760/406}.entries{padding:16px}.stats div{padding:12px}.bar output{font-size:12px}.scope .row{padding-inline:15px}}
+@media(max-width:555px){.not-small{display:none}.hero p{font-size:14px}nav{gap:11px}.brand{font-size:15px;gap:6px}nav .button{font-size:13px}.stats{grid-template-columns:1fr 1fr}.inputs{grid-template-columns:1fr 1fr}.tools{gap:5px}.tools button{padding:8px 10px;font-size:13px}.bar{flex-wrap:wrap}.bar output{order:4;width:100%;text-align:center}#view{min-height:205px}.scope .row{gap:8px}.scope select{max-width:150px}.legend{padding:8px 14px 12px}header{padding-block:13px}.settings input{font-size:16px}.row{gap:10px}.hero .tools{margin-top:3px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://makephysical-netizen.github.io/sr18-studio/"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="8" fill="#103333"/><path d="M5 21 11 14 18 17 25 8" stroke="#67e6b5" stroke-width="2"/><g fill="white"><circle cx="11" cy="14" r="2.3"/><circle cx="18" cy="17" r="2.3"/></g></svg>SR18 Studio <span>/ Offline Lab</span></a>
+<nav><a href="#kit" class="not-small">Quick start</a><a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/offline-lab" class="not-small">GitHub</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip" class="button primary" download>Download ZIP ↓</a></nav></header>
+<main>
+<div class="row hero"><div><h1>Did it cross the zone?</h1><p>Replay eight synthetic tracks. See which visits count, which turn back and what happens when a track disappears.</p></div>
+<div class="tools"><button id="sample">Use sample</button><button id="choose" class="primary">Open tracks CSV</button><input type="file" accept=".csv,text/csv" hidden id="file"></div></div>
+<p role="status" id="status" aria-live="polite"></p>
+<section class="lab" aria-label="Track explorer">
+<figure class="scope" id="drop">
+<div class="row"><span class="tag" id="source">Synthetic sample</span><span class="eyebrow not-small">Top view / metres</span><select id="track" aria-label="Select a track"><option value="">All tracks</option></select></div>
+<svg viewBox="0 0 760 406" role="img" id="view" aria-label="Top view of the zone and observed tracks"></svg>
+<figcaption class="legend"><span><i></i>Observed path</span><span><i class="dot"></i>Margin</span><span><i class="dash"></i>Uncertain interval</span></figcaption>
+<div class="bar">
+<button id="play">Replay</button><input type="range" id="seek" value="10000" min="0" max="10000" step="1" aria-label="Replay position">
+<output id="clock" for="seek">2.20 / 2.20 s</output>
+<select aria-label="Playback speed" id="speed"><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+</div>
+</figure>
+<aside class="panel">
+<dl class="stats">
+<div><dt>Entries</dt><dd id="entered">4</dd></div><div><dt>Exits</dt><dd id="left">4</dd></div>
+<div><dt>Observed inside</dt><dd id="inside">5.8 s</dd></div><div><dt>Unknown time</dt><dd id="lost">2.2 s</dd></div>
+</dl>
+<p class="note" id="summary"></p>
+<div class="settings">
+<div class="row"><h2>Zone settings</h2><button class="reset" id="defaults">Reset settings</button></div>
+<div class="inputs">
+<label>Left X (m)<input class="num" type="number" id="x0" step="any" value="-1"></label>
+<label>Right X (m)<input class="num" type="number" id="x1" step="any" value="1"></label>
+<label>Bottom Y (m)<input class="num" type="number" id="y0" step="any" value="-1"></label>
+<label>Top Y (m)<input class="num" type="number" id="y1" step="any" value="1"></label>
+<label>Margin (m)<input class="num" type="number" id="margin" step=".01" min="0" value=".10"></label>
+<label>Max gap (ms)<input class="num" type="number" id="gap" step="1" min="1" max="86400000" value="450"></label>
+</div>
+<p class="note">Cross the inner line to enter and the outer line to leave. A long gap ends the observed visit.</p>
+<button id="apply">Apply settings</button></div>
+</aside>
+</section>
+<section class="panel entries"><div class="row">
+<div><h2 id="eventTitle">Visit log</h2><p class="note">Select a time to jump to the observation. Times start at the first sample.</p></div>
+<div class="tools"><button id="unknown">Unknown CSV</button><button class="primary" id="save">Events CSV ↓</button></div></div>
+<div class="scroll"><table aria-labelledby="eventTitle">
+<thead><tr><th>Time</th><th>Track</th><th>Event</th><th>Edge</th><th>Path</th><th>Inside</th><th>Transition window</th></tr></thead><tbody id="events"></tbody></table></div>
+<div id="pager" class="row" hidden><button id="prior">Previous</button><span id="page" class="note"></span><button id="next">Next</button></div>
+</section>
+<details class="panel" id="format"><summary>How to use your own tracks</summary>
+<p>Have fixed-view PCD files? <a href="offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence">Create short track segments with the Python example</a>, then import the resulting tracks.csv.</p>
+<p>Import a local CSV or drop it on the map. Files stay in this tab. Use anonymous IDs and a single coordinate frame in metres. The page starts with existing tracks. It cannot detect people or assign identities to raw point clouds.</p>
+<pre>time_ns,track,x_m,y_m,visible
+0,A,-1.55,0.40,1
+200000000,A,-1.25,0.40,1
+400000000,A,,,0</pre>
+<p>Use integer timestamps in nanoseconds, in order per ID. When visible is 0, leave both coordinates empty. Use up to 64 tracks, 15,000 rows and 4 MiB here. Larger CSV files can use Python. In spreadsheets, import time columns as text to preserve nanoseconds.</p>
+<p>Totals span the whole selected track or all tracks, even during playback. Time is summed per track. Observed inside time counts adjacent samples that stay inside under the margin rule. Transition windows and uncertain intervals are separate. A straight jump across the zone with no inside observation creates no visit. An open start means that an entry could have happened before observation resumed.</p>
+<p id="durations"></p>
+<div class="tools" style="margin-top:12px"><button id="gettracks">Sample tracks CSV</button><button id="gettruth">Expected events CSV</button></div>
+</details>
+<section id="kit">
+<h2>Run the rest of the lab offline</h2>
+<p>Unzip the lab and run these commands from its root with Python 3.9 or newer. Choose a new output folder. The basic checks use only the Python standard library.</p>
+<pre>python3 -m sr18_lab demo my-run
+python3 -m sr18_lab check-cuboids my-run/cuboids/sly.zip</pre>
+<p>Open <code>my-run/summary.json</code>. Look for 8 matched events, 3.0 m³, 10 labelled frames and a recovered 15 ms delay. These are synthetic references. No sensor calibration is implied.</p>
+<div class="tools"><a class="button primary" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab 0.1.0 ZIP ↓</a><a class="button" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl">Python wheel ↓</a><a class="button" href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/offline-lab-v0.1.0">Checksums &amp; notes</a></div>
+<div class="paths">
+<a href="offline-lab-guide.html#ros"><h3>Replay a ROS 2 bag ↗</h3><p>Build on Jazzy, replay seven frames with IMU and TF, then try the optional Gazebo and Nav2 checks.</p></a>
+<a href="offline-lab-guide.html#survey"><h3>Bring PCD into a survey tool ↗</h3><p>Use local coordinates in PDAL, CloudCompare, QGIS and Blender. Check the volume of a known box.</p></a>
+<a href="offline-lab-guide.html#learning"><h3>Check a map or annotation ↗</h3><p>Score a loop, test CVAT cuboids or compare sensor time against an independent reference.</p></a>
+</div>
+<p><a href="offline-lab-guide.html">Read the complete guide</a> · <a href="offline-lab-guide.html#verification">Verification</a></p>
+<p><a href="https://makephysical-netizen.github.io/sr18-studio/mount-planner.html">Check an installation</a> · <a href="https://makephysical-netizen.github.io/sr18-studio/quality.html">Inspect a recording</a> · <a href="https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html">Convert ROS 2 MCAP</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/issues">Report an issue</a></p>
+</section>
+</main>
+<footer class="note">I maintain this as a hobby project. It is independent of the sensor manufacturer. Local data stays in the browser. External links open only when you follow them.
+<details class="panel"><summary>Code and sample licences</summary><pre>SR18 Offline Lab 0.1.0
+https://github.com/makephysical-netizen/sr18-studio/tree/main/offline-lab
+
+I built this as a hobby project. Product names identify compatible formats
+and tools. I am independent of their maintainers and the manufacturer.
+
+Code, guides, blank templates, settings, the browser app and tests use
+the MIT license in LICENSE. The bounded PCD reader is adapted from SR18
+Mount Planner 0.1.0, also by makephysical-netizen under that license.
+
+The original synthetic observations in sr18_lab/samples and lesson, the web
+exercise, synthetic data generated by this package and their reference
+results use CC BY 4.0. To share or adapt them, credit &quot;SR18 Offline Lab
+synthetic exercises&quot; by makephysical-netizen (2026), give the source URL
+above, link to https://creativecommons.org/licenses/by/4.0/ and indicate
+changes. The code license and data license apply to their respective parts.
+
+No sensor recording, manufacturer library, firmware, measured calibration,
+logo, third-party package or container image is bundled. Outside programs
+mentioned in the examples have separate terms. Your own inputs and results
+remain subject to their original rights. Check permissions before sharing.
+
+The geometry, timings and predictions are for offline evaluation and
+teaching. Do not use these exercises as a hardware acceptance test or to
+command a machine.
+
+MIT License
+
+Copyright (c) 2026 makephysical-netizen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer>
+<script id="tracksSource" type="text/plain">time_ns,track,x_m,y_m,visible
+0,A,-1.55,0.4,1
+0,B,1.4,-0.42,1
+0,C,-0.4,1.45,1
+0,D,0.4,-1.4,1
+0,E,-1.4,0.04,1
+0,F,-1.18,-0.6,1
+0,G,0.1,-1.45,1
+0,H,-0.95,0.8,1
+200000000,A,-1.25,0.4,1
+200000000,B,1.2,-0.42,1
+200000000,C,-0.4,1.2,1
+200000000,D,0.4,-1.19,1
+200000000,E,1.4,0.04,1
+200000000,F,-1.01,-0.6,1
+200000000,G,0.1,-1.23,1
+200000000,H,-0.86,0.76,1
+400000000,A,-1.02,0.4,1
+400000000,B,0.94,-0.42,1
+400000000,C,-0.4,0.84,1
+400000000,F,-0.93,-0.6,1
+400000000,G,0.1,-1.05,1
+400000000,H,-0.6,0.59,1
+600000000,A,-0.78,0.4,1
+600000000,A,-0.78,0.4,1
+600000000,B,0.83,-0.42,1
+600000000,C,-0.4,0.56,1
+600000000,F,-1.09,-0.6,1
+600000000,G,0.1,-0.86,1
+600000000,H,-0.42,0.6,1
+800000000,A,-0.43,0.4,1
+800000000,B,0.71,-0.42,1
+800000000,C,,,0
+800000000,C,,,0
+800000000,F,-0.98,-0.6,1
+800000000,G,0.1,-0.62,1
+800000000,H,-0.32,0.62,1
+1000000000,A,-0.11,0.4,1
+1000000000,B,0.87,-0.42,1
+1000000000,C,,,0
+1000000000,F,-1.16,-0.6,1
+1000000000,G,0.1,-0.32,1
+1000000000,H,-0.2,0.71,1
+1200000000,A,0.14,0.4,1
+1200000000,B,0.97,-0.42,1
+1200000000,C,-0.4,-0.35,1
+1200000000,G,0.1,-0.07,1
+1400000000,A,0.45,0.4,1
+1400000000,B,1.04,-0.42,1
+1400000000,C,-0.4,-0.59,1
+1400000000,D,0.4,0.35,1
+1400000000,G,0.1,0.22,1
+1600000000,A,0.82,0.4,1
+1600000000,B,0.95,-0.42,1
+1600000000,C,-0.4,-0.93,1
+1600000000,D,0.4,0.48,1
+1600000000,G,0.1,0.51,1
+1800000000,A,1.03,0.4,1
+1800000000,B,1.16,-0.42,1
+1800000000,B,1.16,-0.42,1
+1800000000,C,-0.4,-1.27,1
+1800000000,D,0.4,0.64,1
+1800000000,G,0.1,0.78,1
+2000000000,A,1.28,0.4,1
+2000000000,B,1.37,-0.42,1
+2000000000,D,0.4,0.8,1
+2000000000,G,0.1,1.02,1
+2200000000,A,1.6,0.4,1
+2200000000,D,0.4,0.85,1
+2200000000,G,0.1,1.19,1
+</script>
+<script id="truthSource" type="text/plain">track,time_ns,kind,edge,movement
+C,400000000,enter,north,
+A,600000000,enter,west,
+B,600000000,enter,east,
+G,600000000,enter,south,
+B,1800000000,exit,east,return
+C,1800000000,exit,south,open_start
+A,2000000000,exit,east,through
+G,2200000000,exit,north,through
+</script>
+<script>
+"use strict";
+function requireInput(ok, message) {
+  if (!ok) throw Error(message);
+}
+const order = (a, b) => a === b ? 0 : a < b ? -1 : 1;
+function metric(input) {
+  const n = Number(input);
+  requireInput(/^[-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][-+]?[0-9]+)?$/.test(String(input))
+       && Number.isFinite(n) && Math.abs(n) <= 1e7, "Use finite metre values within ±10,000,000.");
+  return n;
+}
+const HEADER = "time_ns,track,x_m,y_m,visible";
+const COLUMNS = ["track","time_ns","kind","edge","movement","dwell_ns","bracket_ns"];
+function readCSV(source) {
+  const lines = source.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").replace(/\n$/,"").split("\n");
+  const split = row => row.split(",").map(field => /^"[^"]*"$/.test(field) ? field.slice(1,-1) : field);
+  requireInput(split(lines.shift()).join(",") === HEADER, "Expected the header " + HEADER);
+  requireInput(lines.length >= 1 && lines.length <= 15000, "Use 1 to 15,000 rows. Python can handle larger files.");
+  const groups = new Map();
+  let first=2n**63n, last=0n, duplicates=0;
+  lines.forEach((s,index) => {
+    const row = split(s), [time,id,x,y,v] = row;
+    const error = "Check the track, time or visible position on line "+(index+2)+".";
+    requireInput(row.length===5 && /^(0|[1-9][0-9]{0,18})$/.test(time) && BigInt(time)<2n**63n &&
+      /^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/.test(id) && (v==="1" || (v==="0" && !x && !y)),error);
+    const t=BigInt(time), point=v==="1" ? [metric(x),metric(y)] : null;
+    if (!groups.has(id)) groups.set(id,[]);
+    const values=groups.get(id), previous=values[values.length-1];
+    if (previous) {
+      requireInput(previous.t<=t,"Time runs backwards on line "+(index+2)+".");
+      if (previous.t===t) {
+        requireInput(JSON.stringify(previous.point)===JSON.stringify(point),"Conflicting duplicate on line "+(index+2)+".");
+        duplicates++;return;
+      }
+    }
+    values.push({t,point});
+    if (t<first) first=t;
+    if (t>last) last=t;
+  });
+  requireInput(groups.size<=64,"Open up to 64 tracks in the browser. Use Python for larger sessions.");
+  return {groups,first,last,duplicates,rows:lines.length};
+}
+function rules(data,bounds,margin,gapMs) {
+  const [x,y,X,Y]=bounds.map(metric), m=metric(margin);
+  requireInput(m>=0 && Math.min(X-x,Y-y)>2*m,"Leave an interior wider than twice the margin along both axes.");
+  requireInput(Number.isInteger(gapMs) && gapMs>0 && gapMs<=86400000,"Choose a gap of 1 to 86,400,000 whole milliseconds.");
+  const gap=BigInt(gapMs)*1000000n;
+  const l=x+m,b=y+m,r=X-m,t=Y-m;
+  function classify(p,prior) {
+    if(!p)return null;
+    if(p[0]>=l && p[0]<=r && p[1]>=b && p[1]<=t)return true;
+    if(p[0]<x-m || p[0]>X+m || p[1]<y-m || p[1]>Y+m)return false;
+    return prior;
+  }
+  function side(p) {
+    const edges=[];
+    if(p[0]<l)edges.push("west"); if(p[0]>r)edges.push("east");
+    if(p[1]<b)edges.push("south"); if(p[1]>t)edges.push("north");
+    return edges.length===1?edges[0]:"ambiguous";
+  }
+  function crossed(p,q) {
+    let lo=0, hi=1;
+    for(let i=0;i<2;i++) {
+      const low=i?b:l, high=i?t:r;
+      if(p[i]===q[i]) { if (p[i]<=low || p[i]>=high) return false; continue; }
+      const a=(low-p[i])/(q[i]-p[i]), z=(high-p[i])/(q[i]-p[i]);
+      lo=Math.max(lo,Math.min(a,z)); hi=Math.min(hi,Math.max(a,z));
+    }
+    return lo<hi;
+  }
+  function label(a,b) {
+    if(!a)return "open_start";
+    if(a==="ambiguous"||b==="ambiguous")return "ambiguous";
+    if(a===b)return "return";
+    return ({west:"east",east:"west",south:"north",north:"south"})[a]===b?"through":"turn";
+  }
+  const events=[],unknown=[],tracks=[];
+  for(const id of Array.from(data.groups.keys()).sort(order)) {
+    const samples=data.groups.get(id);
+    let prev=null, origin=null, dwell=0n;
+    let inside=0n, outside=0n, unobserved=0n, transition=0n, visits=0, exits=0;
+    const path=[];
+    for(const row of samples) {
+      const dt=prev?row.t-prev.t:0n;
+      const before=prev?prev.after:null;
+      let reason=prev?(!prev.point||!row.point?"unobserved":dt>gap?"gap":""):"";
+      const after=classify(row.point,reason?null:before);
+      if(prev) {
+        if(!reason && (before===null || after===null)) reason="unresolved_band";
+        if(!reason && before===false && after===false && crossed(prev.point,row.point)) reason="unseen_crossing";
+        if(reason) {
+          unobserved+=dt; origin=null; dwell=0n;
+          const last=unknown[unknown.length-1];
+          if(last && last.track===id && last.reason===reason && last.end_ns===prev.t)last.end_ns=row.t;
+          else unknown.push({track:id,start_ns:prev.t,end_ns:row.t,reason});
+        } else if(before!==after) {
+          transition+=dt;
+          const edge=side(after?prev.point:row.point);
+          events.push({track:id,time_ns:row.t,kind:after?"enter":"exit",edge,movement:after?"":label(origin,edge),
+                       dwell_ns:after?0n:dwell,bracket_ns:dt});
+          if(after)visits++;else exits++;
+          origin=after?edge:null; dwell=0n;
+        } else if(after) { inside+=dt;dwell+=dt; }
+        else outside+=dt;
+      }
+      prev={...row,after,reason};path.push(prev);
+    }
+    requireInput(inside+outside+unobserved+transition===prev.t-samples[0].t,"Time accounting failed.");
+    tracks.push({id,path,inside,outside,unobserved,transition,visits,exits});
+  }
+  events.sort((a,b)=>order(a.time_ns,b.time_ns)||order(a.track,b.track));
+  return {bounds:[x,y,X,Y],margin:m,tracks,events,unknown};
+}
+function asCSV(rows,columns) {
+  return [columns.join(","),...rows.map(r=>columns.map(k=>String(r[k])).join(","))].join("\n")+"\n";
+}
+
+const $=id=>document.getElementById(id);
+const defaults={x0:"-1",y0:"-1",x1:"1",y1:"1",margin:"0.10",gap:"450"};
+const sample=$("tracksSource").textContent;
+let input, result, page=0, stamp=0n, token=null, pending=0, dirty=false;
+function message(text,bad=false) {
+  $("status").className=bad?"error":"";
+  $("status").textContent=text;
+}
+function stop() {
+  if(token!==null)cancelAnimationFrame(token);
+  token=null;
+  $("play").textContent=stamp>=input.last?"Replay":"Play";
+}
+function at(t) { return Number(t-input.first)/1e9; }
+function showTime(ns) {
+  const n=Number(ns)/1e9;
+  if(n>0&&n<.0001)return "<0.1 ms";
+  if(n>0&&n<.1)return +(n*1000).toFixed(3)+" ms";
+  return +n.toFixed(3)+" s";
+}
+const active=()=>result.tracks.filter(t=>!$("track").value || $("track").value===t.id);
+const filtered=list=>list.filter(e=>!$("track").value || $("track").value===e.track);
+function svg(key,props={},text) {
+  const node=document.createElementNS("http://www.w3.org/2000/svg",key);
+  for (const [name,v] of Object.entries(props))node.setAttribute(name,v);
+  if(text!==undefined)node.textContent=text;
+  $("view").appendChild(node);
+  return node;
+}
+const palette=["#7eebc0","#86cfff","#f8cf82","#f5928d","#d3baff","#7be7ea","#b2eb8c","#ffacd0"];
+function draw() {
+  $("view").replaceChildren();
+  const [x,y,X,Y]=result.bounds,m=result.margin;
+  let minx=x-m,maxx=X+m,miny=y-m,maxy=Y+m;
+  for(const a of result.tracks)for(const {point:p} of a.path)if(p) {
+    minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1]);
+  }
+  const scale=Math.min(622/(maxx-minx),338/(maxy-miny));
+  const sx=a=>380+(a-minx-(maxx-minx)/2)*scale;
+  const sy=a=>198-(a-miny-(maxy-miny)/2)*scale;
+  const line=(x1,y1,x2,y2,stroke,width=1,more={})=>svg("line",{x1,y1,x2,y2,stroke,"stroke-width":width,...more});
+  const print=(x,y,text,fill="#a5bfba",size=13,anchor="start")=>svg("text",{x,y,fill,"font-size":size,
+      "text-anchor":anchor,"font-family":"ui-monospace,monospace"},text);
+  const raw=54/scale,mag=10**Math.floor(Math.log10(raw));
+  const step=([1,2,5,10].find(v=>v*mag>=raw)||10)*mag;
+  const left=minx+(maxx-minx)/2-380/scale;
+  const bottom=miny+(maxy-miny)/2-208/scale;
+  const rounded=a=>String(+a.toPrecision(6));
+  for(let i=0;i<=19;i++){
+    const v=(Math.ceil(left/step)+i)*step,px=sx(v);
+    if(px>760)break;
+    line(px,0,px,377,v===0?"#3e6866":"#204145");
+    if(px>48 && px<717 && (i%2===0||step*scale>85))print(px,397,rounded(v),"#94b8b6",12,"middle");
+  }
+  for(let i=0;i<=10;i++){
+    const v=(Math.ceil(bottom/step)+i)*step,py=sy(v);
+    if(py<0)break;
+    line(0,py,760,py,v===0?"#3e6866":"#204145");
+    if(py>18&&py<363)print(18,py+4,rounded(v),"#94b8b6",12);
+  }
+  const rect=(a,stroke,fill,width,dash)=>svg("rect",{x:sx(x+a),y:sy(Y-a),width:(X-x-2*a)*scale,height:(Y-y-2*a)*scale,stroke,fill,
+         "stroke-width":width,"stroke-dasharray":dash,"rx":2});
+  rect(0,"#6cdbb1","rgba(55,190,144,.115)",1.75,"none");
+  if(m>0){rect(m,"#629e90","none",1.2,"3 5");rect(-m,"#629e90","none",1.2,"3 5");}
+  if((X-x)*scale>122 && (Y-y)*scale>94)print(sx(x)+12,sy(Y)+20,"ZONE","#8bdfbe",12);
+  print(734,397,"X m","#c9e6dc",12,"middle");print(19,16,"Y m","#c9e6dc",12);
+  const markers=[];
+  for(const [index,a] of result.tracks.entries()){
+    if($("track").value && a.id!==$("track").value)continue;
+    const c=palette[index%palette.length];
+    let p=null,lastVisible=null,segment="",gap="",dots="",needsGap=false;
+    for(const row of a.path){
+      if(row.t>stamp)break;
+      if(!row.point){p=null;needsGap=true;continue;}
+      const [a0,a1]=row.point, loc=[sx(a0),sy(a1)];
+      const design=(x,y)=>x.toFixed(2)+" "+y.toFixed(2);
+      if(lastVisible && (needsGap||row.reason))gap+="M"+design(...lastVisible)+"L"+design(...loc);
+      else if(p)segment+="M"+design(...p)+"L"+design(...loc);
+      dots+="M"+design(...loc)+"h.01";
+      p=lastVisible=loc;needsGap=false;
+    }
+    const path=(d,color,w,opacity,dash)=>d&&svg("path",{d,fill:"none",stroke:color,"stroke-width":w,"stroke-opacity":opacity,
+                      "stroke-linecap":"round","stroke-dasharray":dash});
+    path(gap,"#ffc66e",1.8,.82,"4 7");
+    path(segment,c,2.9,.85,"none");path(dots,c,5,.95,"none");
+    if(p)markers.push({id:a.id,c,p,inactive:stamp>a.path[a.path.length-1].t});
+  }
+  for(const {id,c,p:[u,v],inactive} of markers) {
+    svg("circle",{cx:u,cy:v,r:6,fill:inactive?"#132b2d":c,stroke:inactive?c:"#112d2f","stroke-width":2.2});
+    const anchor=u>580?"end":"start",txt=print(u+(anchor==="start"?10:-10),v-7,
+                id.length>12?id.slice(0,11)+"…":id,c,15,anchor);
+    txt.setAttribute("font-weight","bold");txt.setAttribute("paint-order","stroke");txt.setAttribute("stroke","#0a2528");txt.setAttribute("stroke-width","4");
+  }
+  $("clock").textContent=at(stamp).toFixed(2)+" / "+at(input.last).toFixed(2)+" s";
+  $("seek").value=input.first===input.last?10000:Number((stamp-input.first)*10000n/(input.last-input.first));
+  if(token===null)$("play").textContent=stamp>=input.last?"Replay":"Play";
+  for(const tr of $("events").querySelectorAll("tr"))tr.classList.toggle("selected",tr.dataset.ns===String(stamp));
+}
+function table() {
+  const tracks=active(),events=filtered(result.events), unknown=filtered(result.unknown);
+  const sum=k=>tracks.reduce((total,q)=>total+q[k],0n);
+  $("entered").textContent=events.filter(e=>e.kind==="enter").length;
+  $("left").textContent=events.filter(e=>e.kind==="exit").length;
+  $("inside").textContent=showTime(sum("inside"));
+  $("lost").textContent=showTime(sum("unobserved"));
+  const through=events.filter(e=>e.movement==="through").length,returns=events.filter(e=>e.movement==="return").length;
+  $("summary").textContent=tracks.length+" of "+result.tracks.length+" tracks · "+through+" through · "+returns+" returned. Whole-session totals.";
+  $("durations").textContent="Also accounted for: "+showTime(sum("outside"))+" outside and "+showTime(sum("transition"))+
+     " in transition. The full input contains "+input.duplicates+" identical duplicate rows, counted once.";
+  const maxPage=Math.max(1,Math.ceil(events.length/20));
+  page=Math.max(0,Math.min(page,maxPage-1));
+  $("pager").hidden=maxPage===1;$("prior").disabled=page===0;$("next").disabled=page===maxPage-1;
+  $("page").textContent=(page+1)+" / "+maxPage;
+  $("events").replaceChildren();
+  $("eventTitle").textContent="Visit log · "+events.length+" events";
+  $("unknown").textContent="Unknown CSV ("+unknown.length+")";
+  function cell(row,txt) {const td=document.createElement("td");td.textContent=txt;row.appendChild(td);return td;}
+  if(!events.length){
+    const tr=document.createElement("tr");
+    cell(tr,"No confirmed transitions. Try another track or check your zone.").colSpan=7;$("events").appendChild(tr);
+  }
+  for(const event of events.slice(20*page,20*(page+1))){
+    const tr=document.createElement("tr"),jump=document.createElement("button");
+    tr.dataset.ns=String(event.time_ns);
+    jump.textContent=showTime(event.time_ns-input.first);
+    jump.setAttribute("aria-label","Jump to "+jump.textContent+" for track "+event.track);
+    jump.onclick=()=>{stop();stamp=event.time_ns;draw();$("drop").scrollIntoView({block:"nearest"});};
+    cell(tr,"").appendChild(jump);cell(tr,event.track);
+    const badge=document.createElement("em");badge.textContent=event.kind;cell(tr,"").appendChild(badge);
+    cell(tr,event.edge);cell(tr,event.movement.replace("_"," ")||"—");
+    cell(tr,event.kind==="exit"?showTime(event.dwell_ns):"—");cell(tr,showTime(event.bracket_ns));
+    $("events").appendChild(tr);
+  }
+  draw();
+}
+function use(data,label,reset) {
+  const param=key=>reset?defaults[key]:$(key).value;
+  const next=rules(data,["x0","y0","x1","y1"].map(param),param("margin"),Number(param("gap")));
+  requireInput(next.bounds[2]-next.bounds[0]>=1e-6 && next.bounds[3]-next.bounds[1]>=1e-6,"Use a zone at least one micrometre wide and tall.");
+  if(input)stop();
+  if(reset)for(const [k,v] of Object.entries(defaults))$(k).value=v;
+  const selected=input===data?$("track").value:"";
+  input=data;result=next;page=0;stamp=input.last;
+  $("track").replaceChildren(new Option("All tracks",""));
+  for(const a of next.tracks)$("track").append(new Option("Track "+a.id,a.id));
+  $("track").value=selected;$("source").textContent=label;
+  $("play").disabled=$("seek").disabled=input.last===input.first;
+  dirty=false;$("save").disabled=$("unknown").disabled=false;
+  $("apply").classList.add("ready");$("apply").textContent="Settings applied";
+  table();
+}
+function apply(reset=false) {
+  try {use(input,$("source").textContent,reset);message("Zone updated.");}
+  catch(err){message(err.message+" Previous results remain on screen.",true);}
+}
+function play(){
+  if(token!==null){stop();return;}
+  if(stamp>=input.last)stamp=input.first;
+  let previous=performance.now();
+  function advance(now) {
+    stamp+=BigInt(Math.max(0,Math.round((now-previous)*1e6*Number($("speed").value))));
+    previous=now;
+    if(stamp>=input.last){stamp=input.last;stop();draw();return;}
+    draw();token=requestAnimationFrame(advance);
+  }
+  $("play").textContent="Pause";token=requestAnimationFrame(advance);
+}
+function download(name,text) {
+  const el=document.createElement("a");
+  el.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));el.download=name;
+  document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),30000);
+}
+async function openLocal(files) {
+  const id=++pending;
+  try {
+    requireInput(files.length===1 && /\.csv$/i.test(files[0].name) && files[0].size<=4194304,"Choose one CSV of up to 4 MiB.");
+    const text=await files[0].text();if(id!==pending)return;
+    const parsed=readCSV(text);
+    use(parsed,"Local CSV",false);
+    message("Loaded "+parsed.rows+" rows locally. Check the zone bounds before interpreting the counts.");
+  } catch(err){if(id===pending)message(err.message+" The displayed data has not changed.",true);}
+}
+$("choose").onclick=()=>$("file").click();
+$("file").onchange=()=>{const files=Array.from($("file").files);$("file").value="";if(files.length)openLocal(files);};
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("drag");};
+$("drop").ondragleave=()=>$("drop").classList.remove("drag");
+$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("drag");openLocal(e.dataTransfer.files);};
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>e.preventDefault());
+$("sample").onclick=()=>{pending++;use(readCSV(sample),"Synthetic sample",true);message("Sample restored. Compare the eight events with the expected CSV.");};
+$("save").onclick=()=>download("events.csv",asCSV(filtered(result.events),COLUMNS));
+$("unknown").onclick=()=>download("unknown.csv",asCSV(filtered(result.unknown),["track","start_ns","end_ns","reason"]));
+$("gettracks").onclick=()=>download("tracks.csv",sample);
+$("gettruth").onclick=()=>download("truth.csv",$("truthSource").textContent);
+$("prior").onclick=()=>{page--;table();};
+$("next").onclick=()=>{page++;table();};
+$("track").onchange=()=>{stop();page=0;table();};
+$("play").onclick=play;
+$("seek").oninput=()=>{stop();stamp=input.first+(input.last-input.first)*BigInt($("seek").value)/10000n;draw();};
+$("defaults").onclick=()=>apply(true);
+$("apply").onclick=()=>apply(false);
+document.querySelectorAll(".num").forEach(field=>{
+  field.oninput=()=>{dirty=true;$("apply").classList.remove("ready");$("apply").textContent="Apply settings";
+    $("save").disabled=$("unknown").disabled=true;message("Apply the edited settings to update the previous results.");};
+  field.onkeydown=e=>{if(e.key==="Enter")apply(false);};
+});
+use(readCSV(sample),"Synthetic sample",true);
+
+</script>
+</body>
+</html>
