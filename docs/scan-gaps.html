@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Missing LiDAR scan angles with zero CRC errors? · SR18 Scan Gaps</title>
+<meta name="description" content="Explore a 17-step gap in a synthetic LiDAR sweep. Open an SR18 Capture Quality JSON report locally. Inspect azimuth, packet timing, IMU gaps, standby and fault counts.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html">
+<meta property="og:title" content="A slice of my LiDAR scan is missing. The CRC count is zero.">
+<meta property="og:description" content="Test an angle on the example scan, or open your own SR18 RAW quality report locally. No sensor or installation needed for the example.">
+<meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#09161d;--panel:#10232c;--ink:#eff8f8;--sub:#b0c8cf;--line:#2b4753;--sea:#78e8cd;--hot:#ffba70;--cool:#87caff;--dim:#83a0ad;color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{max-width:1100px;width:92%;margin:auto}nav,footer,.actions,.summary,.dialHead,.leg{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+nav{padding:1.25rem 0;border-bottom:1px solid var(--line);font-size:.93rem}nav>a:first-child{color:var(--ink);font-weight:700;text-decoration:none;margin-right:auto}a{color:var(--sea);text-underline-offset:4px}
+header{padding:clamp(20px,3vw,38px) 0 20px}h1,h2,h3,p,figure,dl{margin:0}h1{font-size:clamp(1.95rem,4.5vw,3.7rem);line-height:1.07;letter-spacing:-.042em;max-width:19em}h2{font-size:1.27rem;line-height:1.28;letter-spacing:-.01em}h3{font-size:1rem}p{color:var(--sub)}header p{margin-top:14px;max-width:53rem;font-size:1.07rem}
+small,.small,footer{font-size:.88rem;color:var(--sub)}.kicker{margin:0 0 9px;font-size:.72rem;color:var(--sea);font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+button,.pick,select,input[type=number]{border:1px solid #4b6974;background:#1a3540;padding:.64rem .95rem;border-radius:8px;color:var(--ink);font:inherit;min-height:44px}
+button,.pick,select{cursor:pointer}button:hover,.pick:hover{border-color:var(--sea)}button:disabled{opacity:.5;cursor:default}button.primary,.pick{background:var(--sea);color:#072923;font-weight:680;border-color:transparent}
+:focus-visible,.pick:focus-within{outline:3px solid var(--hot);outline-offset:4px}.pick{position:relative}.pick input{opacity:0;position:absolute;width:100%;height:100%;inset:0;cursor:pointer;max-width:100%}
+.actions{gap:10px 14px}.status{margin:.6rem 0;color:var(--sub);font-size:.9rem;min-height:1.35em}.warning{color:var(--hot)}.alert{padding:14px 16px;border:1px solid var(--hot);border-radius:8px;background:#30261d;color:#ffe2c4}
+.summary{gap:5px 10px;margin:18px 0 12px}.summary strong,.tag{font-weight:650;letter-spacing:.01em}.tag{font-size:.82rem;padding:4px 9px;color:var(--sea);background:#163d3a;border-radius:5px}
+.summary small{margin-left:auto}.grid,.stats,.split{display:grid;gap:15px}.grid{grid-template-columns:1fr 1.08fr}.split{grid-template-columns:1fr 1fr;margin-top:15px}.stats{grid-template-columns:repeat(4,1fr);margin-top:15px}
+.box{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:clamp(14px,2.05vw,23px)}
+.box p+p,.box h2+p,.box h3+p,.box a+p{margin-top:.6em}.stats .box{padding:16px 18px}.stats strong{font-size:1.6rem;line-height:1.27;display:block;margin:.2rem 0}
+.dialHead{justify-content:space-between;gap:8px}.dialHead select{padding:.45rem .5rem;max-width:100%;font-size:.9rem}.dial{width:min(100%,340px);margin:auto;display:block}
+.dial text{fill:var(--sub);font-size:13px;text-anchor:middle}.dial .number{font-size:30px;font-weight:700;fill:var(--ink)}.dial .detail{font-size:14px;fill:var(--hot)}
+.leg{justify-content:center;gap:12px;font-size:.83rem;color:var(--sub)}.leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3em}.leg b:first-child{background:var(--hot)}.leg span+span b:first-child{background:var(--cool)}figcaption{padding-top:10px}
+#diagnosis{font-size:clamp(1.32rem,2.6vw,1.8rem);line-height:1.24}.facts{margin:1rem 0;display:grid;gap:7px}.facts>div{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--line)}dt{color:var(--sub)}dd{font-weight:600;margin:0}
+#probe{border-left:3px solid var(--cool);padding-left:.95rem}.target{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.target input{width:6.5em;padding:6px 8px}input[type=range]{width:100%;display:block;margin:.65rem 0;height:24px;accent-color:var(--cool)}#answer{font-size:1rem;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:12px}th,td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:550;color:var(--sub)}
+details{margin-top:12px}summary{font-weight:600;color:var(--sea);cursor:pointer}summary+p{margin-top:9px}
+code,pre{font:.93rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}pre{word-break:break-word;white-space:pre-wrap;background:#081820;color:#dbf9f1;padding:13px;border-radius:8px}code{overflow-wrap:anywhere}
+#use{margin-top:18px;scroll-margin-top:12px}#use p{max-width:55rem}.foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}footer{padding:24px 0 36px;justify-content:space-between}footer p{max-width:48rem}strong{color:var(--ink)}[hidden]{display:none!important}h1,h2,p,small,td,dd{overflow-wrap:anywhere}
+@media(max-width:810px){.grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .box{padding:12px}.stats strong{font-size:1.4rem}.grid,.stats,.split{gap:10px}.dial{max-width:295px}.summary small{margin:0;width:100%}nav{gap:8px 15px}nav>a:first-child{width:100%}.status{min-height:0}.dialHead select{max-width:100%}}
+@media(max-width:390px){.box{padding:12px}.stats .box{padding:10px}.stats strong{font-size:1.2rem}body{font-size:.95rem}th,td{padding:6px 2px;font-size:.87rem}.target{gap:4px}.pick,button{padding:9px 11px}}
+</style></head>
+<body>
+<nav aria-label="Project"><a href="./">SR18 Studio / Scan Gaps</a><a href="start.html">Task finder</a><a href="#use">Check my recording</a><a href="quality.html">Capture Quality</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a></nav>
+<main>
+<header><p id="headline" class="kicker">LiDAR data quality · Interactive example</p><h1 id="topic">Zero CRC errors. Where did that slice of my scan go?</h1>
+<p id="intro">The example jumps 10.8° between consecutive packets. Try moving the probe from 50° to the edge of the gap.</p></header>
+<div class="actions">
+<label class="pick">Open report JSON<input id="pick" type="file" accept=".json,application/json" aria-label="Open report JSON from SR18 Capture Quality"></label>
+<button id="demo" type="button">Reset example</button>
+<a href="#use">I have a RAW file</a></div>
+<p id="message" role="status" class="status">Files stay in this tab. Nothing is uploaded.</p>
+<noscript><p class="alert">JavaScript is required for this interactive view. The <a href="quality.html">offline commands</a> work without it.</p></noscript>
+<div id="results" hidden>
+<div class="summary"><span id="source" class="tag"></span><strong id="profile"></strong><small id="scope"></small></div>
+<div class="grid">
+<figure class="box"><div class="dialHead"><h2>Angle jump</h2><select id="events" aria-label="Sampled packet interval"></select></div>
+<svg viewBox="0 0 320 308" class="dial" role="img" aria-labelledby="angleTitle angleDesc">
+<title id="angleTitle">Selected packet interval</title><desc id="angleDesc">Angle increases clockwise from zero at the top.</desc>
+<circle cx="160" cy="154" r="113" stroke="#2b4654" stroke-width="23" fill="none"/>
+<circle cx="160" cy="154" r="85" fill="none" stroke="#31515d" stroke-dasharray="2 5"/>
+<g id="ticks"></g>
+<path id="band" fill="#ffba70"></path>
+<path id="from" stroke="#ffdfb9" stroke-width="1.5" fill="none"></path><path id="to" stroke="#ffdfb9" stroke-width="1.5" fill="none"></path>
+<path id="needle" d="" fill="none" stroke="#87caff" stroke-width="4" stroke-linecap="round"></path>
+<circle id="dot" cx="160" cy="154" r="4" fill="#87caff"></circle>
+<text x="160" y="16">0°</text><text x="302" y="159">90°</text><text x="160" y="301">180°</text><text x="18" y="159">270°</text>
+<text class="number" id="span" x="160" y="147"></text><text class="detail" id="elapsed" x="160" y="174"></text></svg>
+<div class="leg" id="legend"><span><b></b>Packet interval</span><span><b></b>Probe angle</span></div>
+<figcaption class="small" id="caption"></figcaption></figure>
+<section class="box"><p id="decision" class="kicker"></p><h2 id="diagnosis"></h2>
+<p id="evidence"></p>
+<dl class="facts" id="facts"></dl>
+<div id="probe"><label class="target" for="target"><strong>Probe an angle (°)</strong><input id="target" type="number" step=".01" min="0" max="359.99" value="50"></label>
+<input id="slider" aria-label="Probe angle in degrees" type="range" step=".01" min="0" max="359.99" value="50">
+<p id="answer" role="status"></p></div>
+<p id="none" class="small" hidden></p>
+</section></div>
+<section class="stats" aria-label="Independent checks">
+<div class="box"><small>Last device state</small><strong id="state"></strong><small id="history"></small></div>
+<div class="box"><small>Last fault count</small><strong id="fault"></strong><small id="notice"></small></div>
+<div class="box"><small>CRC rejects</small><strong id="crc"></strong><small>At packet boundaries</small></div>
+<div class="box"><small>IMU sequence gaps</small><strong id="imu"></strong><small id="imus"></small></div>
+</section>
+<div class="split"><section class="box"><h2>What happened per turn?</h2>
+<p id="sweeps"></p><table id="widthTable"><thead><tr><th>Steps per turn</th><th>Turns</th><th>Difference each</th></tr></thead><tbody id="widths"></tbody></table><p id="widthLimit" class="small"></p>
+</section>
+<section class="box"><h2>What should I check next?</h2>
+<p id="advice"></p><p id="bytes" class="small"></p>
+<details><summary>How to interpret these numbers</summary>
+<p>A bounded turn runs between two observed crossings of 0°. Each angular step holds 18 channel slots. An absent step is different from a recorded zero range. The tool never fills a gap.</p>
+<p>The table totals missing steps in bounded turns. The dial shows sampled time jumps with consecutive packet numbers, even near a recording boundary. These counts can overlap. Never add them together.</p>
+<p>The dial is a schematic in the sensor's reported angle convention. It does not represent map north, a robot heading, beam calibration or measured visibility.</p></details>
+<div class="foot"><button id="save" type="button">Save count summary</button><p class="small">Only aggregate counts, the profile and state are saved. No names, device IDs, file hashes, timestamps or point coordinates. Review the result before sharing.</p></div>
+</section></div></div>
+<section class="box" id="use"><h2>From SR18 RAW to this view</h2>
+<p>Get the <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0">Capture Quality 0.1.0 ZIP</a>. Unzip it and run this inside the folder containing <code>check.py</code> with Python 3.9 or later. Replace <code>scan.raw</code> with a closed recording. Choose a new output directory.</p>
+<pre>python3 -ISB check.py scan.raw --out report</pre>
+<p>Open <code>report/001-raw.json</code> above. Use <code>py -3</code> in place of <code>python3</code> on Windows. This page accepts one complete RAW report up to 2 MiB. To reproduce the example, use <code>python3 -ISB check.py --demo --out demo</code>.</p>
+<p>For ROS 2 MCAP and live counters, follow the <a href="quality.html">capture guide</a>. Those sources have different timing information. Check <a href="mount-planner.html">mounting and occlusion</a> separately.</p>
+<p class="foot"><strong>Where did you get stuck?</strong> <a href="https://github.com/makephysical-netizen/sr18-studio/issues/new/choose">Share a reproducible issue</a> with the tool version, step and expected result. Use synthetic data. Keep recordings and reports private.</p></section></main>
+<footer><p>Personal hobby project by makephysical-netizen. Unofficial. The chart interprets the original <a href="quality-expected.json">SR18 Capture Quality synthetic example</a> by makephysical-netizen (2026), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/capture-quality/NOTICE.txt">Attribution</a>.</p><a href="offline-lab.html">Try another example →</a></footer>
+<script>
+/*
+MIT License
+
+Copyright (c) 2026 makephysical-netizen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/* Read a single SR18 Capture Quality RAW report. No dependencies or network. */
+'use strict';
+const DEMO = {"schema":"sr18.capture-quality/1","kind":"raw","complete":true,"groups":{"wire":{"source":"raw.bytes","clock":"byte_offset","first":0,"last":105896,"values":{"bytes":105897,"first_valid_data_us":1577836800000000,"last_valid_data_us":1577836800400333,"validated_bytes":105897,"validated_packets":{"status":2,"imu":80,"cloud":1185},"boundary_crc_rejects":0,"rejects_by_stream":{},"unaligned_bad_candidates":{},"interior_bytes":0,"fragments":0,"leading_bytes":0,"trailing_bytes":0,"unpadded_cloud_crc":0}},"cloud":{"source":"raw.standard_packets","clock":"device_us","first":1577836800000000,"last":1577836800400333,"values":{"count":1185,"pairs":1184,"invalid_time":0,"duplicate_time":0,"backward_time":0,"nominal_dt":333.3333333333333,"long_intervals":1,"short_intervals":0,"long_with_continuous_sequence":1,"minimum_dt":333,"maximum_dt":6000,"initial_median_dt":333.0,"mean_hz":2957.5378,"sequence":{"bits":16,"pairs":1184,"gap_events":0,"absent_candidates":0,"gaps_matching_time":0,"duplicate":0,"back_or_reset":0,"wraps":1},"slots":21330,"zero_range":0,"nonzero_range":21330}},"imu":{"source":"raw.imu_packets","clock":"device_us","first":1577836800000000,"last":1577836800400000,"values":{"count":80,"pairs":79,"invalid_time":0,"duplicate_time":0,"backward_time":0,"nominal_dt":5000,"long_intervals":1,"short_intervals":0,"long_with_continuous_sequence":0,"minimum_dt":5000,"maximum_dt":10000,"initial_median_dt":5000,"mean_hz":197.5,"sequence":{"bits":16,"pairs":79,"gap_events":1,"absent_candidates":1,"gaps_matching_time":1,"duplicate":0,"back_or_reset":0,"wraps":0}}},"angles":{"source":"raw.azimuth","clock":"device_us","first":1577836800000000,"last":1577836800400333,"values":{"complete_first":1577836800000333,"complete_end_exclusive":1577836800400333,"wraps":3,"turns":2,"steps_per_turn":{"583":1,"600":1},"expected_steps":600,"short_turns":1,"missing_steps":17,"extra_steps":0,"outside_complete_turns":2,"median_period_us":200000.0,"period_sample_count":2,"invalid":0,"repeat_or_reverse":0,"ordinary_intervals":1183,"near_060":1183,"near_120":0,"timing_and_angle_gaps_contiguous":1,"skipped_steps_contiguous":17,"peak_contiguous_gap":{"offset":6770,"dt":6000,"advance_deg":10.8}}},"device":{"source":"raw.status_payload","clock":"byte_offset","first":0,"last":105856,"values":{"reports":2,"states":{"normal":2},"last_state":"normal","last_fault_count":0,"fault_count_samples":2,"reports_with_faults":0,"observed_codes":null,"first_unprotected_status_us":1577836800000000,"last_unprotected_status_us":1577836800400333,"invalid_status_calendar":0}},"receiver":{"source":"unavailable","clock":null,"first":null,"last":null,"values":{}},"container":{"source":"unavailable","clock":null,"first":null,"last":null,"values":{}}},"findings":{"cloud.time":"review","imu.sequence":"review","imu.time":"review","angles.width":"review"},"events":[{"code":"imu.seq_gap","group":"imu","at":1577836800020000,"previous":2,"current":4,"dt":10000,"offset":5363},{"code":"imu.time_long","group":"imu","at":1577836800020000,"dt":10000,"offset":5363},{"code":"cloud.time_long","group":"cloud","at":1577836800030667,"dt":6000,"offset":6770},{"code":"angles.time_step","group":"angles","at":1577836800030667,"offset":6770,"dt":6000,"from_deg":43.8,"to_deg":54.6,"advance_deg":10.8},{"code":"angles.width","group":"angles","at":1577836800000333,"steps":583,"end":1577836800200333}],"event_totals":{"imu.seq_gap":1,"imu.time_long":1,"cloud.time_long":1,"angles.time_step":1,"angles.width":1},"tool_version":"0.1.0","sha256":"7504481d8578441f3a7501704adce67c4cb26e98e68bf71e535d6987e3c5b921","bytes":105897,"verdict":"review"};
+const states = ['normal','standby','warning','shutdown','unknown'];
+const seen = (v,k) => Object.prototype.hasOwnProperty.call(v,k);
+const record = o => !!o && typeof o==='object' && !Array.isArray(o);
+const count = n => Number.isSafeInteger(n) && n>=0;
+function need(condition,message='Inconsistent counts. Regenerate the report from the original recording.'){
+  if(!condition) throw new Error(message);
+}
+function counter(n){need(count(n));return n}
+function maybe(n){return n===null?null:counter(n)}
+function hundredths(n,max=360){
+  need(Number.isFinite(n)&&n>=0&&n<max&&Math.abs(n*100-Math.round(n*100))<1e-5,'Invalid angle in a sampled event.');
+  return Math.round(n*100);
+}
+function tickMatch(dt,arc,size){
+  if(size===null)return null;
+  const pitch=36000/size,t=dt*0.003,low=Math.floor(t);
+  // Match Python's round-to-even for half-tick intervals.
+  const k=t-low===0.5&&low%2===0?low:Math.round(t);
+  if(k<2||k>=18000/pitch||Math.abs(k-t)>Math.max(.25,k*.02)||Math.abs(arc-k*pitch)>Math.max(10,k*pitch*.02))return null;
+  return k-1;
+}
+function readReport(o){
+  need(record(o)&&o.schema==='sr18.capture-quality/1','Choose a JSON report from SR18 Capture Quality 0.1.0.');
+  need(o.kind==='raw','Choose the RAW report ending in -raw.json. MCAP and live summaries lack the RAW angle evidence.');
+  need(o.complete===true&&['observed','limited','review'].includes(o.verdict),'The report is incomplete. Finish recording and generate a new report.');
+  need(record(o.groups)&&Array.isArray(o.events)&&o.events.length<=192&&record(o.event_totals),'Missing report groups or sampled events.');
+  function group(key,source){
+    const g=o.groups[key];need(record(g)&&g.source===source&&record(g.values),'Expected standard RAW report groups.');
+    return g.values;
+  }
+  const a=group('angles','raw.azimuth'),w=group('wire','raw.bytes'),c=group('cloud','raw.standard_packets'),u=group('imu','raw.imu_packets'),d=group('device','raw.status_payload');
+  const size=a.expected_steps;
+  need([600,300,null].includes(size),'This profile is not supported. Use the full Capture Quality report.');
+  need(record(a.steps_per_turn)&&Object.keys(a.steps_per_turn).length<=8193);
+  const turns=counter(a.turns);
+  let total=0,short=0,excess=0,lacking=0,points=0;
+  const widths=Object.entries(a.steps_per_turn).map(([k,v])=>{
+    need(/^[1-9]\d{0,14}$/.test(k)&&count(v)&&v>0);
+    const n=Number(k);
+    total+=v;points+=n*v;
+    need(count(total)&&count(points));
+    if(size!==null){
+      short+=n<size?v:0;
+      lacking+=Math.max(0,size-n)*v;
+      excess+=Math.max(0,n-size)*v;
+    }
+    return [n,v];
+  });
+  need(turns===total&&points+counter(a.outside_complete_turns)===counter(c.count));
+  if(size===null){
+    need([a.short_turns,a.missing_steps,a.extra_steps,a.timing_and_angle_gaps_contiguous,a.skipped_steps_contiguous].every(x=>x===null));
+  }else{
+    const measured=a.median_period_us,nominal=size/0.003;
+    need(turns>0&&short===a.short_turns&&lacking===a.missing_steps&&excess===a.extra_steps&&count(lacking)&&count(excess));
+    need(Number.isFinite(measured)&&measured>0&&Math.abs(nominal/measured-1)<=.020001,'Turn period does not agree with the selected profile.');
+    need(count(a.timing_and_angle_gaps_contiguous)&&count(a.skipped_steps_contiguous));
+  }
+  need(record(w.validated_packets)&&counter(w.bytes)>0&&counter(w.validated_bytes)<=w.bytes);
+  for(const [key,actual] of [['cloud',c.count],['imu',u.count],['status',d.reports]]){
+    need((w.validated_packets[key]??0)===counter(actual));
+  }
+  need(counter(w.interior_bytes)+counter(w.leading_bytes)+counter(w.trailing_bytes)+w.validated_bytes===w.bytes);
+  const multi=counter(w.validated_packets.multi??0);
+  need(c.count*87+u.count*34+d.reports*41+multi*532===w.validated_bytes);
+  need(!w.validated_packets.multi||size===null);
+  const crc=maybe(w.boundary_crc_rejects);
+  need(record(w.rejects_by_stream)&&Object.values(w.rejects_by_stream).reduce((sum,x)=>sum+counter(x),0)===(crc??0));
+  need(counter(c.slots)===c.count*18&&counter(c.zero_range)+counter(c.nonzero_range)===c.slots);
+  const device=d.last_state===null?'unknown':d.last_state;
+  need(states.includes(device)&&record(d.states));
+  need(Object.entries(d.states).reduce((n,[k,v])=>{need(states.includes(k));return n+counter(v)},0)===d.reports);
+  need((!d.reports&&device==='unknown'&&d.last_fault_count===null)||(d.reports&&d.states[device]>0));
+  const faults=maybe(d.last_fault_count),alarms=maybe(d.reports_with_faults);
+  const samples=counter(d.fault_count_samples);
+  need(samples<=d.reports&&(samples?alarms!==null&&alarms<=samples:alarms===null&&faults===null)&&(faults===null||faults===0||alarms>0));
+  function seq(s){
+    if(s.count<2||s.sequence===null)return null;
+    need(record(s.sequence)&&counter(s.sequence.pairs)<=s.count-1);
+    need(counter(s.sequence.gap_events)<=s.sequence.pairs);
+    return s.sequence.pairs?s.sequence.gap_events:null;
+  }
+  const packets=seq(c),imus=seq(u),events=[];
+  const eventCount=counter(o.event_totals['angles.time_step']??0);
+  need(eventCount<=(c.count?c.count-1:0)&&o.events.every(record));
+  let last=-1;
+  for(const e of o.events){
+    if(e.code!=='angles.time_step')continue;
+    need(e.group==='angles'&&count(e.offset)&&e.offset>last&&e.offset+87<=w.bytes);
+    last=e.offset;
+    const from=hundredths(e.from_deg),to=hundredths(e.to_deg),arc=hundredths(e.advance_deg,180);
+    need(arc>0&&(to-from+36000)%36000===arc&&counter(e.dt)>500,'The event angle or timing is inconsistent.');
+    const skipped=tickMatch(e.dt,arc,size);
+    events.push({from:from/100,to:to/100,arc:arc/100,dt:e.dt,skipped});
+  }
+  need(events.length<=Math.min(16,eventCount));
+  const matched=a.timing_and_angle_gaps_contiguous;
+  if(matched!==null){
+    const n=events.filter(e=>e.skipped!==null).length,m=events.reduce((r,e)=>r+(e.skipped||0),0);
+    need(n<=matched&&matched<=eventCount-events.length+n&&a.skipped_steps_contiguous>=m+matched-n);
+    if(matched===n)need(m===a.skipped_steps_contiguous);
+  }
+  return {size,turns,widths,short:a.short_turns,missing:a.missing_steps,extra:a.extra_steps,
+    eventCount,matched,events,crc,packets,imus,device,faults,alarms,reports:d.reports,
+    verdict:o.verdict,interior:w.interior_bytes,edge:w.leading_bytes+w.trailing_bytes,
+    cloud:c.count,imu:u.count,allStates:Object.keys(d.states),zero:maybe(c.zero_range)};
+}
+function angleTest(e,deg){
+  if(!e||!Number.isFinite(deg)||deg<0||deg>=360)return 'invalid';
+  const diff=(deg-e.from+360)%360;
+  if(Math.abs(diff)<1e-8||Math.abs(diff-360)<1e-8||Math.abs(diff-e.arc)<1e-8)return 'edge';
+  return diff<e.arc?'between':'outside';
+}
+function dataSummary(r){
+  return {
+    schema:'sr18.scan-gap-summary/1',source:'RAW quality report',verdict:r.verdict,expected_steps:r.size,
+    bounded_turns:r.turns,short_turns:r.short,missing_steps:r.missing,extra_steps:r.extra,
+    recorded_crc_rejects:r.crc,cloud_sequence_gap_events:r.packets,imu_sequence_gap_events:r.imus,
+    time_step_events:r.eventCount,sampled_events:r.events.length,timing_and_angle_matches:r.matched,
+    last_state:r.device,last_fault_count:r.faults,reports_with_faults:r.alarms,
+    scope:'Totals can overlap. Unknown values are null. No inference about cause or target visibility.'
+  };
+}
+
+const id=k=>document.getElementById(k), text=(k,v)=>{id(k).textContent=String(v)};
+const make=(tag,value)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el};
+const fmt=n=>n===null?'Unknown':n.toLocaleString('en-US'),degrees=a=>a.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'°';
+let report=null,current=null,epoch=0,isExample=false;
+function point(r,a){const t=a*Math.PI/180;return [(160+r*Math.sin(t)).toFixed(3),(154-r*Math.cos(t)).toFixed(3)]}
+const line=(a,x,y)=>'M '+point(x,a).join(' ')+' L '+point(y,a).join(' ');
+for(let i=0;i<360;i+=5){
+  const tick=document.createElementNS('http://www.w3.org/2000/svg','path');
+  tick.setAttribute('d',line(i,127,i%30===0?135:130));
+  tick.setAttribute('stroke','#789aa8');id('ticks').append(tick);
+}
+function probe(n){
+  const mode=angleTest(current,n);
+  id('needle').setAttribute('visibility',mode==='invalid'?'hidden':'visible');
+  id('dot').setAttribute('visibility',mode==='invalid'?'hidden':'visible');
+  if(mode==='invalid'){text('answer','Enter an angle from 0 to 359.99 degrees.');return}
+  id('needle').setAttribute('d',line(n,74,131));
+  const [x,y]=point(131,n);id('dot').setAttribute('cx',x);id('dot').setAttribute('cy',y);
+  const words={
+    edge:'This is a recorded packet angle. A return from a target is still unconfirmed.',
+    between:'This angle lies between the two packets. This interval has no sample here. Target visibility is unknown.',
+    outside:'Outside this interval. Check the original sweep for a sample and a usable return.'
+  };
+  text('answer',words[mode]);
+}
+function showEvent(k){
+  const r=report;if(!r)return;
+  const e=r.events[k];current=e||null;
+  for(const key of ['band','from','to','needle','dot'])id(key).setAttribute('visibility',e?'visible':'hidden');
+  for(const key of ['events','probe','legend'])id(key).hidden=!e;
+  id('none').hidden=!!e;
+  const suffix=r.eventCount>r.events.length?' Only '+r.events.length+' of '+r.eventCount+' intervals were sampled.':'';
+  if(!e){
+    text('span','No arc');text('elapsed','No sampled jump');
+    text('caption','No sampled angular interval is available.'+suffix);
+    text('angleDesc','No interval plotted.');
+    text('none','A short turn alone cannot locate a gap. A packet number jump, a short recording or a limited profile may leave no sampled interval.');
+    return;
+  }
+  const path='M '+point(125,e.from).join(' ')+' A 125 125 0 0 1 '+point(125,e.to).join(' ')+' L '+point(101,e.to).join(' ')+' A 101 101 0 0 0 '+point(101,e.from).join(' ')+' Z';
+  id('band').setAttribute('d',path);
+  id('from').setAttribute('d',line(e.from,94,126));id('to').setAttribute('d',line(e.to,94,126));
+  text('span',degrees(e.arc));text('elapsed',(e.dt/1000).toFixed(3)+' ms');
+  const title=degrees(e.from)+' to '+degrees(e.to)+(e.to<e.from?' across 0°':'');
+  text('angleDesc',title+'. Angles increase clockwise from the top.');
+  text('caption',title+' between consecutive cloud packet numbers. '+(e.skipped===null?'No step estimate for this interval.':fmt(e.skipped)+' inferred missing step'+(e.skipped===1?'':'s')+' in this interval.')+suffix+' The rest of the ring is a scale only.');
+  const aim=isExample&&k===0?50:Math.min(359.99,Math.round(((e.from+e.arc/2)%360)*100)/100);
+  id('target').value=aim;id('slider').value=aim;probe(aim);
+}
+function paint(raw,sample){
+  const r=readReport(raw);report=r;isExample=sample;
+  text('headline',sample?'LiDAR data quality · Interactive example':'LiDAR data quality · Local file');
+  text('topic',sample?'Zero CRC errors. Where did that slice of my scan go?':'Where are the gaps in this scan?');
+  text('intro',sample?'The example jumps 10.8° between consecutive packets. Try moving the probe from 50° to the edge of the gap.':'Inspect the turn counts, then compare packet timing, device state and IMU continuity.');
+  text('source',sample?'Synthetic example':'Local report');
+  text('profile',r.size===null?'Step profile unknown':fmt(r.size)+' steps per turn · about '+(3000/r.size)+' Hz');
+  text('scope',fmt(r.cloud)+' cloud packets · '+fmt(r.turns)+(r.turns===1?' bounded turn':' bounded turns'));
+  text('decision','Capture Quality · '+r.verdict);
+  const noCloud=r.cloud===0;
+  let title=noCloud?'No standard cloud packets':r.size===null?'No reliable step estimate':r.missing?fmt(r.missing)+' missing step'+(r.missing===1?'':'s')+' across '+fmt(r.turns)+' turn'+(r.turns===1?'':'s'):r.extra?'Extra steps in the bounded turns':'No step deficit in the bounded turns';
+  text('diagnosis',title);
+  let evidence=noCloud?'The file may contain status or IMU messages without a standard point stream.':r.size===null?'Check recording length, timing and scan mode in the full report. Missing steps remain unknown.':r.missing&&r.crc===0?'A CRC check covers packet contents. Consecutive packets can still have a gap in time and angle.':r.missing?'Compare the turn counts, rejected packets and sequence counters. Several indicators can describe the same event.':'Step counts alone cannot confirm continuous coverage or valid returns.';
+  text('evidence',evidence);
+  const facts=[['Cloud sequence gaps',r.packets],['Time jumps with consecutive IDs',r.eventCount],['Time and angle matches',r.matched]];
+  id('facts').replaceChildren(...facts.map(([k,v])=>{const row=make('div');row.append(make('dt',k),make('dd',fmt(v)));return row}));
+  text('state',r.device[0].toUpperCase()+r.device.slice(1));
+  text('history',r.reports?fmt(r.reports)+(r.reports===1?' state message · ':' state messages · ')+r.allStates.join(', '):'No status messages');
+  text('fault',fmt(r.faults));text('notice',r.alarms===null?'No count available':fmt(r.alarms)+(r.alarms===1?' message with faults':' messages with faults'));
+  text('crc',fmt(r.crc));text('imu',fmt(r.imus));text('imus',fmt(r.imu)+(r.imu===1?' IMU packet':' IMU packets'));
+  [['state',r.device!=='normal'],['fault',r.faults!==0],['crc',r.crc!==0],['imu',r.imus!==0]].forEach(([key,on])=>id(key).classList.toggle('warning',on));
+  text('sweeps',r.size===null?'Observed step counts only. No standard profile was established.':fmt(r.short)+' short out of '+fmt(r.turns)+(r.turns===1?' bounded turn. ':' bounded turns. ')+fmt(r.extra)+' extra steps are counted separately.');
+  const rows=r.widths.slice(0,30).map(([n,f])=>{
+    const tr=make('tr'),delta=r.size===null?'Unknown':(n>r.size?'+':'')+fmt(n-r.size);
+    tr.append(make('td',fmt(n)),make('td',fmt(f)),make('td',delta));return tr;
+  });
+  id('widthTable').hidden=!rows.length;
+  id('widths').replaceChildren(...rows);
+  text('widthLimit',(r.widths.length>30?'Only the first 30 widths are shown. ':'')+(r.cloud?fmt(r.zero)+' zero-range slots were recorded. Their count is separate from absent steps.':'No standard channel slots to inspect.'));
+  const adv=[];
+  if(r.device==='standby'||r.device==='shutdown')adv.push('The last state was '+r.device+'. Confirm operating state before investigating the connection, even if the fault count is zero.');
+  if(r.alarms||r.device==='warning')adv.push('Review state changes and fault reports separately.');
+  if(r.crc||r.packets||r.interior)adv.push('Compare CRC, sequence and fragment events at the same file offsets.');
+  if(r.imus)adv.push('Check IMU timestamps before aligning motion to a sweep.');
+  if(r.matched)adv.push('Compare nearby turns in another capture. Consecutive IDs do not identify the cause.');
+  if(!adv.length)adv.push('Review the full report for timing, device states and unsupported fields. Inspect an independent capture before drawing a conclusion.');
+  text('advice',adv.join(' '));
+  text('bytes',fmt(r.interior)+' interior bytes and '+fmt(r.edge)+' boundary bytes were outside validated packets. A file boundary can cut through a packet.');
+  id('events').replaceChildren(...r.events.map((e,k)=>{const opt=make('option',(k+1)+' · '+degrees(e.from)+' → '+degrees(e.to));opt.value=String(k);return opt}));
+  showEvent(0);id('results').hidden=false;
+  id('message').className='status';
+  text('message',sample?'Example loaded. Open one 001-raw.json file to replace it. Your file stays in this tab.':'Local report loaded. The probe uses the recorded packet angles. Nothing was uploaded.');
+}
+function clearReport(){
+  report=null;current=null;id('results').hidden=true;
+  text('headline','LiDAR data quality · RAW reports');text('topic','Inspect a scan gap');text('intro','Choose a single Capture Quality report or reset the example.');
+}
+async function openLocal(file){
+  const token=++epoch;clearReport();
+  id('message').className='status';text('message','Checking the report…');
+  let value;
+  try{
+    if(!file||!file.size||file.size>2097152||!/\.json$/i.test(file.name))throw Error();
+    value=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+  }catch{
+    if(token!==epoch)return;
+    text('message','Choose one valid Capture Quality .json file up to 2 MiB. Use the commands below to convert RAW first.');id('message').className='alert';return;
+  }
+  if(token!==epoch)return;
+  try{paint(value,false)}catch(err){
+    clearReport();
+    text('message',err.constructor===Error?err.message:'Unable to read this report. Generate it again with Capture Quality.');
+    id('message').className='alert';
+  }
+}
+id('demo').addEventListener('click',()=>{epoch++;id('pick').value='';paint(DEMO,true)});
+id('pick').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)openLocal(f)});
+id('events').addEventListener('change',e=>showEvent(Number(e.target.value)));
+id('target').addEventListener('input',e=>{const v=e.target.valueAsNumber;if(e.target.validity.valid&&Number.isFinite(v)){id('slider').value=v;probe(v)}else probe(NaN)});
+id('slider').addEventListener('input',e=>{id('target').value=e.target.value;probe(e.target.valueAsNumber)});
+id('save').addEventListener('click',()=>{
+  if(!report)return;
+  const result={...dataSummary(report),input:isExample?'synthetic example':'local report'};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));
+  const a=make('a');a.href=url;a.download=isExample?'scan-counts-example.json':'scan-counts.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+paint(DEMO,true);
+
+</script></body></html>

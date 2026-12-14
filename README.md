@@ -2,7 +2,20 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
-**[Try the offline lab](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)** · **[Test a mounting position](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)** · **[Convert MCAP to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)** · **[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)**
+**[Choose a task by file or tool](https://makephysical-netizen.github.io/sr18-studio/start.html)** · [Rotate a 3D sample](https://makephysical-netizen.github.io/sr18-studio/#cloud) · [Get the developer kit](#sr18-studio-developer-kit-010)
+
+**A scan is missing a slice, but the CRC count is zero.** [Try the angle probe at 50°](https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html). Two consecutive packets in the example are 10.8° apart. Check the 17 missing steps, then open your own Capture Quality RAW report locally.
+
+| I want to… | Start here | Check the example |
+| --- | --- | --- |
+| Measure a PCD region | [PCD Region](#measure-a-region-in-a-point-cloud) | 847 returns, nearest range 1.5 m |
+| Check mounting height and blind spots | [Mount Planner](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html) | Compare the beam paths at a 20 cm box |
+| Convert MCAP to PCD or CSV | [Point Cloud Roundtrip](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html) | 1,728 points and 18 rings in frame one |
+| Count zone visits | [Offline Lab](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html) | Four entries and four exits |
+| Try ROS 2 without hardware | [Gazebo](https://makephysical-netizen.github.io/sr18-studio/start.html#gazebo) · [Nav2](https://makephysical-netizen.github.io/sr18-studio/start.html#nav2) | Compare simulated rates or retained obstacle marks |
+| Measure or label a scene | [PCD to LAS](https://makephysical-netizen.github.io/sr18-studio/start.html#las) · [Volume and QGIS](https://makephysical-netizen.github.io/sr18-studio/start.html#volume) · [CVAT](https://makephysical-netizen.github.io/sr18-studio/start.html#cvat) | Check a known shape, then change one input |
+
+**Which seven-frame sample?** The [Developer Kit](https://makephysical-netizen.github.io/sr18-studio/start.html#ros2) has 75,600 points and no IMU messages. The [Offline Lab ROS 2 example](https://makephysical-netizen.github.io/sr18-studio/start.html#jazzy) has 12,096 points and 280 IMU messages. [Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html) before comparing results.
 
 **[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
@@ -158,5 +171,7 @@ On an Apple silicon Mac with the Studio preview installed, connect the SR18 data
 Two-way RAW and PCD exchange was verified with Studio 1.6.2 and SR18_LIDAR_VIEW 2.2.3 in Parallels Windows 11 ARM. See [Compatibility](COMPATIBILITY.md) for the versions tested, reproduction steps, and playback speed differences.
 
 ## Share a result
+
+[Share a result or a difficult step](https://makephysical-netizen.github.io/sr18-studio/start.html#feedback). A short description of what worked with your own input, approximate time and host tool helps me choose the next example. Use public sample steps and omit private files.
 
 If you run into a problem or want support for a specific setup, [open an issue](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose). Include the browser or Studio version, OS, input type, and the steps you tried. Remove local paths, device identifiers, and private capture details before sharing diagnostics.
