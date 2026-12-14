@@ -2,11 +2,27 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
-**[Test a mounting position](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)** · **[Convert MCAP to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)** · **[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)**
+**[Try the offline lab](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)** · **[Test a mounting position](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)** · **[Convert MCAP to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)** · **[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)**
 
 **[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
 The Apple silicon Mac app is currently a local preview. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
+
+## Work with LiDAR data without a sensor
+
+**[Count zone crossings in your browser](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)** · **[Download Offline Lab 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip)** · [Python wheel](https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl) · [Test record](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#verification)
+
+Try eight anonymous tracks. One jumps straight across the zone. Another disappears inside. See which entries and exits the data supports, then export the events and uncertain intervals as CSV.
+
+For the full lab, unzip the kit and run `python3 -m sr18_lab demo my-run` from its root. The core tools use Python 3.9 or later with no additional packages. Expect 8 matched events, a 3 m³ reference box and 10 labelled point clouds.
+
+- [From fixed-view PCD files to zone counts](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence). Generate a small scan sequence, remove the crossing frame and compare the surviving events.
+- [Replay ROS 2 Jazzy MCAP and check TF](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#ros). Explore the optional Gazebo Harmonic scene and compare two Nav2 obstacle inputs.
+- [Convert local PCD geometry to LAS, PLY and GeoPackage](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#survey). Measure a known volume in CloudCompare or open a coverage mask in QGIS.
+- [Score a LiDAR odometry loop or check CVAT cuboids](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#learning). Try a known failure and inspect the residuals.
+- [Check IMU timing, camera projections and repeat observations](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#evidence). The inputs are synthetic. Hardware calibration and field validation remain separate.
+
+See the [source and licences](offline-lab/README.md) and [versioned release](https://github.com/makephysical-netizen/sr18-studio/releases/tag/offline-lab-v0.1.0). The package includes no manufacturer software or field recording.
 
 ## Check LiDAR mounting height and blind spots
 
