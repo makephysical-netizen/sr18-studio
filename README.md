@@ -1,10 +1,41 @@
 # SR18 Studio
 
-SR18 Studio is my personal project for exploring Benewake SR18 LiDAR scans on an Apple silicon Mac. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV.
+I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
+
+**[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)** · **[中文采集检查](https://makephysical-netizen.github.io/sr18-studio/quality-zh.html)**
 
 **[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
-The macOS app is currently a local preview. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
+The Apple silicon Mac app is currently a local preview. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
+
+## Check a LiDAR recording for dropped frames and IMU gaps
+
+**[Download SR18 Capture Quality 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip)** · [How to read a report](https://makephysical-netizen.github.io/sr18-studio/quality.html) · [中文指南](https://makephysical-netizen.github.io/sr18-studio/quality-zh.html) · [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256)
+
+**[See the sample report](https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html)** · [中文示例](https://makephysical-netizen.github.io/sr18-studio/quality-report-zh.html) · [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/quality-expected.json) · [JSON Schema](https://makephysical-netizen.github.io/sr18-studio/quality-schema.json). You can inspect the result in a browser before installing anything.
+
+**Zero CRC errors, but a slice of the scan is missing?** Check SR18 RAW packet sequences and azimuth steps, or look for timestamp jumps in ROS 2 (ROS2) MCAP recordings with PointCloud2 and Imu. Run locally with Python 3.9+. No sensor, account or SDK is needed for the demo.
+
+```sh
+python3 -ISB check.py --demo --out demo
+```
+
+Open `demo/index.html`. The synthetic example has 17 missing steps, 1 IMU gap and 0 boundary CRC rejects. For your own file, try `python3 -ISB check.py scan.mcap --out report`. A missing counter reads as unknown. The ZIP includes the Python source, offline wheel and tests. [Installable Python wheel](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/sr18_capture_quality-0.1.0-py3-none-any.whl#sha256=78c5dc9de951203c5b688052fe010cba94f892ad488fc7d6e62f9618d27e1766) · [Release notes and limits](https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0).
+
+**SR18 采集质量**　排查激光雷达点云丢帧、缺角、IMU 跳号、CRC 错误和时间戳倒退。解压后运行 `python3 -ISB check.py --demo --lang zh --out demo-zh`，打开 `demo-zh/index.html`。文件在本地分析，无需上传。
+
+If you cloned the repository, run `cd capture-quality` first. Try the demo above or run `python3 -ISB verify.py` for 50 offline tests. For a Python project, install the wheel in a virtual environment. The same API accepts a finalized `.raw` or `.mcap` file.
+
+```python
+from sr18_quality import check_file
+
+report = check_file("scan.mcap")
+print(report["verdict"], report["findings"])
+if report["complete"]:
+    print(report["groups"]["imu"]["values"].get("long_intervals"))
+```
+
+[Browse the source and tests](https://github.com/makephysical-netizen/sr18-studio/tree/main/capture-quality) · [Quick reference for developers](https://makephysical-netizen.github.io/sr18-studio/llms.txt). Keep recordings and personal identifiers out of public issues.
 
 ## Measure a region in a point cloud
 
