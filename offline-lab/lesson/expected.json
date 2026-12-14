@@ -1,0 +1,44 @@
+{
+  "schema": "sr18.trajectory/1",
+  "frame": "common reference, no alignment, world_from_sensor",
+  "pairing": "strict timestamps in nanoseconds, no interpolation",
+  "lag_ns": 1000000000,
+  "frames": 901,
+  "duration_ns": 180000000000,
+  "estimate_sha256": "13a4b01210ece2bcedf287b2291a61ae418ccea4e384a2cb744dac97aa4613e9",
+  "reference_sha256": "4f0922b8f4f889bbd88805a268ebbc065e2961c67c846b2432e6685353460f4d",
+  "reference_independence": "caller must verify",
+  "metrics": {
+    "ape_m": {
+      "n": 901,
+      "rmse": 0.006176007971525573,
+      "median": 0.005668504126098005,
+      "p95": 0.009128023525569627,
+      "maximum": 0.009411594601596058
+    },
+    "ape_deg": {
+      "n": 901,
+      "rmse": 0.09524943347999296,
+      "median": 0.09832768397538919,
+      "p95": 0.1256386634765639,
+      "maximum": 0.12869545558595646
+    },
+    "rpe_m": {
+      "n": 896,
+      "rmse": 0.00017383360187545448,
+      "median": 0.00015463327785315357,
+      "p95": 0.000283264253340072,
+      "maximum": 0.0004614427836236167
+    },
+    "rpe_deg": {
+      "n": 896,
+      "rmse": 0.004159213091765745,
+      "median": 0.0036102205678791707,
+      "p95": 0.006902495528615508,
+      "maximum": 0.011520061490953887
+    }
+  },
+  "start_to_end_m": 0.004889536505827562,
+  "endpoint_relative_error_m": 0.004889536505827492,
+  "controls": null
+}
