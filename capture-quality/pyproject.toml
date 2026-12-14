@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sr18-capture-quality"
+version = "0.1.0"
+description = "Local SR18 RAW, ROS 2 MCAP and live Studio recording checks"
+authors = [{name = "makephysical-netizen"}]
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.txt"]
+dependencies = []
+
+[project.urls]
+Guide = "https://makephysical-netizen.github.io/sr18-studio/quality.html"
+Source = "https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0"
+Issues = "https://github.com/makephysical-netizen/sr18-studio/issues"
+
+[project.scripts]
+sr18-quality = "sr18_quality.cli:main"
+
+[tool.setuptools]
+packages = ["sr18_quality"]
+

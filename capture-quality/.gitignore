@@ -1,0 +1,11 @@
+*.mcap
+*.raw
+*.raw.done
+*.db3
+.venv*/
+report*/
+demo*/
+*.egg-info/
+build/
+dist/
+__pycache__/

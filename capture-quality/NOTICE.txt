@@ -1,0 +1,27 @@
+SR18 Capture Quality 0.1.0  ·  Independent personal project by makephysical-netizen
+https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0
+
+The original Python source, tests, wheel code and documentation are offered
+under the MIT license in LICENSE. Retain the copyright and permission notice.
+This scope is limited to the original materials in this package.
+
+The supplied artificial example and synthetic expected results were created
+from scratch. Credit when sharing the synthetic data:
+“SR18 Capture Quality synthetic example” by makephysical-netizen, 2026.
+Source https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Identify changes. No warranties. This data license does not apply to user
+recordings, files inspected by the tool, or the reports about user data.
+
+No hardware recordings, vendor SDK, driver, vendor source, protocol documents,
+logos or firmware are supplied. Benewake and SR18 identify compatible hardware.
+This hobby project is independent and is not endorsed by the manufacturer.
+No rights to third-party trademarks, software or captures are granted.
+Optional zstandard and lz4 libraries are not bundled. They have their own terms.
+No commands are written to a sensor. Test bytes are offline fixtures only.
+
+个人爱好者项目。包内原创代码、测试及说明适用 LICENSE 中的 MIT 许可。
+本包自制合成示例及预期结果采用 CC BY 4.0，分享时按上方信息署名、链接许可并注明改动。
+该许可不覆盖用户的录制或由用户数据生成的报告。包内无实采、厂家代码、SDK、文档或品牌图形。
+Benewake 和 SR18 仅用于标识兼容设备。项目由个人独立维护，无厂商背书。
+可选压缩库需另行安装，适用各自条款。合成测试字节仅供离线读取，请勿发往设备。

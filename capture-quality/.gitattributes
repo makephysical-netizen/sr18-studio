@@ -1,0 +1,2 @@
+# Keep the checksummed text files byte-identical on all platforms.
+* text=auto eol=lf
