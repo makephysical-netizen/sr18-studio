@@ -1,0 +1,186 @@
+<sdf version="1.10">
+  <world name="sr18_range">
+    <physics name="timing" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>0.6</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 -0.1 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>22 22 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>22 22 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.70 0.68 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="target">
+      <static>true</static>
+      <pose>3.05 0 1.35 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.1 2.4 2.7</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.1 2.4 2.7</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.70 0.68 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="post">
+      <static>true</static>
+      <pose>1.45 0.35 1.2 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.1 0.17 2.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.1 0.17 2.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.5 0.15 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp">
+      <static>true</static>
+      <pose>-3 0 0.55 0 0.25 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>4 3 0.08</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>4 3 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.70 0.68 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="side">
+      <static>true</static>
+      <pose>0 -4.05 1.2 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2 0.1 2.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2 0.1 2.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.70 0.68 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box">
+      <static>true</static>
+      <pose>0.6 2.15 0.45 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.75 0.3 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.75 0.3 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.70 0.68 1</ambient>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="simulation">
+      <static>true</static>
+      <pose>0 0 1 0 0 0</pose>
+      <link name="lab_lidar">
+        <sensor type="gpu_lidar" name="rays">
+          <always_on>true</always_on>
+          <topic>/sr18_sim/lidar</topic>
+          <gz_frame_id>lab_lidar</gz_frame_id>
+          <update_rate>10</update_rate>
+          <visualize>false</visualize>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>300</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.141592653589793</min_angle>
+                <max_angle>3.120648702565861</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>18</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.13962634015954636</min_angle>
+                <max_angle>0.6981317007977318</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.12</min>
+              <max>12</max>
+              <resolution>0.001</resolution>
+            </range>
+          </lidar>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

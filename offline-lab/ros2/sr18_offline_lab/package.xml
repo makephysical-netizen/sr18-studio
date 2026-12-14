@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sr18_offline_lab</name>
+  <version>0.1.0</version>
+  <description>Offline synthetic point cloud and IMU exercise for ROS 2 Jazzy. Optional Gazebo experiments.</description>
+  <maintainer email="351879665+makephysical-netizen@users.noreply.github.com">makephysical-netizen</maintainer>
+  <license>MIT</license>
+  <url type="repository">https://github.com/makephysical-netizen/sr18-studio</url>
+  <url type="bugtracker">https://github.com/makephysical-netizen/sr18-studio/issues</url>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>rosbag2_storage_mcap</exec_depend>
+  <exec_depend>rosbag2_interfaces</exec_depend>
+  <exec_depend>ros2bag</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

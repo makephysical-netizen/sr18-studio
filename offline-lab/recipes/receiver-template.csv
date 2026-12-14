@@ -1,0 +1,1 @@
+trial,os,os_version,arch,adapter,usb_id,driver,driver_version,app_version,firmware_verified,harness_verified,readback_before,mode_requested,readback_after,elapsed_s,bytes,valid_cloud_packets,valid_imu_packets,crc_rejects,sequence_gaps,missing_angles,rate_hz,columns_per_turn,same_shot_evidence,restore_readback,baseline_repeat,notes_id

@@ -1,5 +1,11 @@
 # SR18 Studio release notes
 
+## Offline Lab 0.1.0
+
+[Try the zone counter](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html) · [Release and downloads](https://github.com/makephysical-netizen/sr18-studio/releases/tag/offline-lab-v0.1.0) · [Verification](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#verification)
+
+Use anonymous tracks to count visits, move metric point clouds among local tools, score two pose sequences and check 3D labels. The ZIP also includes source exercises for ROS 2 Jazzy, Gazebo Harmonic, Nav2 and desktop tools. The wheel covers the standard library commands and synthetic fixtures. Real sensor modes and application accuracy remain open.
+
 ## Mount Planner 0.1.0
 
 [Interactive 360° map](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html) · [Release and downloads](https://github.com/makephysical-netizen/sr18-studio/releases/tag/mount-planner-v0.1.0) · [Documentation](mount-planner/)

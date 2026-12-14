@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.8)
+project(sr18_offline_lab)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY worlds config launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/seven.py DESTINATION lib/${PROJECT_NAME} RENAME seven)
+install(PROGRAMS scripts/sim_check.py DESTINATION lib/${PROJECT_NAME} RENAME sim_check)
+install(PROGRAMS scripts/observe.py DESTINATION lib/${PROJECT_NAME} RENAME observe)
+ament_package()
