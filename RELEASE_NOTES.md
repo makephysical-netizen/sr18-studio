@@ -1,5 +1,11 @@
 # SR18 Studio release notes
 
+## Mount Planner 0.1.0
+
+[Interactive 360° map](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html) · [Release and downloads](https://github.com/makephysical-netizen/sr18-studio/releases/tag/mount-planner-v0.1.0) · [Documentation](mount-planner/)
+
+Test the geometry of a low box, raised edge, slope or chassis shadow. Compare a PCD with the model and export distance and sector tables. The offline app and Python module include a generator for six synthetic trials. The sample uses illustrative angles. A physical setup still needs a measured pose, verified angles and a reference target.
+
 ## Point Cloud Roundtrip 0.1.0
 
 [Release and downloads](https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0) · [Check a PCD header locally](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)

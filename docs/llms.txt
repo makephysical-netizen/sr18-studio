@@ -2,6 +2,16 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+## Test LiDAR mounting height, a low obstacle or a chassis blind spot
+
+- [Interactive SR18 Mount Planner](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)
+- [Mount Planner 0.1.0 ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip)
+- [Python source, station CSV and validation notes](https://github.com/makephysical-netizen/sr18-studio/tree/main/mount-planner)
+
+Open the standalone page and choose Try sample PCD. With a fictional 18-beam profile, 17 rays intersect the box at 2.2 m. Sixteen points match and one stored range is zero.
+In the extracted folder, run python3 make_fixture.py demo and python3 mount.py --scene demo/scene.json --series demo/stations.csv -o repeats.
+For field use, supply sensor-frame PCD axes and independent mount and beam measurements. Never infer free space from missing returns.
+
 ## Convert ROS 2 MCAP to PCD and CSV
 
 - [Guide and local header checker](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html) for missing point timestamps, channel or ring.

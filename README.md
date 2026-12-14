@@ -2,11 +2,19 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
-**[Convert MCAP to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)** · **[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)**
+**[Test a mounting position](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)** · **[Convert MCAP to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)** · **[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)**
 
 **[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
 The Apple silicon Mac app is currently a local preview. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
+
+## Check LiDAR mounting height and blind spots
+
+**[Open the SR18 Mount Planner](https://makephysical-netizen.github.io/sr18-studio/mount-planner.html)** · [Offline app and Python kit](https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip) · [Source and field guide](mount-planner/) · [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip.sha256)
+
+Can a 20 cm box sit under the lowest beam? Put it 1.2 m away, tilt the sensor or add a post. The side view and 360° map show which paths reach the box. Select **Try sample PCD** to see how a missing sector differs from a recorded zero range. The example uses fictional beam spacing.
+
+To check your own setup, load a beam table and a PCD in sensor coordinates. Extended PCDs can also supply an estimated profile. Use separate measurements to verify the actual installation. The Python tools run offline on 3.9+ with the standard library.
 
 ## Convert ROS 2 MCAP to PCD and CSV
 
