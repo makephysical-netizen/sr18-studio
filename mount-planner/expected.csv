@@ -1,0 +1,7 @@
+station,repeat,front_m,model_clear,on_path,no_return,near_surface,front_count,front_error_mm
+S1,A,1.2,0,0,0,0,0,
+S1,B,1.2,0,0,0,0,0,
+S2,A,2.2,17,17,1,16,16,5
+S2,B,2.2,17,17,0,17,17,-7
+S3,A,3.4,11,11,0,11,11,5
+S3,B,3.4,11,11,0,11,11,-7

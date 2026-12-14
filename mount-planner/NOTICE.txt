@@ -1,0 +1,19 @@
+SR18 Mount Planner 0.1.0
+https://github.com/makephysical-netizen/sr18-studio/tree/main/mount-planner
+
+I maintain this tool as an independent hobby project. Product names identify
+the intended use. No manufacturer endorsement is implied.
+
+Code, tests, configuration, interface and documentation are offered under
+the MIT license in LICENSE. The HTML file includes both notices.
+
+The artificial measurements produced by make_fixture.py, the matching
+in-browser example and the sample results are available under CC BY 4.0.
+When sharing those measurements or results, credit "SR18 Mount Planner
+synthetic low box" by makephysical-netizen (2026), include the source URL
+above, link to https://creativecommons.org/licenses/by/4.0/ and note any
+changes. The sample angles are a fictional uniform grid.
+
+The package contains no manufacturer software, equipment calibration,
+logo, physical observations or third-party assets. Your measurements,
+angles, installation details and reports remain under their own terms.

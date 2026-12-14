@@ -1,0 +1,7 @@
+station,repeat,front_m,pcd,axes
+near,A,1.2,near-A.pcd,sdk
+near,B,1.2,near-B.pcd,sdk
+mid,A,2.2,mid-A.pcd,sdk
+mid,B,2.2,mid-B.pcd,sdk
+far,A,3.4,far-A.pcd,sdk
+far,B,3.4,far-B.pcd,sdk
