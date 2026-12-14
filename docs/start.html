@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SR18 LiDAR tools by task · PCD, RAW, MCAP, ROS 2 and simulation</title>
+<meta name="description" content="Choose a LiDAR task and check the expected result. Inspect RAW scan gaps, replay ROS 2 MCAP, measure a PCD region, export LAS, or try Gazebo, Nav2, QGIS and CVAT.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/start.html">
+<meta property="og:title" content="What do you want to do with a point cloud?">
+<meta property="og:description" content="Start with a file or just a browser. Try a small LiDAR task and check your answer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/start.html">
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,-apple-system,sans-serif;--ink:#eaf4f2;--muted:#b2c8ce;--accent:#82e7cc;--line:#2d4853;--panel:#10242f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#09161d}
+main,nav,footer{max-width:1100px;margin:auto;width:92%}nav,footer,.top,.go,.filter{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem}nav,footer{padding:1.15rem 0;justify-content:space-between}
+a{color:var(--accent);text-underline-offset:4px}nav{border-bottom:1px solid var(--line);font-size:.94rem}nav a:first-child{font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.5vw,3.5rem);letter-spacing:-.045em;line-height:1.12;max-width:16em;margin-top:2rem}h2{font-size:1.22rem;line-height:1.3}
+p{color:var(--muted)}header p{margin:.9rem 0 1.3rem;max-width:47rem;font-size:1.07rem}button,input{font:inherit;color:var(--ink);border:1px solid #496b7a;padding:.56rem .9rem;border-radius:9px;min-height:44px;background:#132d3a}
+input{min-width:0;width:100%;background:#0c1f28}input::placeholder{color:#93b3bc}button{cursor:pointer}button[aria-pressed=true],button:hover{color:#082d24;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #ffc581;outline-offset:4px}.filter{gap:8px;margin:12px 0}#count{min-height:25px;font-size:.91rem;margin:0 0 14px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(312px,100%),1fr));gap:14px}
+article,aside{padding:20px;min-width:0;border-radius:15px;border:1px solid var(--line);background:var(--panel)}article{display:flex;flex-direction:column;gap:.76rem;scroll-margin:1.1rem}
+article:target{border-color:var(--accent);background:#122e36}article p{font-size:.954rem}article p span{color:var(--ink);font-weight:650}
+.top{justify-content:space-between;align-items:flex-start;gap:6px;font-size:.81rem;color:var(--accent);font-weight:650}
+.top a{font-weight:450;color:var(--muted);font-size:.8rem}.go{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);gap:.66rem 1rem;font-size:.91rem}
+.go a:first-child{font-weight:650}aside{margin:18px 0 0;background:#122831}aside p{max-width:55em;margin:.7rem 0}aside h2{color:var(--accent)}footer{font-size:.89rem;color:var(--muted);padding-bottom:32px}
+#choices[hidden],[hidden]{display:none!important}code{color:#f7dfba;overflow-wrap:anywhere}small{font-size:.87rem;color:var(--muted)}
+@media(max-width:680px){h1{margin-top:1.4rem}nav a:first-child{width:100%}article,aside{padding:16px}button{font-size:.93rem;padding:.55rem .75rem}input{font-size:1rem}}
+</style></head>
+<body>
+<nav aria-label="Project"><a href="./">SR18 Studio / Tasks</a><a href="./#cloud">3D sample</a><a href="#feedback">Share a result</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a></nav>
+<main>
+<header>
+<h1>What do you want to do with a point cloud?</h1>
+<p>Start with a file or just a browser. Each task has a small example and a result to check before you try your own data. The examples use synthetic inputs.</p>
+</header>
+<div id="choices" hidden>
+<label for="query"><strong>Find a task, file type or tool</strong></label>
+<input type="search" id="query" autocomplete="off" spellcheck="false" aria-describedby="count" placeholder="Try PCD, missing angles, ROS 2, volume or CVAT">
+<div class="filter" role="group" aria-label="Filter tasks"><button type="button" data-mode="all" aria-pressed="true">All</button><button type="button" data-mode="browser" aria-pressed="false">In a browser</button><button type="button" data-mode="pcd" aria-pressed="false">PCD</button><button type="button" data-mode="raw" aria-pressed="false">RAW &amp; IMU</button><button type="button" data-mode="ros" aria-pressed="false">MCAP &amp; ROS 2</button><button type="button" data-mode="maps" aria-pressed="false">Maps &amp; 3D</button><button type="button" data-mode="learn" aria-pressed="false">Teaching &amp; labels</button></div>
+<p id="count" role="status"></p></div>
+<section aria-label="Tasks" id="tasks">
+<article id="scan-gaps" data-group="browser raw" data-words="lidar scan gap missing scan angles blank sector azimuth IMU sequence standby dropped packets shutdown telemetry no points cloud JSON">
+  <div class="top"><span>Browser · RAW report</span><a href="#scan-gaps" aria-label="Link to Why is a slice missing with zero CRC errors?">Task link</a></div>
+  <h2>Why is a slice missing with zero CRC errors?</h2>
+  <p>Move the probe to 50°. With your own Capture Quality JSON, compare packet timing, device state and faults.</p>
+  <p><span>Check </span>17 missing steps in two bounded turns. The last state and fault count stay separate.</p>
+  <div class="go"><a href="scan-gaps.html">Inspect a gap →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Checker ZIP</a></div>
+</article>
+<article id="pcd-region" data-group="pcd browser" data-words="crop region of interest distance ROI Viewer binary 3D">
+  <div class="top"><span>Offline HTML · PCD</span><a href="#pcd-region" aria-label="Link to How close is the nearest point in a box?">Task link</a></div>
+  <h2>How close is the nearest point in a box?</h2>
+  <p>Unzip PCD Region. Open Measure.html and compare the four-field and seven-field scans.</p>
+  <p><span>Check </span>847 returns in the default region and a nearest range of 1.5 m for both files.</p>
+  <div class="go"><a href="https://github.com/makephysical-netizen/sr18-studio#measure-a-region-in-a-point-cloud">Read the steps →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip">PCD Region ZIP</a></div>
+</article>
+<article id="mcap" data-group="ros pcd browser" data-words="lidar raw timestamps pointcloud2 rosbag2 channel round trip missing pcd to csv sensor msgs">
+  <div class="top"><span>Browser preview · Python 3.9+</span><a href="#mcap" aria-label="Link to Will ring and point time survive an export?">Task link</a></div>
+  <h2>Will ring and point time survive an export?</h2>
+  <p>Check a binary PCD header here. Use the ZIP to convert ROS 2 MCAP to PCD or CSV and rebuild the messages.</p>
+  <p><span>Check </span>On the example, 18 rings and 1,728 points in the first frame. Keep companion files to restore timing.</p>
+  <div class="go"><a href="point-cloud-roundtrip.html#check">Open the checker →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip">Converter ZIP</a></div>
+</article>
+<article id="mount" data-group="browser pcd" data-words="LiDAR blind spots mounting height obstacle occlusion chassis">
+  <div class="top"><span>Browser · Mount Planner</span><a href="#mount" aria-label="Link to Will the mount hide a low box?">Task link</a></div>
+  <h2>Will the mount hide a low box?</h2>
+  <p>Change the tilt or add a post. Try a sample PCD to see how scan coverage differs from geometry.</p>
+  <p><span>Check </span>Compare the paths reaching a 20 cm box at 1.2 m. Verify the real installation separately.</p>
+  <div class="go"><a href="mount-planner.html">Try the mount →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip">Planner ZIP</a></div>
+</article>
+<article id="sample" data-group="pcd browser learn" data-words="PCD binary export viewer LiDAR macOS python without hardware synthetic example 3d point cloud">
+  <div class="top"><span>Browser · Optional Python 3.9+</span><a href="#sample" aria-label="Link to Read a 3D scan without a sensor">Task link</a></div>
+  <h2>Read a 3D scan without a sensor</h2>
+  <p>Rotate the sample and download a frame. Use the seven-frame ZIP for the Python channel example.</p>
+  <p><span>Check </span>10,800 points per frame. Select channel 7 in the ZIP sample to get 600.</p>
+  <div class="go"><a href="./#cloud">Rotate a scan →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-sample-v0.1.0/SR18_Developer_Sample_0.1.0.zip">Sample ZIP</a></div>
+</article>
+<article id="ros2" data-group="ros raw" data-words="rosbag2 Rviz2 foxglove imu sdk playback timestamp">
+  <div class="top"><span>Ubuntu 24.04 · ROS 2 Jazzy</span><a href="#ros2" aria-label="Link to Check a ROS 2 MCAP with no IMU">Task link</a></div>
+  <h2>Check a ROS 2 MCAP with no IMU</h2>
+  <p>Compare topic counts and message timing in the Developer Kit sample bag. Live capture needs a separate SDK.</p>
+  <p><span>Check </span>Seven frames, 75,600 points and zero IMU messages. Missing IMU data is intentional in this example.</p>
+  <div class="go"><a href="ros2-mcap.html">Open the timing guide →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-kit-v0.1.0/SR18_Studio_Developer_Kit_0.1.0.zip">Developer Kit ZIP</a></div>
+</article>
+<article id="jazzy" data-group="ros raw" data-words="MCAP replay pointcloud2 tf imu time ROS2 playback">
+  <div class="top"><span>Ubuntu 24.04 · ROS 2 Jazzy</span><a href="#jazzy" aria-label="Link to Replay points, IMU and TF together">Task link</a></div>
+  <h2>Replay points, IMU and TF together</h2>
+  <p>Build the Offline Lab ROS 2 example on an unused domain. This is a different seven-frame sample from the Developer Kit.</p>
+  <p><span>Check </span>Each run delivers 7 scans, 12,096 points and 280 IMU messages. Check the synthetic frame transform separately.</p>
+  <div class="go"><a href="offline-lab-guide.html#ros">Run the ROS 2 example →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="zone" data-group="browser learn" data-words="LiDAR zone counter entry exit dwell people csv visits anonymous">
+  <div class="top"><span>Browser · Track CSV</span><a href="#zone" aria-label="Link to Did a track actually enter the zone?">Task link</a></div>
+  <h2>Did a track actually enter the zone?</h2>
+  <p>Play the tracks or select E. Inspect the missing period before you count a crossing.</p>
+  <p><span>Check </span>Four entries and four exits across eight tracks. Unobserved intervals stay unknown.</p>
+  <div class="go"><a href="offline-lab.html">Count visits →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="tracks" data-group="pcd learn" data-words="LiDAR zone counter tracking clustering region sequence">
+  <div class="top"><span>Python 3.9+ · PCD sequence</span><a href="#tracks" aria-label="Link to Go from fixed-view PCD files to visits">Task link</a></div>
+  <h2>Go from fixed-view PCD files to visits</h2>
+  <p>Generate the background and moving clusters. Remove the entry frame, then repeat.</p>
+  <p><span>Check </span>Four events initially. With the entry frame removed only the two exits are supported.</p>
+  <div class="go"><a href="offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence">Follow the exercise →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="gazebo" data-group="ros learn" data-words="ros2 gazebo lidar ros_gz tf simulation point cloud">
+  <div class="top"><span>Jazzy · Gazebo Harmonic</span><a href="#gazebo" aria-label="Link to Run a simulated LiDAR at 5 Hz and 10 Hz">Task link</a></div>
+  <h2>Run a simulated LiDAR at 5 Hz and 10 Hz</h2>
+  <p>Start the supplied world, bridge the scan and inspect TF. The simulated beams use an ideal model.</p>
+  <p><span>Check </span>600 × 18 and 300 × 18 samples per frame. Physical scan modes need separate tests.</p>
+  <div class="go"><a href="offline-lab-guide.html#ros-run-the-gazebo-exercise">Start Gazebo →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="nav2" data-group="ros" data-words="ROS2 Nav2 LiDAR costmap stale marking clearing STVL obstacle projection">
+  <div class="top"><span>ROS 2 Jazzy · Nav2</span><a href="#nav2" aria-label="Link to Why does an obstacle mark remain?">Task link</a></div>
+  <h2>Why does an obstacle mark remain?</h2>
+  <p>Compare PointCloud2 and LaserScan on the same scripted inputs. Look at a missed observation and an explicit clear.</p>
+  <p><span>Check </span>The baseline retains old marks for 12 of 56 steps on each path. Expiry alone cannot confirm removal.</p>
+  <div class="go"><a href="offline-lab-guide.html#ros-compare-obstacle-observations">Compare evidence →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="las" data-group="pcd maps" data-words="PCD to LAS lidar GPKG GeoPackage QGIS PDAL local coordinates point cloud">
+  <div class="top"><span>Python · Optional PDAL, QGIS</span><a href="#las" aria-label="Link to Convert local PCD to LAS or GeoPackage">Task link</a></div>
+  <h2>Convert local PCD to LAS or GeoPackage</h2>
+  <p>Export the same geometry and compare bounds, scale and units. Keep a local coordinate frame unless you know the reference system.</p>
+  <p><span>Check </span>Local metric coordinates round-trip. Preserve time and channels separately.</p>
+  <div class="go"><a href="offline-lab-guide.html#survey">Convert geometry →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="volume" data-group="maps" data-words="GIS elevation point cloud volume QGIS DEM difference stockpile CloudCompare">
+  <div class="top"><span>Python · CloudCompare, QGIS</span><a href="#volume" aria-label="Link to Measure point cloud volume and inspect coverage">Task link</a></div>
+  <h2>Measure point cloud volume and inspect coverage</h2>
+  <p>Try the reference box at two grid sizes. Inspect the coverage mask in QGIS before accepting a volume.</p>
+  <p><span>Check </span>12 m² covered and 3 m³ on the complete example. Missing cells should stop a total.</p>
+  <div class="go"><a href="offline-lab-guide.html#survey-measure-a-known-box">Measure the box →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="odometry" data-group="maps learn" data-words="LiDAR odometry scoring APE RPE trajectory KISS ICP mapping SLAM">
+  <div class="top"><span>Python 3.9+ · Optional KISS-ICP</span><a href="#odometry" aria-label="Link to Score a LiDAR odometry loop">Task link</a></div>
+  <h2>Score a LiDAR odometry loop</h2>
+  <p>Compare a three-minute trajectory with its time-aligned reference and inspect per-frame errors.</p>
+  <p><span>Check </span>901 paired poses. A small end-to-start distance can hide a poor path.</p>
+  <div class="go"><a href="offline-lab-guide.html#learning-score-a-loop">Score a trajectory →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="cvat" data-group="learn" data-words="LiDAR point cloud CVAT annotation labels Sly 3D bounding box">
+  <div class="top"><span>Python 3.9+ · Optional CVAT</span><a href="#cvat" aria-label="Link to Round-trip 3D point cloud labels in CVAT">Task link</a></div>
+  <h2>Round-trip 3D point cloud labels in CVAT</h2>
+  <p>Generate ten labelled frames, then check an exported archive against the original geometry.</p>
+  <p><span>Check </span>Compare 4,030 points and 112 cuboid corners. The published check covers the import/export backend.</p>
+  <div class="go"><a href="offline-lab-guide.html#learning-round-trip-ten-labelled-frames">Check cuboids →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="imu" data-group="raw learn" data-words="timing IMU axes synchronization calibration gyro lidar">
+  <div class="top"><span>Python 3.9+ · Synthetic motion</span><a href="#imu" aria-label="Link to Which way is the IMU clock shifted?">Task link</a></div>
+  <h2>Which way is the IMU clock shifted?</h2>
+  <p>Compare signed rotations around three axes. Check whether the reference motion is sufficient before fitting a delay.</p>
+  <p><span>Check </span>Recover the supplied +15 ms example. A stationary recording cannot verify all signed axes.</p>
+  <div class="go"><a href="offline-lab-guide.html#evidence-compare-signed-gyro-motion">Check timing →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article>
+<article id="blender" data-group="maps" data-words="3D visualization static rendering blender PLY">
+  <div class="top"><span>Python · Blender</span><a href="#blender" aria-label="Link to Show a point cloud at the right scale">Task link</a></div>
+  <h2>Show a point cloud at the right scale</h2>
+  <p>Use the local binary PLY example. Compare the six control points and the static geometry.</p>
+  <p><span>Check </span>One Blender unit corresponds to one metre in the supplied scene.</p>
+  <div class="go"><a href="offline-lab-guide.html#survey-open-the-same-geometry">Inspect scale →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Offline Lab ZIP</a></div>
+</article></section>
+<aside id="feedback">
+<h2>Did it work with your data?</h2>
+<p>Tell me the step you were trying, your operating system or host app, how long it took and what you could verify. If something failed, a way to reproduce it with the public example helps. The links on each card let you share a specific step.</p>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/issues/new?title=%5BTask+feedback%5D+&amp;body=Which+task+did+you+try+and+in+which+tool+or+host+version%3F%0A%0ADid+you+run+the+example%2C+try+your+own+file%2C+or+both%3F%0A%0AWhat+result+could+you+verify%2C+and+roughly+how+long+did+it+take%3F%0A%0AWhat+step+still+needs+work%3F+Can+you+repeat+it+with+the+public+example%3F%0A%0APlease+omit+private+data%2C+names%2C+locations%2C+IDs%2C+timestamps+and+recordings.">Draft a result on GitHub</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/issues/new/choose">Report a problem</a></p>
+<small>GitHub issues are public. Keep files, reports, names, serial numbers, exact locations and private timestamps out of your post. Review the draft before submitting it.</small>
+</aside></main>
+<footer><p>Personal hobby project by makephysical-netizen. Unofficial. No sign-in needed to try the tools.</p><a href="https://github.com/makephysical-netizen/sr18-studio/releases">All downloads</a></footer>
+<script>
+'use strict';
+const by=k=>document.getElementById(k),all=[...document.querySelectorAll('#tasks article')],buttons=[...document.querySelectorAll('#choices button')],search=by('query');
+function words(s){
+ return s.toLowerCase().replace(/ros[\s_-]*2/g,'ros2').replace(/point[\s_-]*cloud/g,'pointcloud').replace(/3[\s_-]*d/g,'3d').replace(/\bsr[\s-]*18\b/g,' ').replace(/[.?,:/\s_-]+/g,' ').trim().split(' ').filter(Boolean).filter(s=>!['a','the','in','to','with','for','and','my'].includes(s));
+}
+const index=all.map(a=>({a,terms:words(a.textContent+' '+a.dataset.words+' '+a.id+' '+a.dataset.group).join(' '),groups:a.dataset.group.split(' ')}));
+let mode='all';
+function show(){
+ const q=words(search.value),empty=mode==='all'&&!q.length;
+ let hits=0;
+ for(const {a,terms,groups} of index){
+   const match=(mode==='all'||groups.includes(mode))&&q.every(t=>terms.includes(t));
+   a.hidden=!match;
+   if(match)hits++;
+ }
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+ by('count').textContent=hits?(hits+(hits===1?' task':' tasks')+(empty?' · Choose a starting point.':' · Select All to clear filters.')):'No match. Select All to clear the search, or share your task below.';
+}
+function focusCard(){
+ const card=all.find(x=>x.id===location.hash.slice(1));
+ if(!card)return;
+ mode='all';search.value='';show();card.scrollIntoView?.({block:'start'});
+}
+for(const b of buttons)b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='all')search.value='';show()});
+search.addEventListener('input',show);
+window.addEventListener('hashchange',focusCard);
+by('choices').hidden=false;show();focusCard();
+</script></body></html>

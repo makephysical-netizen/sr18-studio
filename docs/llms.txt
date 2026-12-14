@@ -2,6 +2,14 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+## Start with a file or a task
+
+- [Task finder with checks and direct package links](https://makephysical-netizen.github.io/sr18-studio/start.html)
+- [Inspect a missing scan sector, packet timing, device state and fault count](https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html)
+- [Report a result without attaching files](https://makephysical-netizen.github.io/sr18-studio/start.html#feedback)
+
+The angle probe expects an SR18 Capture Quality RAW JSON report. It cannot reconstruct gaps from XYZ, from MCAP, or from counters alone. In the synthetic example, 50° lies between two consecutive packets. The missing interval is not evidence of a clear path.
+
 ## Count zone visits and run sensor-free LiDAR exercises
 
 - [Browser demo for entry, exit, dwell and uncertain intervals](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)
