@@ -24,6 +24,16 @@ Open `demo/index.html`. The synthetic example has 17 missing steps, 1 IMU gap an
 
 **SR18 采集质量**　排查激光雷达点云丢帧、缺角、IMU 跳号、CRC 错误和时间戳倒退。解压后运行 `python3 -ISB check.py --demo --lang zh --out demo-zh`，打开 `demo-zh/index.html`。文件在本地分析，无需上传。
 
+### Check ROS 2 MCAP data quality with your own topics
+
+[Build a command for your ROS 2 bag](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html#own) · [按话题名生成命令](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html#own)
+
+Start with the [seven-frame MCAP](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap) from the [Developer Kit](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0). Put it beside `check.py`. Run `python3 -ISB check.py sr18-synthetic-bag.mcap --out sample-report` and open `sample-report/index.html`. Expect 75,600 points and no IMU messages. The `limited` verdict and `imu.missing` are intentional. [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-expected.json) · [MCAP SHA-256](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap.sha256). Synthetic points and static transform by makephysical-netizen under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+When investigating LiDAR packet loss or missing points, compare message header time with recorded time. A pause in the recorder alone cannot establish device loss. Check independent receiver counters or the RAW stream when available.
+
+**激光雷达丢包怎么查？** [下载合成 MCAP 试一次](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html)。如果只有录包时间停顿，先检查写入和缓存。没有 IMU 话题时无法判断 IMU 跳号。需要确认点云角覆盖时再看标准 RAW。
+
 If you cloned the repository, run `cd capture-quality` first. Try the demo above or run `python3 -ISB verify.py` for 50 offline tests. For a Python project, install the wheel in a virtual environment. The same API accepts a finalized `.raw` or `.mcap` file.
 
 ```python
