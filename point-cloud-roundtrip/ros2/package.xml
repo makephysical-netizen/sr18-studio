@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sr18_roundtrip_rviz</name>
+  <version>0.1.0</version>
+  <description>Open SR18 PointCloud2 recordings in RViz2 and verify replay timing with ROS 2 Jazzy.</description>
+  <maintainer email="351879665+makephysical-netizen@users.noreply.github.com">makephysical-netizen</maintainer>
+  <license>MIT</license>
+  <url type="repository">https://github.com/makephysical-netizen/sr18-studio</url>
+  <url type="website">https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html</url>
+  <url type="bugtracker">https://github.com/makephysical-netizen/sr18-studio/issues</url>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ros2bag</exec_depend>
+  <exec_depend>rosbag2_interfaces</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>rosbag2_storage_mcap</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>rviz_default_plugins</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

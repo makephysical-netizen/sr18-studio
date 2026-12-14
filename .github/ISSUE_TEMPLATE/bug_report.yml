@@ -1,5 +1,5 @@
 name: SR18 Studio bug report
-description: Report a browser demo, capture quality, installation, connection, playback, or export problem
+description: Report a browser demo, point cloud conversion, capture quality, installation, connection, playback, or export problem
 title: "[Bug] "
 body:
   - type: input
@@ -20,6 +20,9 @@ body:
         - ROS 2 MCAP file
         - RAW recording
         - PCD file or sequence
+        - Point Cloud Roundtrip demo
+        - PCD or CSV conversion
+        - RViz2 or ROS 2 playback check
     validations:
       required: true
   - type: textarea
@@ -31,5 +34,5 @@ body:
   - type: textarea
     id: diagnostics
     attributes:
-      label: Optional diagnostics
-      description: For capture quality, share only the issue code and synthetic steps. Remove paths, timestamps, hashes, identifiers and private recordings.
+      label: Optional diagnostics or point field layout
+      description: For conversion issues, include the profile, missing fields or exit code and synthetic steps. Remove paths, timestamps, hashes, identifiers and private recordings.

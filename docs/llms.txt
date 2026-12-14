@@ -2,10 +2,23 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+## Convert ROS 2 MCAP to PCD and CSV
+
+- [Guide and local header checker](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html) for missing point timestamps, channel or ring.
+- [Roundtrip 0.1.0 ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip) and [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip.sha256).
+- [Seven-scan synthetic MCAP](https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap), with 12,096 points in total.
+- [CLI source and field map](https://github.com/makephysical-netizen/sr18-studio/tree/main/point-cloud-roundtrip) and [Jazzy RViz2 package](https://github.com/makephysical-netizen/sr18-studio/tree/main/point-cloud-roundtrip/ros2).
+
+In a Python 3.9+ virtual environment, run python -m pip install -r requirements.txt and python roundtrip.py demo -o demo.
+Expect seven frames and two MATCH lines. The original browser example uses different synthetic data.
+For a local file use python roundtrip.py export recording.mcap -o frames then python roundtrip.py restore frames --via csv -o restored.mcap.
+Compare with python roundtrip.py compare recording.mcap restored.mcap. Keep the full bundle for header, IMU and TF recovery.
+Missing time and laser IDs cannot be reconstructed from XYZI. The optional RAW bridge needs a separate compatible local decoder.
+
 ## Inspect RAW or ROS 2 MCAP capture quality
 
-- [Start here](https://makephysical-netizen.github.io/sr18-studio/quality.html) and [中文采集指南](https://makephysical-netizen.github.io/sr18-studio/quality-zh.html)
-- [Synthetic report](https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html) and [中文示例](https://makephysical-netizen.github.io/sr18-studio/quality-report-zh.html)
+- [Start here](https://makephysical-netizen.github.io/sr18-studio/quality.html)
+- [Synthetic report](https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html)
 - [JSON Schema](https://makephysical-netizen.github.io/sr18-studio/quality-schema.json) for the report envelope and common metrics. Store nanoseconds in 64-bit integers.
 - [Source, tests and expected output](https://github.com/makephysical-netizen/sr18-studio/tree/main/capture-quality) · Cloned the repo? Run cd capture-quality and python3 -ISB verify.py.
 - [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/quality-expected.json)
@@ -23,7 +36,7 @@ Compressed chunks may require zstandard or lz4. See the guide for limits and com
 
 ## Check a ROS 2 MCAP file and choose your topics
 
-- [English walkthrough and command builder](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html) · [七帧例子和话题命令生成器](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html)
+- [English walkthrough and command builder](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html)
 - [Synthetic MCAP](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap) · [Checksum](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap.sha256) · [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-expected.json)
 - Save sr18-synthetic-bag.mcap next to check.py and run python3 -ISB check.py sr18-synthetic-bag.mcap --out sample-report
 - Expect 7 PointCloud2 frames, 75,600 points and no IMU messages. The limited verdict and imu.missing are intentional.

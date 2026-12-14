@@ -2,17 +2,36 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
-**[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)** · **[中文采集检查](https://makephysical-netizen.github.io/sr18-studio/quality-zh.html)**
+**[Convert MCAP to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)** · **[Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html)** · **[Measure a PCD region](#measure-a-region-in-a-point-cloud)** · **[Get the developer kit](#sr18-studio-developer-kit-010)**
 
 **[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
 The Apple silicon Mac app is currently a local preview. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
 
+## Convert ROS 2 MCAP to PCD and CSV
+
+**[Download Point Cloud Roundtrip 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip)** · [Check a PCD header in your browser](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html#check) · [Python source, field map and examples](point-cloud-roundtrip/) · [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip.sha256)
+
+**Missing ring or point timestamps after a LiDAR export?** Inspect a ROS 2 PointCloud2 bag, extract a PCD or CSV per frame and rebuild the messages from either set of files. Keep the manifest and companion data to restore IMU, TF, frame IDs, log time and publish time. Ordinary XYZI files alone cannot recover absent fields.
+
+From the extracted ZIP on macOS or Linux, try both paths on seven synthetic scans.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python roundtrip.py demo -o demo
+```
+
+Expect **7 frames, 12,096 points and two MATCH lines**. This small [MCAP sample](https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap) is independent of the 10,800-point frames in the browser demo. [Check playback speed in ROS 2 Jazzy](point-cloud-roundtrip/ros2/check_playback.py) · [RViz2 view and launcher](point-cloud-roundtrip/ros2/) · [Release and wheel](https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0).
+
+For SR18 RAW to MCAP, use the optional bridge with an authorized local decoder. For a standalone PCD to CSV conversion, use `python roundtrip.py convert samples/studio.pcd -o frame.csv` and keep its `.csv.sr18.json` sidecar. The [field map](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html#matrix) explains timestamp units and channel handling.
+
 ## Check a LiDAR recording for dropped frames and IMU gaps
 
-**[Download SR18 Capture Quality 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip)** · [How to read a report](https://makephysical-netizen.github.io/sr18-studio/quality.html) · [中文指南](https://makephysical-netizen.github.io/sr18-studio/quality-zh.html) · [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256)
+**[Download SR18 Capture Quality 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip)** · [How to read a report](https://makephysical-netizen.github.io/sr18-studio/quality.html) · [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256)
 
-**[See the sample report](https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html)** · [中文示例](https://makephysical-netizen.github.io/sr18-studio/quality-report-zh.html) · [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/quality-expected.json) · [JSON Schema](https://makephysical-netizen.github.io/sr18-studio/quality-schema.json). You can inspect the result in a browser before installing anything.
+**[See the sample report](https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html)** · [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/quality-expected.json) · [JSON Schema](https://makephysical-netizen.github.io/sr18-studio/quality-schema.json). You can inspect the result in a browser before installing anything.
 
 **Zero CRC errors, but a slice of the scan is missing?** Check SR18 RAW packet sequences and azimuth steps, or look for timestamp jumps in ROS 2 (ROS2) MCAP recordings with PointCloud2 and Imu. Run locally with Python 3.9+. No sensor, account or SDK is needed for the demo.
 
@@ -22,17 +41,13 @@ python3 -ISB check.py --demo --out demo
 
 Open `demo/index.html`. The synthetic example has 17 missing steps, 1 IMU gap and 0 boundary CRC rejects. For your own file, try `python3 -ISB check.py scan.mcap --out report`. A missing counter reads as unknown. The ZIP includes the Python source, offline wheel and tests. [Installable Python wheel](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/sr18_capture_quality-0.1.0-py3-none-any.whl#sha256=78c5dc9de951203c5b688052fe010cba94f892ad488fc7d6e62f9618d27e1766) · [Release notes and limits](https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0).
 
-**SR18 采集质量**　排查激光雷达点云丢帧、缺角、IMU 跳号、CRC 错误和时间戳倒退。解压后运行 `python3 -ISB check.py --demo --lang zh --out demo-zh`，打开 `demo-zh/index.html`。文件在本地分析，无需上传。
-
 ### Check ROS 2 MCAP data quality with your own topics
 
-[Build a command for your ROS 2 bag](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html#own) · [按话题名生成命令](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html#own)
+[Build a command for your ROS 2 bag](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html#own)
 
 Start with the [seven-frame MCAP](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap) from the [Developer Kit](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0). Put it beside `check.py`. Run `python3 -ISB check.py sr18-synthetic-bag.mcap --out sample-report` and open `sample-report/index.html`. Expect 75,600 points and no IMU messages. The `limited` verdict and `imu.missing` are intentional. [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-expected.json) · [MCAP SHA-256](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap.sha256). Synthetic points and static transform by makephysical-netizen under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 When investigating LiDAR packet loss or missing points, compare message header time with recorded time. A pause in the recorder alone cannot establish device loss. Check independent receiver counters or the RAW stream when available.
-
-**激光雷达丢包怎么查？** [下载合成 MCAP 试一次](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html)。如果只有录包时间停顿，先检查写入和缓存。没有 IMU 话题时无法判断 IMU 跳号。需要确认点云角覆盖时再看标准 RAW。
 
 If you cloned the repository, run `cd capture-quality` first. Try the demo above or run `python3 -ISB verify.py` for 50 offline tests. For a Python project, install the wheel in a virtual environment. The same API accepts a finalized `.raw` or `.mcap` file.
 
@@ -62,9 +77,7 @@ python3 -ISB verify.py
 python3 -ISB region.py samples/4-field.pcd --box -0.5 0.5 0.5 2.5 -0.1 0.4
 ```
 
-Expect 572 returns and 1.62268 m. The ZIP includes an optional offline wheel, expected JSON and a guide in English and Chinese. Tools and original text use MIT. The synthetic data and sample results use CC BY 4.0. See `NOTICE.txt` for credit and changes.
-
-**中文**　解压后打开 `README.html` 看中文指南，或直接打开 `Measure.html` 拖框测距。中文自检用 `python3 -ISB verify.py --lang zh`。空区代表距离未知。
+Expect 572 returns and 1.62268 m. The ZIP includes an optional offline wheel, expected JSON and a guide. Tools and original text use MIT. The synthetic data and sample results use CC BY 4.0. See `NOTICE.txt` for credit and changes.
 
 ## SR18 Studio Developer Kit 0.1.0
 

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(sr18_roundtrip_rviz)
+find_package(ament_cmake REQUIRED)
+install(FILES point-cloud.rviz DESTINATION share/${PROJECT_NAME})
+install(FILES view.launch.py DESTINATION share/${PROJECT_NAME}/launch)
+install(PROGRAMS check_playback.py DESTINATION lib/${PROJECT_NAME} RENAME check_playback)
+ament_package()
