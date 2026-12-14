@@ -1,0 +1,75 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /SR18 scans1
+        - /SR18 scans1/Status1
+      Splitter Ratio: 0.48
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: 1 m floor grid
+      Alpha: 0.23
+      Cell Size: 1
+      Color: 104; 136; 170
+      Enabled: true
+      Plane: XY
+      Plane Cell Count: 16
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/Axes
+      Name: Sensor axes
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Length: 0.8
+      Radius: 0.014
+      Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: SR18 scans
+      Enabled: true
+      Alpha: 1
+      Autocompute Intensity Bounds: true
+      Channel Name: intensity
+      Color Transformer: Intensity
+      Position Transformer: XYZ
+      Decay Time: 0
+      Selectable: true
+      Size (Pixels): 3
+      Style: Points
+      Use rainbow: true
+      Topic:
+        Depth: 6
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /sr18/points
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 17; 30; 45
+    Fixed Frame: sr18
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8.6
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Name: Orbit
+      Pitch: 0.72
+      Target Frame: <Fixed Frame>
+      Yaw: 0.92
+    Saved: ~
+Window Geometry:
+  Height: 760
+  Width: 1220
