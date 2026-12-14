@@ -2,12 +2,12 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore a seven-frame SR18 LiDAR sample, measure a PCD region, or check RAW and ROS 2 MCAP files locally for IMU gaps and missing angles.">
-<title>SR18 Studio · Point cloud demo and recording checks</title>
+<meta name="description" content="Explore a seven-frame SR18 LiDAR sample, convert MCAP to PCD and CSV, measure a PCD region, or check RAW and ROS 2 MCAP files locally for IMU gaps and missing angles.">
+<title>SR18 Studio · 3D LiDAR demo, MCAP to PCD and CSV, capture checks</title>
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/">
 <meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/">
-<meta property="og:title" content="SR18 Studio · Point cloud demo and recording checks">
-<meta property="og:description" content="Explore a seven-frame SR18 LiDAR sample, measure a PCD region, or check RAW and ROS 2 MCAP files locally for IMU gaps and missing angles.">
+<meta property="og:title" content="SR18 Studio · 3D LiDAR demo, MCAP to PCD and CSV, capture checks">
+<meta property="og:description" content="Explore a seven-frame SR18 LiDAR sample, convert MCAP to PCD and CSV, measure a PCD region, or check RAW and ROS 2 MCAP files locally for IMU gaps and missing angles.">
 <meta property="og:type" content="website">
 <style>
   :root { color-scheme:dark; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0b1419; color:#e8f3f5; }
@@ -36,7 +36,7 @@
 </style>
 <main>
   <header><div><h1>SR18 Studio</h1><p>Explore a seven-frame synthetic LiDAR sequence.</p></div>
-    <a href="quality.html">Check a recording</a> <a lang="zh" href="quality-zh.html">采集质量</a>
+    <a href="point-cloud-roundtrip.html">Convert MCAP</a> <a href="quality.html">Check a recording</a> 
     <a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
   </header>
   <figure>
@@ -52,15 +52,20 @@
     <button id="download" type="button">Download frame (PCD)</button>
   </div>
   <noscript><p>Enable JavaScript to explore the point cloud.</p></noscript>
+  <section aria-labelledby="convert-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
+    <h2 id="convert-title" style="font-size:1.05rem;margin:0">Will the point timestamps survive the export?</h2>
+    <p>Check a PCD header in this browser or convert ROS 2 MCAP to PCD and CSV with Python. Rebuild the PointCloud2 messages and compare them with the source.</p>
+    <p><a href="point-cloud-roundtrip.html">Check a PCD and see the field map</a> · <a id="download-roundtrip" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip">Download Roundtrip 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap">Separate seven-scan MCAP</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0">Release notes</a></p>
+  </section>
   <section aria-labelledby="quality-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
     <h2 id="quality-title" style="font-size:1.05rem;margin:0">Zero CRC errors but a slice of the scan is missing?</h2>
     <p>Check SR18 RAW or ROS 2 MCAP for missing angles, IMU gaps and timestamp jumps. Run the synthetic example locally with Python 3.9+.</p>
-    <p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Download Capture Quality 0.1.0 (ZIP)</a> · <a href="quality-report-en.html">Open sample report</a> · <a href="quality.html">How to check your own file</a> · <a lang="zh" href="quality-zh.html">点云丢帧和 IMU 跳号排查</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">SHA-256</a></p>
-    <p><a href="ros2-mcap.html">ROS 2 MCAP sample and command builder</a> · <a href="ros2-mcap-zh.html" lang="zh">用自己的话题名检查 ROS 2 录制</a></p>
+    <p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Download Capture Quality 0.1.0 (ZIP)</a> · <a href="quality-report-en.html">Open sample report</a> · <a href="quality.html">How to check your own file</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">SHA-256</a></p>
+    <p><a href="ros2-mcap.html">ROS 2 MCAP sample and command builder</a></p>
   </section>
   <section aria-labelledby="measure-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
     <h2 id="measure-title" style="font-size:1.05rem;margin:0">How close is the nearest point in a box?</h2>
-    <p>Try the same frame in two PCD layouts, then open your own file. Extract the ZIP and open <code>Measure.html</code>. English and 中文 included.</p>
+    <p>Try the same frame in two PCD layouts, then open your own file. Extract the ZIP and open <code>Measure.html</code>.</p>
     <p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip">Download PCD Region 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/pcd-region-v0.1.0">Release notes</a></p>
   </section>
   <footer>
