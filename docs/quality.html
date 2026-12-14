@@ -61,12 +61,14 @@ li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color
 <p>Look for dropped frames, IMU gaps and timestamp jumps in Benewake SR18 LiDAR recordings. Check standard RAW packets or ROS 2 MCAP files locally. Your data stays on your computer.</p>
 <div class="actions"><a class="button" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Download Capture Quality 0.1.0 · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">SHA-256</a> <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0">Release notes</a></div>
 <p><a href="quality-report-en.html">View the sample report</a> · <a href="quality-expected.json">Expected JSON</a> · <a href="quality-schema.json">JSON Schema</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/capture-quality">Browse the source and 50 tests</a></p>
+<p><a href="ros2-mcap.html">Working with rosbag2? Try a real MCAP file with synthetic points and build a command for your topics.</a></p>
 </header>
 <div class="grid">
 <article>
 <h2>Try it without a sensor</h2>
 <p>Open a terminal in the extracted folder and run this command.</p>
 <pre>python3 -ISB check.py --demo --out demo</pre>
+<p><small>Check <code>python3 --version</code> first. On an older Linux host such as Ubuntu 20.04 with Python 3.8, run this in a Python 3.9+ environment or an existing Ubuntu 24.04 Jazzy container. The container needs only the tool and a read-only copy of the recording for offline checks.</small></p>
 <p>Open <code>demo/index.html</code>. Start with the short turn, then check the IMU timing. Choose a fresh output folder each time.</p>
 <small>No ROS installation, vendor SDK or third-party library is needed for uncompressed files. On Windows, use <code>py -3</code> in place of <code>python3</code>.</small>
 </article>
@@ -93,6 +95,7 @@ li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color
 </article>
 <details><summary>ROS 2 topics, compressed bags and supported formats</summary>
 <p>Default topics are <code>/sr18/points</code>, <code>/sr18/imu</code> and <code>/diagnostics</code>. Messages are read in file order using ROS 2 CDR1. Specify your topics and expected rates if different.</p>
+<p><a href="ros2-mcap.html#own">Build a command using your topics and rates</a></p>
 <pre>python3 -ISB check.py data.mcap --points /lidar/points --imu /imu/data --imu-hz 200 --cloud-hz 5 --out run</pre>
 <p>PointCloud2 needs floating-point XYZ. The SR18 floating-point <code>time</code> field is treated as seconds from the header in [0, 1]. IMU overlap needs this field. Header, log, publish and diagnostic timestamps can use different clocks. Compare intervals within each clock.</p>
 <p>Turn estimates require a consistent standard profile, rotation periods and at least 100 ordinary angular intervals. Mixed profiles, reversed angles or short samples may return unknown. Multi-return packets get a wire count only. The 10 Hz branch has synthetic coverage only.</p>
@@ -102,6 +105,7 @@ li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color
 <p>In a fresh virtual environment, install the wheel directly or use the offline copy from the ZIP.</p><pre>python3 -m pip install --no-deps "https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/sr18_capture_quality-0.1.0-py3-none-any.whl#sha256=78c5dc9de951203c5b688052fe010cba94f892ad488fc7d6e62f9618d27e1766"
 sr18-quality --demo --out first-check</pre>
 <p>Use an existing local Studio service or a local tunnel. The first command makes read-only HTTP requests to loopback. Network delay can extend the measured window. Snapshots cannot reconstruct every packet, timestamp or azimuth.</p>
+<p>For a long run, check on the machine running Studio where possible. If a request times out, the tool returns 2 with live.http. This means the observation could not finish. It does not diagnose sensor loss.</p>
 <pre>python3 -ISB check.py --live --seconds 60 --out live
 python3 -ISB check.py --library ./recordings --watch --out checks</pre>
 <p>The second command reads existing finalized Studio archives, then waits for new ones. It accepts a RAW file with its <code>.raw.done</code> marker or a Studio directory with <code>metadata.yaml</code> and exactly one MCAP. Keep output outside the library. Press Ctrl+C to stop. Omit <code>--watch</code> to scan once.</p>

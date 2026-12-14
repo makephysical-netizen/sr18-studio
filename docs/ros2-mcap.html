@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a ROS 2 MCAP bag for dropped LiDAR frames and IMU gaps · SR18 Studio</title>
+<meta name="description" content="Check PointCloud2 and Imu timing with Python. Try a seven-frame rosbag2 sample, set your topic names, then inspect your own MCAP file locally. No ROS installation needed.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html">
+<link rel="alternate" hreflang="en" href="https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html">
+<link rel="alternate" hreflang="zh-CN" href="https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html">
+<meta property="og:title" content="Check a ROS 2 MCAP bag for dropped LiDAR frames and IMU gaps · SR18 Studio">
+<meta property="og:description" content="Check PointCloud2 and Imu timing with Python. Try a seven-frame rosbag2 sample, set your topic names, then inspect your own MCAP file locally. No ROS installation needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html">
+<meta property="og:locale" content="en_US">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.63 system-ui,-apple-system,sans-serif;color:#162f3b;background:#f5f7f8}
+a{color:#076460;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#00494c}
+a:focus-visible,summary:focus-visible{outline:3px solid #d8802d;outline-offset:4px}
+main,nav,footer{width:min(1056px,92%);margin:auto}
+nav,footer,.actions,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+nav,footer{padding:20px 0}nav strong{margin-right:auto;letter-spacing:-.02em}
+footer{border-top:1px solid #d6e1e6;color:#476071;margin-top:22px;font-size:14px}
+header{color:#fff;background:#102c3b;padding:clamp(20px,4vw,44px);border-radius:21px}
+header a{color:#aeede2}header a:hover{color:white}
+header p{color:#d0e3eb;max-width:760px;font-size:1.08rem}
+h1,h2,h3,p,pre{margin:.35rem 0 .85rem}h1{font-size:clamp(1.9rem,4.8vw,3rem);line-height:1.14;max-width:820px;letter-spacing:-.036em}
+h2{font-size:1.4rem;line-height:1.28}h3{font-size:1.08rem}p{overflow-wrap:anywhere}
+.eyebrow{letter-spacing:.11em;color:#96e3d5;font-weight:700;font-size:13px;text-transform:uppercase}
+.actions{margin-top:22px}.button{background:#a1f1d8;color:#123938;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 18px}
+.button:hover{background:#d1fff6;color:#113032}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}
+article,details{background:white;padding:clamp(16px,3vw,26px);border:1px solid #d5e2e7;border-radius:15px;min-width:0}
+article> :last-child, details> :last-child{margin-bottom:0}
+.stats{align-items:start;justify-content:space-between;gap:8px 15px;margin:9px 0 12px}
+.stats div{font-size:14px;color:#355460}.stats b{display:block;color:#006962;font-size:2rem;letter-spacing:-.04em}
+.stats .warn{color:#9b4a0a}
+.ring{display:flex;gap:18px;align-items:center;margin:14px 0}
+.arc{width:88px;height:88px;flex:none;border-radius:50%;background:conic-gradient(#df772c 0 10.2deg,#138077 10.2deg);display:grid;place-items:center}
+.arc b{background:white;border-radius:50%;width:67px;height:67px;display:grid;place-items:center;font-size:14px;color:#0e504c}
+pre,code{font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#ecf3f5;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;padding:12px}
+code{overflow-wrap:anywhere}summary{cursor:pointer;font-size:1.07rem;font-weight:650}
+details{margin:12px 0;padding:16px 23px}details[open] summary{margin-bottom:12px}
+li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color:#48636e}
+#zh h1{line-height:1.3;letter-spacing:-.02em}
+@media(max-width:790px){.grid{grid-template-columns:1fr}nav{gap:8px 16px}nav strong{width:100%}h1{font-size:1.95rem}}
+@media(max-width:440px){.ring{gap:12px}.arc{width:74px;height:74px}.arc b{width:57px;height:57px;font-size:12px}summary{font-size:1rem}}
+@media print{body{background:white}header,header p,.eyebrow{background:white;color:#16313b}nav,.actions{display:none}details{break-inside:avoid}}
+
+.rail{display:flex;justify-content:space-between;align-items:baseline;gap:10px 18px;flex-wrap:wrap}
+#builder{margin:16px 0}
+#builder h2{margin-top:0}
+#cmd-card{display:flex;flex-direction:column;gap:.6rem}
+#cmd-card pre{margin:0}
+#cmd-card small{display:block}
+#cmd-card .actions{gap:8px 16px;margin-top:.2rem}
+#cmd-card button{font:inherit;font-size:.94rem;padding:8px 16px;border-radius:8px;border:1px solid #146862;color:#145959;background:white;cursor:pointer}
+#cmd-card #copy{background:#076460;color:white;border-color:#076460}
+#cmd-card #copy:disabled{opacity:.52;cursor:default}
+#cmd-card button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid #d8802d;outline-offset:2px}
+#notice{font-size:.95rem;color:#205c55}#notice:empty,#hint:empty{display:none}
+#notice[role=status]{overflow-wrap:anywhere}
+.fields{display:grid;gap:15px;grid-template-columns:1fr 1fr 1fr;margin:16px 0}
+.fields label{font-size:.92rem;color:#384f58;font-weight:600;min-width:0}
+.fields input,.fields select{appearance:auto;font:inherit;font-weight:400;margin-top:5px;border-radius:8px;border:1px solid #7c9c9c;background:#fff;color:#162f3b;display:block;min-height:43px;width:100%;min-width:0;padding:9px}
+.fields input[aria-invalid=true]{border:2px solid #a4471b}
+#command,#example{font-size:.93rem}
+#example{margin:14px 0}
+.timeline{margin:19px 0 12px;padding:0 12px}
+.scale{background:linear-gradient(to bottom,transparent 10px,#95bdb8 10px,#95bdb8 12px,transparent 12px);position:relative;height:55px}
+.scale span{position:absolute;top:6px;transform:translateX(-50%);font:12px/1.2 ui-monospace,monospace;color:#315255}
+.scale i{display:block;border-radius:50%;width:11px;height:11px;margin:0 auto 7px;background:#00766e;box-shadow:0 0 0 3px white}
+.scale span:first-child i,.scale span:last-child i{background:#114052}
+.flow{margin:0 0 16px}.flow p{max-width:82ch}.flow h3{margin-top:19px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#sample,#builder,#interpret{scroll-margin-top:18px}
+@media(max-width:780px){.fields{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.grid{grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}}
+@media(max-width:530px){.fields{grid-template-columns:1fr;gap:10px}.scale span{font-size:11px}header .actions{gap:10px}.actions a{overflow-wrap:anywhere}h1{overflow-wrap:anywhere}}
+@media print{#cmd-card button{display:none}.fields{gap:4px}.fields input,.fields select{padding:0;min-height:18px}}
+</style>
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<nav aria-label="Navigation"><strong>SR18 Studio &nbsp; / &nbsp; Capture Quality</strong><a href="https://makephysical-netizen.github.io/sr18-studio/">3D demo</a><a href="ros2-mcap.html" hreflang="en" lang="en" aria-current="page">English</a><a href="ros2-mcap-zh.html" hreflang="zh-CN" lang="zh-CN">中文</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub ↗</a></nav>
+<main>
+<section id="en" lang="en">
+<header>
+<div class="eyebrow">ROS 2 MCAP &nbsp; / &nbsp; Python 3.9+ &nbsp; / &nbsp; Capture Quality 0.1.0</div>
+<h1>Did the LiDAR drop a frame, or did the recorder pause?</h1>
+<p>Compare sensor message times with the times stored in the ROS 2 bag. Try a seven-frame MCAP here, then check your own PointCloud2 and Imu topics. The recording stays on your computer.</p>
+<div class="actions"><a class="button" href="sr18-synthetic-bag.mcap" download>Download seven frames · MCAP</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Get the Python tool · ZIP</a><a href="#own">Use my own bag ↓</a></div>
+<p><a href="quality.html">Checking a RAW file? Start here.</a></p>
+</header><div class="grid" id="sample">
+<article><h2>1. Run the sample</h2>
+<p>Extract the tool ZIP. Put <code>sr18-synthetic-bag.mcap</code> next to <code>check.py</code> and run this from that folder.</p>
+<pre id="example">python3 -ISB check.py sr18-synthetic-bag.mcap --out sample-report</pre>
+<p>Open <code>sample-report/index.html</code>. Use a new output folder on the next run. On Windows replace <code>python3</code> with <code>py -3</code>.</p>
+<small>No sensor, ROS installation or SDK required. <a href="sr18-synthetic-bag.mcap.sha256">Sample SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">Tool SHA-256</a></small></article>
+<article><h2>2. Check your result</h2>
+<div class="stats"><div><b>7</b>cloud frames</div><div><b>75,600</b>points</div><div><b class="warn">0</b>IMU samples</div></div>
+<figure class="timeline"><div class="scale"><span style="left:0.0000%"><i></i>0</span><span style="left:12.5000%"><i></i>1.2</span><span style="left:33.3333%"><i></i>3.2</span><span style="left:45.8333%"><i></i>4.4</span><span style="left:66.6667%"><i></i>6.4</span><span style="left:79.1667%"><i></i>7.6</span><span style="left:100.0000%"><i></i>9.6</span></div><figcaption><small>Cloud timestamps in seconds from the start</small></figcaption></figure>
+<p>The sample deliberately alternates 1.2 and 2 second intervals. It has one static transform and no IMU channel. Expect <code>limited</code> and <code>imu.missing</code>. You cannot infer an IMU loss rate or a hardware fault from this file.</p>
+<a href="ros2-mcap-expected.json">Compare the expected JSON</a> · <a href="index.html">See the seven scans in 3D</a></article></div><article class="flow" id="own">
+<h2>3. Check your own ROS 2 recording</h2>
+<p>Use a finalized, single MCAP file. Place a copy named <code>recording.mcap</code> next to <code>check.py</code>. For a split bag, check each file separately and inspect the boundaries yourself.</p>
+<p>Find topic names in your recorder settings or with <code>ros2 bag info</code> on the bag directory. Use the configured sensor rates. Leave the cloud rate blank for 5 or 10 Hz detection. Set other rates explicitly.</p>
+<div id="builder" hidden>
+<div class="rail"><h3>Build a command for your topics</h3><small>Runs in this page. No file or topic upload.</small></div>
+<div class="fields">
+<label for="points">PointCloud2 topic<input id="points" value="/sr18/points" placeholder="" maxlength="1024" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label for="imu">Imu topic<input id="imu" value="/sr18/imu" placeholder="" maxlength="1024" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label for="diagnostics">DiagnosticArray topic<input id="diagnostics" value="/diagnostics" placeholder="" maxlength="1024" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label for="cloudRate">Expected cloud rate (Hz)<input id="cloudRate" value="" placeholder="Auto · 5 or 10" inputmode="decimal" maxlength="14"></label>
+<label for="imuRate">Expected IMU rate (Hz)<input id="imuRate" value="200" placeholder="" inputmode="decimal" maxlength="14"></label>
+<label for="platform">Operating system<select id="platform"><option value="unix">macOS / Linux</option><option value="windows">Windows</option></select></label>
+<label for="compression">MCAP chunks<select id="compression"><option value="none">Uncompressed</option><option value="codec">Zstandard / LZ4</option></select></label>
+<label for="output">Result<select id="output"><option value="html">HTML, TXT and JSON</option><option value="json">JSON to terminal</option></select></label>
+</div>
+<div id="cmd-card">
+<small id="hint"></small>
+<pre id="command" tabindex="0" aria-label="Command">python3 -ISB check.py recording.mcap --points /sr18/points --imu /sr18/imu --diagnostics /diagnostics --imu-hz 200 --out my-report</pre>
+<div class="actions"><button id="copy" type="button">Copy command</button>
+<button id="reset" type="button">Reset</button>
+<span role="status" id="notice"></span></div>
+<small id="after"></small>
+</div>
+</div>
+<noscript><p>For an uncompressed bag, replace the topics and rate in this command.</p><pre>python3 -ISB check.py recording.mcap --points /sr18/points --imu /sr18/imu --diagnostics /diagnostics --imu-hz 200 --out my-report</pre></noscript>
+<p>The reader expects ROS 2 CDR1 messages, one channel per selected topic and floating-point XYZ. The supported <code>time</code> field is a floating-point offset in seconds from the frame header. Check those units before interpreting the IMU coverage. The sample has <code>time_offset</code>, so coverage is unavailable.</p>
+<p><a href="quality.html">Formats, size limits and compressed MCAP files</a> · <a href="quality-schema.json">JSON Schema</a></p>
+</article><article class="flow" id="interpret">
+<h2>4. Read the right clock</h2>
+<div class="row">
+<div><h3>Long gap in the message headers</h3>
+<p>Inspect <code>cloud</code> and <code>imu</code>. Compare the expected period with the observed interval. At 200 Hz a 10 ms IMU gap covers two periods. Only an independent sequence or receiver counter can back up a missing-sample claim.</p></div>
+<div><h3>Regular headers, irregular log times</h3>
+<p>Compare <code>cloud_log</code> and <code>cloud_publish</code> separately. Check recorder buffering and clock changes before inferring packet loss. Avoid subtracting timestamps from different clock domains.</p></div>
+<div><h3>Missing points, yet no CRC warning</h3>
+<p>An MCAP checksum covers its own data, where present. It cannot recover absent LiDAR packets. Check the receiver diagnostics and use standard SR18 RAW to examine scan angle gaps. <a href="quality-report-en.html#angles">See a 17-step gap</a></p></div>
+<div><h3>About to deskew a scan?</h3>
+<p>Check IMU coverage of the first and last timed points as well as gaps inside each scan. Missing time fields, a missing IMU or an unknown clock alignment leave this undecided.</p></div>
+</div></article>
+<details><summary>Sample source, reuse and privacy</summary>
+<p>This exact MCAP comes from the <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0">SR18 Studio Developer Kit 0.1.0</a>. It contains synthetic points converted from PCD with a rebased timeline and a sample static transform. Use the kit for ROS 2 bag metadata and RViz configuration.</p>
+<p>Credit makephysical-netizen for the synthetic data and sample result under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Link the source and license and indicate changes. The guide and command builder use the <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/capture-quality/LICENSE">MIT</a> license.</p>
+<p>Reports contain timing and file hashes. Keep private recordings and reports off public issues. Share only a synthetic reproduction and the issue codes.</p></details>
+</section>
+<script src="mcap-command.js"></script>
+<footer>
+<div>Independent hobby project by <a href="https://github.com/makephysical-netizen/sr18-studio">makephysical-netizen</a>. No manufacturer endorsement.</div>
+<div>Original code and guide · <a href="https://opensource.org/license/mit">MIT</a> &nbsp; / &nbsp; Synthetic data · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0">Release 0.1.0</a></div>
+<div><a href="llms.txt">Plain-text quick reference · 纯文本索引</a></div></footer>
+</main>
+</body>
+</html>

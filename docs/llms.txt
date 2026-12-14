@@ -21,6 +21,14 @@ Default ROS 2 topics are /sr18/points (PointCloud2), /sr18/imu (Imu) and /diagno
 Device sequence gaps require wire data or compatible receiver counters. Topic timestamps alone cannot prove packet loss.
 Compressed chunks may require zstandard or lz4. See the guide for limits and command flags.
 
+## Check a ROS 2 MCAP file and choose your topics
+
+- [English walkthrough and command builder](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html) · [七帧例子和话题命令生成器](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html)
+- [Synthetic MCAP](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap) · [Checksum](https://makephysical-netizen.github.io/sr18-studio/sr18-synthetic-bag.mcap.sha256) · [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-expected.json)
+- Save sr18-synthetic-bag.mcap next to check.py and run python3 -ISB check.py sr18-synthetic-bag.mcap --out sample-report
+- Expect 7 PointCloud2 frames, 75,600 points and no IMU messages. The limited verdict and imu.missing are intentional.
+- Data by makephysical-netizen from the [Developer Kit](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sample timestamps and static transform are synthetic.
+
 ## Other tasks
 
 - [Explore a seven-frame cloud](https://makephysical-netizen.github.io/sr18-studio/)

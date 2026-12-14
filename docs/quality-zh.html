@@ -61,12 +61,14 @@ li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color
 <p>用这份采集质量报告，分开检查激光雷达点云丢帧迹象、缺角、IMU 跳号和时间戳异常。支持 SR18 标准 RAW 和 ROS 2 MCAP。文件在你的电脑上分析，无需上传。</p>
 <div class="actions"><a class="button" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">下载采集质量工具 0.1.0 · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">SHA-256</a> <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0">发布记录</a></div>
 <p><a href="quality-report-zh.html">先看合成报告</a> · <a href="quality-expected.json">预期 JSON</a> · <a href="quality-schema.json" lang="en">JSON Schema</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/capture-quality">查看源码和 50 项测试</a></p>
+<p><a href="ros2-mcap-zh.html">在用 rosbag2？下载七帧合成 MCAP，按话题名生成命令。</a></p>
 </header>
 <div class="grid">
 <article>
 <h2>先试一次，不用接雷达</h2>
 <p>在解压后的目录打开终端，运行下面一行。</p>
 <pre>python3 -ISB check.py --demo --lang zh --out demo</pre>
+<p><small>先运行 <code>python3 --version</code>。Ubuntu 20.04 等旧主机如使用 Python 3.8，请改用 Python 3.9 及以上环境，或已有的 Ubuntu 24.04 Jazzy 容器。容器离线检查只需工具和只读的录制副本。</small></p>
 <p>打开 <code>demo/index.html</code>。第一次看短圈，再看 IMU 时间间隔。重复运行时换一个新目录名。</p>
 <small>未压缩文件无需安装 ROS、SDK 或 Python 第三方库。Windows 可把 <code>python3</code> 换成 <code>py -3</code>。</small>
 </article>
@@ -93,6 +95,7 @@ li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color
 </article>
 <details><summary>ROS 2 话题、压缩文件与检查边界</summary>
 <p>默认读取 <code>/sr18/points</code>、<code>/sr18/imu</code> 和 <code>/diagnostics</code>，按文件顺序分析 ROS 2 CDR1 消息。其他话题可显式指定。对非默认频率请传入期望值。</p>
+<p><a href="ros2-mcap-zh.html#own">按自己的话题名和频率生成命令</a></p>
 <pre>python3 -ISB check.py data.mcap --points /lidar/points --imu /imu/data --imu-hz 200 --cloud-hz 5 --out run --lang zh</pre>
 <p>点云要求浮点 XYZ。字段 <code>time</code> 仅按 SR18 的帧内秒偏移解释，取值 0 到 1。缺少该字段就不计算 IMU 时间覆盖。消息头、MCAP 写入、发布和诊断时钟分别检查，不能直接跨时钟相减。</p>
 <p>仅自动评估标准模式的整圈步数。用至少 100 个常规方位间隔核对角距，并核对圈周期。混合模式、角度反向、样本太短时缺步写未知。多回波只计通过校验的包。10 Hz 分支有合成测试，未据此宣称硬件验证。</p>
@@ -102,6 +105,7 @@ li+li{margin-top:8px}ul,ol{padding-inline-start:24px}small{font-size:.9rem;color
 <p>在新的 Python 虚拟环境中直接安装 wheel，也可以从解压后的目录离线安装。</p><pre>python3 -m pip install --no-deps "https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/sr18_capture_quality-0.1.0-py3-none-any.whl#sha256=78c5dc9de951203c5b688052fe010cba94f892ad488fc7d6e62f9618d27e1766"
 sr18-quality --demo --out first-check</pre>
 <p>Studio 已在本机运行或已建立本地隧道时，可以只读采样。只接受 HTTP 回环地址。慢连接会影响首末快照间隔，以报告实际窗口为准。在线快照不提供逐包 CRC、序号和角度。</p>
+<p>长测优先在运行 Studio 的机器上进行。读取快照超时会返回 2 和 live.http，表示本次观察未完成，不能据此判断雷达丢包。</p>
 <pre>python3 -ISB check.py --live --seconds 60 --out live --lang zh
 python3 -ISB check.py --library ./recordings --watch --out checks --lang zh</pre>
 <p>第二行监看本机 Studio 目录，先读现有归档，再读新完成的录制。RAW 要有 <code>.raw.done</code>，MCAP 要有 <code>metadata.yaml</code> 且目录里仅一个 MCAP。输出放在录制目录之外。按 Ctrl+C 结束。去掉 <code>--watch</code> 只检查一次。</p>

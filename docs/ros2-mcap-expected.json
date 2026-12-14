@@ -1,0 +1,300 @@
+{
+  "schema": "sr18.capture-quality/1",
+  "kind": "mcap",
+  "complete": true,
+  "groups": {
+    "container": {
+      "source": "mcap.file_order",
+      "clock": "log_ns",
+      "first": 1767268800000000000,
+      "last": 1767268809600000000,
+      "values": {
+        "messages": 8,
+        "unchunked_messages": 0,
+        "min_log": 1767268800000000000,
+        "max_log": 1767268809600000000,
+        "chunks": 2,
+        "compression": {
+          "none": 2
+        },
+        "chunks_crc_checked": 0,
+        "attachments": 0,
+        "attachment_crc_checked": 0,
+        "data_crc_verified": null,
+        "summary_crc_verified": null
+      }
+    },
+    "cloud": {
+      "source": "ros.PointCloud2",
+      "clock": "header_ns",
+      "first": 1767268800000000000,
+      "last": 1767268809600000000,
+      "values": {
+        "count": 7,
+        "pairs": 6,
+        "invalid_time": 0,
+        "duplicate_time": 0,
+        "backward_time": 0,
+        "nominal_dt": null,
+        "long_intervals": null,
+        "short_intervals": null,
+        "long_with_continuous_sequence": null,
+        "minimum_dt": 1200000000,
+        "maximum_dt": 2000000000,
+        "initial_median_dt": 1600000000.0,
+        "mean_hz": 0.625,
+        "sequence": null,
+        "points": 75600,
+        "min_points": 10800,
+        "median_points": 10800,
+        "max_points": 10800,
+        "below_half_median": 0,
+        "empty": 0,
+        "nonfinite_xyz": 0,
+        "origin_xyz": 0,
+        "dense_conflicts": 0,
+        "frames_with_time": 0,
+        "invalid_point_times": null,
+        "backward_point_times": null,
+        "zero_time": 0
+      }
+    },
+    "imu": {
+      "source": "ros.Imu",
+      "clock": "header_ns",
+      "first": null,
+      "last": null,
+      "values": {
+        "count": 0,
+        "pairs": 0,
+        "invalid_time": 0,
+        "duplicate_time": 0,
+        "backward_time": 0,
+        "nominal_dt": 5000000.0,
+        "long_intervals": null,
+        "short_intervals": null,
+        "long_with_continuous_sequence": null,
+        "minimum_dt": null,
+        "maximum_dt": null,
+        "initial_median_dt": null,
+        "mean_hz": null,
+        "sequence": null,
+        "nonfinite_vectors": 0,
+        "zero_time": 0
+      }
+    },
+    "cloud_log": {
+      "source": "mcap.log_time",
+      "clock": "log_ns",
+      "first": 1767268800000000000,
+      "last": 1767268809600000000,
+      "values": {
+        "count": 7,
+        "pairs": 6,
+        "invalid_time": 0,
+        "duplicate_time": 0,
+        "backward_time": 0,
+        "nominal_dt": null,
+        "long_intervals": null,
+        "short_intervals": null,
+        "long_with_continuous_sequence": null,
+        "minimum_dt": 1200000000,
+        "maximum_dt": 2000000000,
+        "initial_median_dt": 1600000000.0,
+        "mean_hz": 0.625,
+        "sequence": null,
+        "record_sequence": null,
+        "pause_above": 600000000,
+        "pauses": 6
+      }
+    },
+    "cloud_publish": {
+      "source": "mcap.publish_time",
+      "clock": "publish_ns",
+      "first": 1767268800000000000,
+      "last": 1767268809600000000,
+      "values": {
+        "count": 7,
+        "pairs": 6,
+        "invalid_time": 0,
+        "duplicate_time": 0,
+        "backward_time": 0,
+        "nominal_dt": null,
+        "long_intervals": null,
+        "short_intervals": null,
+        "long_with_continuous_sequence": null,
+        "minimum_dt": 1200000000,
+        "maximum_dt": 2000000000,
+        "initial_median_dt": 1600000000.0,
+        "mean_hz": 0.625,
+        "sequence": null,
+        "zero_publish_times": 0,
+        "pause_above": 600000000,
+        "pauses": 6
+      }
+    },
+    "device": {
+      "source": "ros.DiagnosticArray",
+      "clock": "header_ns",
+      "first": null,
+      "last": null,
+      "values": {
+        "reports": 0,
+        "states": {},
+        "last_state": null,
+        "last_fault_count": null,
+        "fault_count_samples": 0,
+        "reports_with_faults": null,
+        "observed_codes": null
+      }
+    },
+    "receiver": {
+      "source": "ros.DiagnosticArray",
+      "clock": "header_ns",
+      "first": null,
+      "last": null,
+      "values": {
+        "snapshots": 0,
+        "time_source_samples": {},
+        "counters": {
+          "crc_drops": null,
+          "imu_seq_gaps": null,
+          "cloud_seq_gaps": null,
+          "time_resync_count": null,
+          "pending_imu_drops": null,
+          "pending_cloud_drops": null,
+          "cloud_frames": null,
+          "imu_frames": null,
+          "usb_overruns": null
+        }
+      }
+    },
+    "coverage": {
+      "source": "unavailable",
+      "clock": null,
+      "first": null,
+      "last": null,
+      "values": {}
+    },
+    "angles": {
+      "source": "unavailable",
+      "clock": null,
+      "first": null,
+      "last": null,
+      "values": {}
+    },
+    "wire": {
+      "source": "unavailable",
+      "clock": null,
+      "first": null,
+      "last": null,
+      "values": {}
+    }
+  },
+  "findings": {
+    "cloud_log.pause": "limited",
+    "cloud_publish.pause": "limited",
+    "mcap.coverage": "limited",
+    "cloud.cadence": "limited",
+    "imu.missing": "limited",
+    "coverage.unknown": "limited",
+    "device.unknown": "limited",
+    "receiver.unknown": "limited",
+    "angles.unknown": "limited",
+    "ros.no_wire": "limited"
+  },
+  "events": [
+    {
+      "code": "cloud_log.pause",
+      "group": "cloud_log",
+      "at": 1767268801200000000,
+      "dt": 1200000000,
+      "offset": 44
+    },
+    {
+      "code": "cloud_publish.pause",
+      "group": "cloud_publish",
+      "at": 1767268801200000000,
+      "dt": 1200000000,
+      "offset": 44
+    },
+    {
+      "code": "cloud_log.pause",
+      "group": "cloud_log",
+      "at": 1767268803200000000,
+      "dt": 2000000000,
+      "offset": 44
+    },
+    {
+      "code": "cloud_publish.pause",
+      "group": "cloud_publish",
+      "at": 1767268803200000000,
+      "dt": 2000000000,
+      "offset": 44
+    },
+    {
+      "code": "cloud_log.pause",
+      "group": "cloud_log",
+      "at": 1767268804400000000,
+      "dt": 1200000000,
+      "offset": 44
+    },
+    {
+      "code": "cloud_publish.pause",
+      "group": "cloud_publish",
+      "at": 1767268804400000000,
+      "dt": 1200000000,
+      "offset": 44
+    },
+    {
+      "code": "cloud_log.pause",
+      "group": "cloud_log",
+      "at": 1767268806400000000,
+      "dt": 2000000000,
+      "offset": 1126848
+    },
+    {
+      "code": "cloud_publish.pause",
+      "group": "cloud_publish",
+      "at": 1767268806400000000,
+      "dt": 2000000000,
+      "offset": 1126848
+    },
+    {
+      "code": "cloud_log.pause",
+      "group": "cloud_log",
+      "at": 1767268807600000000,
+      "dt": 1200000000,
+      "offset": 1126848
+    },
+    {
+      "code": "cloud_publish.pause",
+      "group": "cloud_publish",
+      "at": 1767268807600000000,
+      "dt": 1200000000,
+      "offset": 1126848
+    },
+    {
+      "code": "cloud_log.pause",
+      "group": "cloud_log",
+      "at": 1767268809600000000,
+      "dt": 2000000000,
+      "offset": 1126848
+    },
+    {
+      "code": "cloud_publish.pause",
+      "group": "cloud_publish",
+      "at": 1767268809600000000,
+      "dt": 2000000000,
+      "offset": 1126848
+    }
+  ],
+  "event_totals": {
+    "cloud_log.pause": 6,
+    "cloud_publish.pause": 6
+  },
+  "tool_version": "0.1.0",
+  "sha256": "9e91c293f88d7db47d93592f197237d20ade095af9df455723db1967cd92e9ce",
+  "bytes": 1974298,
+  "verdict": "limited"
+}
