@@ -1,0 +1,225 @@
+{
+  "schema": "sr18.capture-quality/1",
+  "kind": "raw",
+  "complete": true,
+  "groups": {
+    "wire": {
+      "source": "raw.bytes",
+      "clock": "byte_offset",
+      "first": 0,
+      "last": 105896,
+      "values": {
+        "bytes": 105897,
+        "first_valid_data_us": 1577836800000000,
+        "last_valid_data_us": 1577836800400333,
+        "validated_bytes": 105897,
+        "validated_packets": {
+          "status": 2,
+          "imu": 80,
+          "cloud": 1185
+        },
+        "boundary_crc_rejects": 0,
+        "rejects_by_stream": {},
+        "unaligned_bad_candidates": {},
+        "interior_bytes": 0,
+        "fragments": 0,
+        "leading_bytes": 0,
+        "trailing_bytes": 0,
+        "unpadded_cloud_crc": 0
+      }
+    },
+    "cloud": {
+      "source": "raw.standard_packets",
+      "clock": "device_us",
+      "first": 1577836800000000,
+      "last": 1577836800400333,
+      "values": {
+        "count": 1185,
+        "pairs": 1184,
+        "invalid_time": 0,
+        "duplicate_time": 0,
+        "backward_time": 0,
+        "nominal_dt": 333.3333333333333,
+        "long_intervals": 1,
+        "short_intervals": 0,
+        "long_with_continuous_sequence": 1,
+        "minimum_dt": 333,
+        "maximum_dt": 6000,
+        "initial_median_dt": 333.0,
+        "mean_hz": 2957.5378,
+        "sequence": {
+          "bits": 16,
+          "pairs": 1184,
+          "gap_events": 0,
+          "absent_candidates": 0,
+          "gaps_matching_time": 0,
+          "duplicate": 0,
+          "back_or_reset": 0,
+          "wraps": 1
+        },
+        "slots": 21330,
+        "zero_range": 0,
+        "nonzero_range": 21330
+      }
+    },
+    "imu": {
+      "source": "raw.imu_packets",
+      "clock": "device_us",
+      "first": 1577836800000000,
+      "last": 1577836800400000,
+      "values": {
+        "count": 80,
+        "pairs": 79,
+        "invalid_time": 0,
+        "duplicate_time": 0,
+        "backward_time": 0,
+        "nominal_dt": 5000,
+        "long_intervals": 1,
+        "short_intervals": 0,
+        "long_with_continuous_sequence": 0,
+        "minimum_dt": 5000,
+        "maximum_dt": 10000,
+        "initial_median_dt": 5000,
+        "mean_hz": 197.5,
+        "sequence": {
+          "bits": 16,
+          "pairs": 79,
+          "gap_events": 1,
+          "absent_candidates": 1,
+          "gaps_matching_time": 1,
+          "duplicate": 0,
+          "back_or_reset": 0,
+          "wraps": 0
+        }
+      }
+    },
+    "angles": {
+      "source": "raw.azimuth",
+      "clock": "device_us",
+      "first": 1577836800000000,
+      "last": 1577836800400333,
+      "values": {
+        "complete_first": 1577836800000333,
+        "complete_end_exclusive": 1577836800400333,
+        "wraps": 3,
+        "turns": 2,
+        "steps_per_turn": {
+          "583": 1,
+          "600": 1
+        },
+        "expected_steps": 600,
+        "short_turns": 1,
+        "missing_steps": 17,
+        "extra_steps": 0,
+        "outside_complete_turns": 2,
+        "median_period_us": 200000.0,
+        "period_sample_count": 2,
+        "invalid": 0,
+        "repeat_or_reverse": 0,
+        "ordinary_intervals": 1183,
+        "near_060": 1183,
+        "near_120": 0,
+        "timing_and_angle_gaps_contiguous": 1,
+        "skipped_steps_contiguous": 17,
+        "peak_contiguous_gap": {
+          "offset": 6770,
+          "dt": 6000,
+          "advance_deg": 10.8
+        }
+      }
+    },
+    "device": {
+      "source": "raw.status_payload",
+      "clock": "byte_offset",
+      "first": 0,
+      "last": 105856,
+      "values": {
+        "reports": 2,
+        "states": {
+          "normal": 2
+        },
+        "last_state": "normal",
+        "last_fault_count": 0,
+        "fault_count_samples": 2,
+        "reports_with_faults": 0,
+        "observed_codes": null,
+        "first_unprotected_status_us": 1577836800000000,
+        "last_unprotected_status_us": 1577836800400333,
+        "invalid_status_calendar": 0
+      }
+    },
+    "receiver": {
+      "source": "unavailable",
+      "clock": null,
+      "first": null,
+      "last": null,
+      "values": {}
+    },
+    "container": {
+      "source": "unavailable",
+      "clock": null,
+      "first": null,
+      "last": null,
+      "values": {}
+    }
+  },
+  "findings": {
+    "cloud.time": "review",
+    "imu.sequence": "review",
+    "imu.time": "review",
+    "angles.width": "review"
+  },
+  "events": [
+    {
+      "code": "imu.seq_gap",
+      "group": "imu",
+      "at": 1577836800020000,
+      "previous": 2,
+      "current": 4,
+      "dt": 10000,
+      "offset": 5363
+    },
+    {
+      "code": "imu.time_long",
+      "group": "imu",
+      "at": 1577836800020000,
+      "dt": 10000,
+      "offset": 5363
+    },
+    {
+      "code": "cloud.time_long",
+      "group": "cloud",
+      "at": 1577836800030667,
+      "dt": 6000,
+      "offset": 6770
+    },
+    {
+      "code": "angles.time_step",
+      "group": "angles",
+      "at": 1577836800030667,
+      "offset": 6770,
+      "dt": 6000,
+      "from_deg": 43.8,
+      "to_deg": 54.6,
+      "advance_deg": 10.8
+    },
+    {
+      "code": "angles.width",
+      "group": "angles",
+      "at": 1577836800000333,
+      "steps": 583,
+      "end": 1577836800200333
+    }
+  ],
+  "event_totals": {
+    "imu.seq_gap": 1,
+    "imu.time_long": 1,
+    "cloud.time_long": 1,
+    "angles.time_step": 1,
+    "angles.width": 1
+  },
+  "tool_version": "0.1.0",
+  "sha256": "7504481d8578441f3a7501704adce67c4cb26e98e68bf71e535d6987e3c5b921",
+  "bytes": 105897,
+  "verdict": "review"
+}
