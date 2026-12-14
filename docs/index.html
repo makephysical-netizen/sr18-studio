@@ -36,7 +36,7 @@
 </style>
 <main>
   <header><div><h1>SR18 Studio</h1><p>Explore a seven-frame synthetic LiDAR sequence.</p></div>
-    <a href="point-cloud-roundtrip.html">Convert MCAP</a> <a href="quality.html">Check a recording</a> 
+    <a href="point-cloud-roundtrip.html">MCAP to PCD and CSV</a> <a href="quality.html">Check a recording</a>
     <a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
   </header>
   <figure>
@@ -54,8 +54,9 @@
   <noscript><p>Enable JavaScript to explore the point cloud.</p></noscript>
   <section aria-labelledby="convert-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
     <h2 id="convert-title" style="font-size:1.05rem;margin:0">Will the point timestamps survive the export?</h2>
-    <p>Check a PCD header in this browser or convert ROS 2 MCAP to PCD and CSV with Python. Rebuild the PointCloud2 messages and compare them with the source.</p>
-    <p><a href="point-cloud-roundtrip.html">Check a PCD and see the field map</a> · <a id="download-roundtrip" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip">Download Roundtrip 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap">Separate seven-scan MCAP</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0">Release notes</a></p>
+    <p>Try <strong>Download frame (PCD)</strong> above, then <a href="point-cloud-roundtrip.html#check">inspect the PCD header</a>. Look for <code>timestamp</code> and <code>channel</code> in the seven fields. Your file stays in your browser.</p>
+    <p>To test a full ROS 2 conversion, use the separate MCAP sample below. Its seven scans have 1,728 points each. Export them to PCD and CSV, then compare both restored bags with the original.</p>
+    <p><a href="point-cloud-roundtrip.html">Open the guide</a> · <a id="download-roundtrip" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip">Download Roundtrip 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap">MCAP sample (12,096 points)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0">Release notes</a></p>
   </section>
   <section aria-labelledby="quality-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
     <h2 id="quality-title" style="font-size:1.05rem;margin:0">Zero CRC errors but a slice of the scan is missing?</h2>
