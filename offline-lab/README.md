@@ -4,7 +4,7 @@
 
 Can you tell whether an object crossed a zone if the track disappears halfway through? Try track E in the browser. Then try a known box, an intentionally bad mapping run or ten labelled point clouds. All these exercises work without a sensor.
 
-I built this as a hobby project for working with LiDAR data. I am independent of Benewake. Everything here runs locally. The bundled inputs are synthetic.
+I maintain this LiDAR lab as a personal hobby project. This is an unofficial release. The exercises run locally and the bundled inputs are synthetic.
 
 ## Start in one minute
 

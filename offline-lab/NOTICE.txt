@@ -1,8 +1,8 @@
 SR18 Offline Lab 0.1.0
 https://github.com/makephysical-netizen/sr18-studio/tree/main/offline-lab
 
-I built this as a hobby project. Product names identify compatible formats
-and tools. I am independent of their maintainers and the manufacturer.
+I maintain this project as a hobby. Product names identify compatible
+formats and tools. This is an unofficial community release.
 
 Code, guides, blank templates, settings, the browser app and tests use
 the MIT license in LICENSE. The bounded PCD reader is adapted from SR18
