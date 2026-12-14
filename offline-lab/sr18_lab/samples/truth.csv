@@ -1,0 +1,9 @@
+track,time_ns,kind,edge,movement
+C,400000000,enter,north,
+A,600000000,enter,west,
+B,600000000,enter,east,
+G,600000000,enter,south,
+B,1800000000,exit,east,return
+C,1800000000,exit,south,open_start
+A,2000000000,exit,east,through
+G,2200000000,exit,north,through
