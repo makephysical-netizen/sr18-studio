@@ -1,5 +1,13 @@
 # SR18 Studio release notes
 
+## Web tools · 2026-12-15
+
+[Pick a task](https://makephysical-netizen.github.io/sr18-studio/start.html) · [Try Scan Gaps](https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html)
+
+Choose a task by input, host program or expected result. Explore missing scan angles with a probe and open a Capture Quality 0.1.0 RAW JSON file locally. The viewer keeps state and fault counts separate and labels unknown coverage. The downloaded summary omits file names, timestamps, IDs and point data.
+
+This is a web update. The seven existing release archives and checksums are unchanged.
+
 ## Offline Lab 0.1.0
 
 [Try the zone counter](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html) · [Release and downloads](https://github.com/makephysical-netizen/sr18-studio/releases/tag/offline-lab-v0.1.0) · [Verification](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#verification)
