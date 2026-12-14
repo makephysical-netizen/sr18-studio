@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SR18 RAW example report · 17 missing azimuth steps with zero CRC rejects</title><link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html"><link rel="alternate" hreflang="en" href="https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html"><link rel="alternate" hreflang="zh-CN" href="https://makephysical-netizen.github.io/sr18-studio/quality-report-zh.html"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162633;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:28px auto}header,article,details{border-radius:16px;padding:24px;margin-bottom:16px}
+header{background:#122b37;color:#fff}h1,h2,h3,p{margin:4px 0 12px}h1{font-size:clamp(26px,4vw,40px);line-height:1.25}
+h2{font-size:21px}small,code{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+small{letter-spacing:.03em;color:#50707e}header small{color:#a0e6dc}header p{max-width:850px;color:#daebef}
+article,details,.box{background:white;border:1px solid #dbe5ec}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:0 0 16px}
+.box{padding:15px;border-radius:13px;color:#213840;text-decoration:none;overflow-wrap:anywhere}
+.box:hover,.box:focus{border-color:#097674}strong{display:block;font-size:1.35em;font-weight:660;color:#096962}
+a{color:#086b68}header a{color:#9af1e0;float:right}summary{cursor:pointer;font-weight:bold;font-size:18px}
+th,td{padding:9px 4px;text-align:left;vertical-align:top;border-bottom:1px solid #e4ebf1;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%}th:first-child{width:35%}
+.row{padding:10px 0;border-top:1px solid #e4ebf1}small{display:block}code{white-space:pre-wrap}
+.review,.invalid{color:#984424}.limited{color:#365c72}details:target{border-color:#06877b}
+footer{text-align:center;color:#465d6a;padding:16px}li{margin-bottom:10px}nav{margin-bottom:14px}
+@media(max-width:530px){article,header,details{padding:16px}.grid{grid-template-columns:1fr 1fr}strong{font-size:1.12em}}
+@media print{body{font-size:12px;background:white}details{break-inside:auto}header,header p,header small{color:#162633;background:white}
+nav,header a{display:none}.grid{grid-template-columns:repeat(4,1fr)}tr,.box{break-inside:avoid}small,code{font-size:10px}}
+</style><main>
+<nav><a href="quality.html">← How to check your recording</a>　<a href="quality-expected.json">JSON</a>　<a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Download ZIP</a></nav>
+<header>
+<a href="quality-report-zh.html">中文</a>
+<small>SR18 &nbsp; / &nbsp; SYNTHETIC EXAMPLE &nbsp; / &nbsp; RAW</small>
+<h1>Review findings</h1><p>Two complete intervals. One has 583 steps instead of 600. The injected IMU gap is a separate event. All point packet numbers are consecutive.</p><p>Unknown means the evidence is missing. A zero applies only to the indicated window. Do not sum CRC rejects, sequence jumps, timestamp gaps and missing steps. No cause is inferred.</p>
+<small>SHA-256 &nbsp; 7504481d8578441f3a7501704adce67c4cb26e98e68bf71e535d6987e3c5b921</small>
+</header><div class="grid">
+<a class="box" href="#cloud">Cloud packets<strong>1,185</strong><small>cloud &nbsp; ↓</small></a>
+<a class="box" href="#imu">IMU samples<strong>80</strong><small>imu &nbsp; ↓</small></a>
+<a class="box" href="#device">Last state<strong>normal</strong><small>device &nbsp; ↓</small></a>
+<a class="box" href="#device">Last fault count<strong>0</strong><small>device &nbsp; ↓</small></a>
+<a class="box" href="#imu">IMU sequence gaps<strong>1</strong><small>imu &nbsp; ↓</small></a>
+<a class="box" href="#wire">Boundary CRC rejects<strong>0</strong><small>wire &nbsp; ↓</small></a>
+<a class="box" href="#angles">Short turns / full intervals<strong>1 / 2</strong><small>angles &nbsp; ↓</small></a>
+<a class="box" href="#angles">Missing azimuth steps<strong>17</strong><small>angles &nbsp; ↓</small></a>
+<a class="box" href="#cloud">Point cloud long intervals<strong>1</strong><small>cloud &nbsp; ↓</small></a>
+<a class="box" href="#cloud">Point cloud backward times<strong>0</strong><small>cloud &nbsp; ↓</small></a>
+<a class="box" href="#imu">IMU long intervals<strong>1</strong><small>imu &nbsp; ↓</small></a>
+<a class="box" href="#imu">IMU backward times<strong>0</strong><small>imu &nbsp; ↓</small></a>
+</div><article><h2>Where to look</h2>
+<div class="row"><small class="review">cloud.time</small>Point cloud · Check for invalid, repeated, backward or irregular timestamps in this clock domain.</div>
+<div class="row"><small class="review">imu.sequence</small>IMU · Inspect gaps, duplicates and resets separately. A jump alone cannot prove packet loss.</div>
+<div class="row"><small class="review">imu.time</small>IMU · Check for invalid, repeated, backward or irregular timestamps in this clock domain.</div>
+<div class="row"><small class="review">angles.width</small>Turn widths vary from the inferred profile. Inspect each short turn even when sequences are continuous.</div>
+</article>
+<article><h2>Evidence windows</h2><p>Start and end follow file order. Units are in the clock label. Byte offsets start at zero. Do not subtract timestamps from unrelated clocks. A receiver delta covers its own first and last snapshots only.</p>
+<div class="row" id="wire"><b>Wire packets</b><small>raw.bytes · byte_offset · 0 → 105896</small>
+<table><tbody>
+<tr><th><code>bytes</code></th><td><code>105,897</code></td></tr>
+<tr><th><code>first_valid_data_us</code></th><td><code>1,577,836,800,000,000</code></td></tr>
+<tr><th><code>last_valid_data_us</code></th><td><code>1,577,836,800,400,333</code></td></tr>
+<tr><th><code>validated_bytes</code></th><td><code>105,897</code></td></tr>
+<tr><th><code>validated_packets</code></th><td><code>{&quot;cloud&quot;: 1185, &quot;imu&quot;: 80, &quot;status&quot;: 2}</code></td></tr>
+<tr><th><code>boundary_crc_rejects</code></th><td><code>0</code></td></tr>
+<tr><th><code>rejects_by_stream</code></th><td><code>{}</code></td></tr>
+<tr><th><code>unaligned_bad_candidates</code></th><td><code>{}</code></td></tr>
+<tr><th><code>interior_bytes</code></th><td><code>0</code></td></tr>
+<tr><th><code>fragments</code></th><td><code>0</code></td></tr>
+<tr><th><code>leading_bytes</code></th><td><code>0</code></td></tr>
+<tr><th><code>trailing_bytes</code></th><td><code>0</code></td></tr>
+<tr><th><code>unpadded_cloud_crc</code></th><td><code>0</code></td></tr>
+</tbody></table>
+</div>
+<div class="row" id="cloud"><b>Point cloud</b><small>raw.standard_packets · device_us · 1577836800000000 → 1577836800400333</small>
+<table><tbody>
+<tr><th><code>count</code></th><td><code>1,185</code></td></tr>
+<tr><th><code>pairs</code></th><td><code>1,184</code></td></tr>
+<tr><th><code>invalid_time</code></th><td><code>0</code></td></tr>
+<tr><th><code>duplicate_time</code></th><td><code>0</code></td></tr>
+<tr><th><code>backward_time</code></th><td><code>0</code></td></tr>
+<tr><th><code>nominal_dt</code></th><td><code>333.3333333333333</code></td></tr>
+<tr><th><code>long_intervals</code></th><td><code>1</code></td></tr>
+<tr><th><code>short_intervals</code></th><td><code>0</code></td></tr>
+<tr><th><code>long_with_continuous_sequence</code></th><td><code>1</code></td></tr>
+<tr><th><code>minimum_dt</code></th><td><code>333</code></td></tr>
+<tr><th><code>maximum_dt</code></th><td><code>6,000</code></td></tr>
+<tr><th><code>initial_median_dt</code></th><td><code>333.0</code></td></tr>
+<tr><th><code>mean_hz</code></th><td><code>2957.5378</code></td></tr>
+<tr><th><code>sequence</code></th><td><code>{&quot;absent_candidates&quot;: 0, &quot;back_or_reset&quot;: 0, &quot;bits&quot;: 16, &quot;duplicate&quot;: 0, &quot;gap_events&quot;: 0, &quot;gaps_matching_time&quot;: 0, &quot;pairs&quot;: 1184, &quot;wraps&quot;: 1}</code></td></tr>
+<tr><th><code>slots</code></th><td><code>21,330</code></td></tr>
+<tr><th><code>zero_range</code></th><td><code>0</code></td></tr>
+<tr><th><code>nonzero_range</code></th><td><code>21,330</code></td></tr>
+</tbody></table>
+</div>
+<div class="row" id="imu"><b>IMU</b><small>raw.imu_packets · device_us · 1577836800000000 → 1577836800400000</small>
+<table><tbody>
+<tr><th><code>count</code></th><td><code>80</code></td></tr>
+<tr><th><code>pairs</code></th><td><code>79</code></td></tr>
+<tr><th><code>invalid_time</code></th><td><code>0</code></td></tr>
+<tr><th><code>duplicate_time</code></th><td><code>0</code></td></tr>
+<tr><th><code>backward_time</code></th><td><code>0</code></td></tr>
+<tr><th><code>nominal_dt</code></th><td><code>5,000</code></td></tr>
+<tr><th><code>long_intervals</code></th><td><code>1</code></td></tr>
+<tr><th><code>short_intervals</code></th><td><code>0</code></td></tr>
+<tr><th><code>long_with_continuous_sequence</code></th><td><code>0</code></td></tr>
+<tr><th><code>minimum_dt</code></th><td><code>5,000</code></td></tr>
+<tr><th><code>maximum_dt</code></th><td><code>10,000</code></td></tr>
+<tr><th><code>initial_median_dt</code></th><td><code>5,000</code></td></tr>
+<tr><th><code>mean_hz</code></th><td><code>197.5</code></td></tr>
+<tr><th><code>sequence</code></th><td><code>{&quot;absent_candidates&quot;: 1, &quot;back_or_reset&quot;: 0, &quot;bits&quot;: 16, &quot;duplicate&quot;: 0, &quot;gap_events&quot;: 1, &quot;gaps_matching_time&quot;: 1, &quot;pairs&quot;: 79, &quot;wraps&quot;: 0}</code></td></tr>
+</tbody></table>
+</div>
+<div class="row" id="angles"><b>Azimuth</b><small>raw.azimuth · device_us · 1577836800000000 → 1577836800400333</small>
+<table><tbody>
+<tr><th><code>complete_first</code></th><td><code>1,577,836,800,000,333</code></td></tr>
+<tr><th><code>complete_end_exclusive</code></th><td><code>1,577,836,800,400,333</code></td></tr>
+<tr><th><code>wraps</code></th><td><code>3</code></td></tr>
+<tr><th><code>turns</code></th><td><code>2</code></td></tr>
+<tr><th><code>steps_per_turn</code></th><td><code>{&quot;583&quot;: 1, &quot;600&quot;: 1}</code></td></tr>
+<tr><th><code>expected_steps</code></th><td><code>600</code></td></tr>
+<tr><th><code>short_turns</code></th><td><code>1</code></td></tr>
+<tr><th><code>missing_steps</code></th><td><code>17</code></td></tr>
+<tr><th><code>extra_steps</code></th><td><code>0</code></td></tr>
+<tr><th><code>outside_complete_turns</code></th><td><code>2</code></td></tr>
+<tr><th><code>median_period_us</code></th><td><code>200000.0</code></td></tr>
+<tr><th><code>period_sample_count</code></th><td><code>2</code></td></tr>
+<tr><th><code>invalid</code></th><td><code>0</code></td></tr>
+<tr><th><code>repeat_or_reverse</code></th><td><code>0</code></td></tr>
+<tr><th><code>ordinary_intervals</code></th><td><code>1,183</code></td></tr>
+<tr><th><code>near_060</code></th><td><code>1,183</code></td></tr>
+<tr><th><code>near_120</code></th><td><code>0</code></td></tr>
+<tr><th><code>timing_and_angle_gaps_contiguous</code></th><td><code>1</code></td></tr>
+<tr><th><code>skipped_steps_contiguous</code></th><td><code>17</code></td></tr>
+<tr><th><code>peak_contiguous_gap</code></th><td><code>{&quot;advance_deg&quot;: 10.8, &quot;dt&quot;: 6000, &quot;offset&quot;: 6770}</code></td></tr>
+</tbody></table>
+</div>
+<div class="row" id="device"><b>Device status</b><small>raw.status_payload · byte_offset · 0 → 105856</small>
+<table><tbody>
+<tr><th><code>reports</code></th><td><code>2</code></td></tr>
+<tr><th><code>states</code></th><td><code>{&quot;normal&quot;: 2}</code></td></tr>
+<tr><th><code>last_state</code></th><td><code>normal</code></td></tr>
+<tr><th><code>last_fault_count</code></th><td><code>0</code></td></tr>
+<tr><th><code>fault_count_samples</code></th><td><code>2</code></td></tr>
+<tr><th><code>reports_with_faults</code></th><td><code>0</code></td></tr>
+<tr><th><code>observed_codes</code></th><td><code>Unknown</code></td></tr>
+<tr><th><code>first_unprotected_status_us</code></th><td><code>1,577,836,800,000,000</code></td></tr>
+<tr><th><code>last_unprotected_status_us</code></th><td><code>1,577,836,800,400,333</code></td></tr>
+<tr><th><code>invalid_status_calendar</code></th><td><code>0</code></td></tr>
+</tbody></table>
+</div>
+<div class="row" id="receiver"><b>Receiver</b><small>Unavailable</small>
+</div>
+<div class="row" id="container"><b>MCAP container</b><small>Unavailable</small>
+</div>
+</article>
+<details open><summary>Event examples</summary><p>Bounded examples in the clock of each group. MCAP offsets locate records or containing chunks. Full counts appear above and in JSON.</p><table><tbody>
+<tr><th><code>imu.seq_gap</code><small>imu</small></th><td><code>1577836800020000</code><small>{&quot;current&quot;: 4, &quot;dt&quot;: 10000, &quot;offset&quot;: 5363, &quot;previous&quot;: 2}</small></td></tr>
+<tr><th><code>imu.time_long</code><small>imu</small></th><td><code>1577836800020000</code><small>{&quot;dt&quot;: 10000, &quot;offset&quot;: 5363}</small></td></tr>
+<tr><th><code>cloud.time_long</code><small>cloud</small></th><td><code>1577836800030667</code><small>{&quot;dt&quot;: 6000, &quot;offset&quot;: 6770}</small></td></tr>
+<tr><th><code>angles.time_step</code><small>angles</small></th><td><code>1577836800030667</code><small>{&quot;advance_deg&quot;: 10.8, &quot;dt&quot;: 6000, &quot;from_deg&quot;: 43.8, &quot;offset&quot;: 6770, &quot;to_deg&quot;: 54.6}</small></td></tr>
+<tr><th><code>angles.width</code><small>angles</small></th><td><code>1577836800000333</code><small>{&quot;end&quot;: 1577836800200333, &quot;steps&quot;: 583}</small></td></tr>
+</tbody></table></details>
+<footer>SR18 Capture Quality · 0.1.0 · Independent personal project. Local analysis.<p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0">SR18 Capture Quality synthetic example</a> · makephysical-netizen · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Data unchanged. Links and introduction adapted for the web.</p></footer></main></html>

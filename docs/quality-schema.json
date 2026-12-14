@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makephysical-netizen.github.io/sr18-studio/quality-schema.json",
+  "title": "SR18 Capture Quality report, version 1",
+  "description": "One report or one line of --json output. This schema checks the envelope and common metrics. Additional, source-dependent fields are allowed. A complete parse is not proof of complete sensor data.",
+  "$comment": "Copyright (c) 2026 makephysical-netizen. MIT, see LICENSE in the Capture Quality tool ZIP.",
+  "type": "object",
+  "required": [
+    "schema",
+    "kind",
+    "complete",
+    "tool_version",
+    "groups",
+    "findings",
+    "events",
+    "event_totals",
+    "verdict"
+  ],
+  "properties": {
+    "schema": {
+      "const": "sr18.capture-quality/1"
+    },
+    "kind": {
+      "enum": [
+        "raw",
+        "mcap",
+        "live",
+        "other"
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groups": {
+      "type": "object",
+      "required": [
+        "cloud",
+        "imu",
+        "angles",
+        "device",
+        "receiver",
+        "wire",
+        "container"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/window"
+      }
+    },
+    "findings": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "limited",
+          "review",
+          "invalid"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "event_totals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "verdict": {
+      "enum": [
+        "observed",
+        "limited",
+        "review",
+        "invalid"
+      ]
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "counter": {
+      "type": "object",
+      "required": [
+        "first",
+        "last",
+        "initial",
+        "final",
+        "resets",
+        "samples",
+        "delta"
+      ],
+      "properties": {
+        "first": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "last": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "initial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "final": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "delta": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "description": "Cumulative snapshots over their own clock range. A reset or insufficient evidence leaves delta null."
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "source",
+        "clock",
+        "first",
+        "last",
+        "values"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clock": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "last": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "values": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "points": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "gap_events": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "missing_steps": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "short_turns": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "turns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expected_steps": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "nonfinite_xyz": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "boundary_crc_rejects": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "duplicate_time": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "invalid_time": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "backward_time": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "long_intervals": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "short_intervals": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "last_fault_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "last_state": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "snapshots": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "counters": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/counter"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "sequence": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "gap_events"
+                  ],
+                  "properties": {
+                    "gap_events": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "absent_candidates": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "gaps_matching_time": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "description": "First and last follow file or observation order, in the named clock. Unknown values may be absent or null. Values depend on input type. Use 64-bit integer precision for nanoseconds."
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "code",
+        "group",
+        "at"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "offset": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "description": "Bounded examples. Use event_totals for counts. The group specifies clock and source."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "complete"
+        ],
+        "properties": {
+          "complete": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "invalid"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "complete"
+        ],
+        "properties": {
+          "complete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "observed",
+              "limited",
+              "review"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "raw",
+              "mcap",
+              "live"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "kind",
+          "complete"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "raw",
+              "mcap"
+            ]
+          },
+          "complete": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sha256",
+          "bytes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "const": "live"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "sha256"
+              ]
+            },
+            {
+              "required": [
+                "bytes"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

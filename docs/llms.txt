@@ -1,0 +1,35 @@
+# SR18 Studio developer quick reference
+
+Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
+
+## Inspect RAW or ROS 2 MCAP capture quality
+
+- [Start here](https://makephysical-netizen.github.io/sr18-studio/quality.html) and [中文采集指南](https://makephysical-netizen.github.io/sr18-studio/quality-zh.html)
+- [Synthetic report](https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html) and [中文示例](https://makephysical-netizen.github.io/sr18-studio/quality-report-zh.html)
+- [JSON Schema](https://makephysical-netizen.github.io/sr18-studio/quality-schema.json) for the report envelope and common metrics. Store nanoseconds in 64-bit integers.
+- [Source, tests and expected output](https://github.com/makephysical-netizen/sr18-studio/tree/main/capture-quality) · Cloned the repo? Run cd capture-quality and python3 -ISB verify.py.
+- [Expected JSON](https://makephysical-netizen.github.io/sr18-studio/quality-expected.json)
+- [Capture Quality 0.1.0 ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip)
+- [SHA-256](https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256) and [release notes](https://github.com/makephysical-netizen/sr18-studio/releases/tag/capture-quality-v0.1.0)
+
+Extract the ZIP. In its directory run python3 -ISB check.py --demo --out demo with Python 3.9 or newer.
+Open demo/index.html. Expect 17 missing azimuth steps, 1 IMU sequence gap and 0 known boundary CRC rejects.
+To check a finished file run python3 -ISB check.py scan.mcap --out report with a new output directory.
+Use --json instead of --out for automation. Check complete, verdict, findings and each group's time window.
+Unknown is different from zero. CRC rejects, sequence gaps and missing steps can overlap.
+Default ROS 2 topics are /sr18/points (PointCloud2), /sr18/imu (Imu) and /diagnostics.
+Device sequence gaps require wire data or compatible receiver counters. Topic timestamps alone cannot prove packet loss.
+Compressed chunks may require zstandard or lz4. See the guide for limits and command flags.
+
+## Other tasks
+
+- [Explore a seven-frame cloud](https://makephysical-netizen.github.io/sr18-studio/)
+- [Measure a PCD region](https://github.com/makephysical-netizen/sr18-studio#measure-a-region-in-a-point-cloud)
+- [Developer Kit for Python and ROS 2 Jazzy](https://github.com/makephysical-netizen/sr18-studio#sr18-studio-developer-kit-010)
+- [PCD sample](https://github.com/makephysical-netizen/sr18-studio#read-a-point-cloud-in-python)
+- [Windows Viewer compatibility](https://github.com/makephysical-netizen/sr18-studio/blob/main/COMPATIBILITY.md)
+- [Report a reproducible problem](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose)
+
+Only share sanitized reproduction steps, versions and issue codes. Keep recordings, identifiers and timestamps private.
+The Capture Quality code and guide are MIT. Its original synthetic data and expected results are CC BY 4.0, credited to makephysical-netizen.
+The macOS app is a local preview. The public downloads include no manufacturer SDK.
