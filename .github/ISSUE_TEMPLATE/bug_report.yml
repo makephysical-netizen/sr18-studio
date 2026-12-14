@@ -1,11 +1,11 @@
 name: SR18 Studio bug report
-description: Report a browser demo, installation, connection, playback, or export problem
+description: Report a browser demo, capture quality, installation, connection, playback, or export problem
 title: "[Bug] "
 body:
   - type: input
     id: versions
     attributes:
-      label: Browser and OS, or Studio version, macOS version, and Mac model
+      label: Tool version, operating system, Python version or browser
     validations:
       required: true
   - type: dropdown
@@ -16,6 +16,8 @@ body:
         - Browser demo
         - Synthetic timing sample
         - Live SR18
+        - Capture Quality synthetic example
+        - ROS 2 MCAP file
         - RAW recording
         - PCD file or sequence
     validations:
@@ -30,4 +32,4 @@ body:
     id: diagnostics
     attributes:
       label: Optional diagnostics
-      description: Remove local paths, device identifiers, and private capture details before sharing.
+      description: For capture quality, share only the issue code and synthetic steps. Remove paths, timestamps, hashes, identifiers and private recordings.
