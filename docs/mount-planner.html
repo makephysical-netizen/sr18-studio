@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore SR18 LiDAR mounting height, pitch, inverted scans, low obstacles and chassis shadows. Compare 360° coverage with a local PCD frame or a synthetic example.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SR18 Mount Planner · LiDAR coverage, blind spots and PCD checks</title>
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/mount-planner.html">
+<meta property="og:title" content="Can a 360° LiDAR see a low box? Try the SR18 Mount Planner.">
+<meta property="og:description" content="Test height, pitch and chassis shadows with a local PCD or the included synthetic example.">
+<style>
+:root{--bg:#f3f5f3;--ink:#172928;--sub:#506865;--line:#d7e1de;--sea:#006859;--tint:#e2f3ec;--can:#102628;--vis:#72e6b0;--block:#f9b46d;--zero:#f7cf68;--obs:#7acbff;--nod:#96a3ac;--rose:#e47785;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,figure,dl,dd{margin:0}body{min-width:300px}html{scroll-padding-top:24px}button,input,select{font:inherit;color:inherit}button,select,.action{cursor:pointer}button,.action{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cad8d3;background:white;border-radius:9px;font-size:13px;line-height:1.25;padding:9px 13px;font-weight:620;min-height:36px;transition:background .14s,border-color .14s;text-decoration:none;text-align:center;color:var(--ink)}
+button:hover,.action:hover{background:#eaf3f0;border-color:#99b8b0}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.45}button.primary,.primary{background:var(--sea);color:#fff;border-color:var(--sea)}button.primary:hover,.primary:hover{background:#075047}button.subtle{border:0;background:transparent;color:var(--sea);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}button[aria-pressed=true]{color:#f7fffc;background:#163b37;border-color:#163b37}label{display:block;color:var(--sub);font-size:12px;font-weight:540}small{font-size:12px}
+a{color:var(--sea);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+input,select{display:block;width:100%;min-width:0;border:1px solid #c6d5cf;border-radius:7px;background:#fff;font-size:14px;font-weight:530;line-height:1.3;height:36px;padding:6px 8px;margin-top:4px;color:var(--ink)}
+input[type=range]{padding:0;margin:8px 0 0;accent-color:var(--sea);height:20px}
+input[type=checkbox]{display:inline-block;width:14px;height:14px;margin:0 6px 0 0;vertical-align:-2px;accent-color:#2fc695}
+input[type=file]{max-width:100%}input:invalid{border-color:#bf4338;background:#fff3ef}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid #e9b75a;outline-offset:3px}
+[hidden]{display:none!important}.shell{width:min(1500px,96%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+.line,.bar,.tools,.tags,.keys{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between}.tools{gap:7px}header .bar{min-height:62px;padding:10px 0}.brand{font-size:17px;font-weight:730;letter-spacing:-.45px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand span{font-weight:460;letter-spacing:-.2px;border-left:1px solid var(--line);padding-left:12px;margin-left:4px;color:var(--sub)}
+header nav a{font-weight:550;font-size:13px;text-decoration:none;padding:6px}
+main{padding:23px 0 46px}.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}h1{font-size:clamp(25px,2.3vw,34px);font-weight:700;line-height:1.2;letter-spacing:-1.2px}h2,h3{font-size:16px;font-weight:660;letter-spacing:-.28px;line-height:1.35}h3{font-size:14px}p{color:var(--sub)}.hero p{font-size:14px;margin-top:6px}
+.tag,.num{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.04em;line-height:1.4;font-weight:680;border-radius:6px;text-transform:uppercase;padding:5px 8px;background:var(--tint);color:var(--sea)}.num{background:#eef2ef;color:var(--sub);padding:3px 6px}.amber{background:#fff1d6;color:#86510f}
+.presets{gap:6px;margin-bottom:16px}.presets button{font-size:13px;min-height:33px;padding:8px 13px;border-radius:20px}.pretitle{font-size:11px;font-weight:720;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-right:6px}
+.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:grid;gap:16px;align-content:start;min-width:0}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 3px rgba(26,53,43,.023);min-width:0}.padded,.section{padding:17px 18px}.section+.section{border-top:1px solid var(--line)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:13px}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.one{grid-column:1/-1}
+.hint,.muted{font-size:12px;line-height:1.5;color:var(--sub)}.hint{margin-top:9px}.compact{font-size:13px}.caps{font-size:11px;letter-spacing:.085em;font-weight:690;text-transform:uppercase}
+summary{cursor:pointer;color:var(--sea);font-weight:620;font-size:13px}details{margin-top:11px}details>p{margin:8px 0}.section .tools{margin-top:11px}.section .tools button{flex:1;padding-inline:8px}.blocker{border-top:1px dashed #cad4d1;padding:12px 0 8px}.blocker:first-child{margin-top:13px}.blocker .form{gap:8px;margin-top:6px}.blocker button{font-size:12px;min-height:25px}
+#notice,.alert{font-size:13px;background:#fff1d9;color:#764414;border-radius:8px;padding:10px 13px;margin:12px 0}.error,#error{border:1px solid #e1ae9f;color:#822719;background:#fff0e9;padding:11px 15px;border-radius:9px;font-size:14px}#error{position:sticky;top:12px;margin-bottom:12px;z-index:2}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:15px 0}.metrics div{padding:0 18px;min-width:0}.metrics div+div{border-left:1px solid var(--line)}.metrics dt{font-size:12px;color:var(--sub);font-weight:570}.metrics dd{font-size:26px;font-weight:685;color:var(--ink);line-height:1.23;letter-spacing:-.8px;margin:2px 0}.metrics small{display:block;font-size:11px;color:var(--sub);overflow-wrap:anywhere}.metrics div:first-child dd{color:var(--sea)}
+.instrument{background:var(--can);color:#f0faf7;border:1px solid #1d3938;border-radius:16px;padding:16px 18px 14px;min-width:0;position:relative}
+.instrument .eyebrow{color:#b6cac7;font-size:11px;font-weight:640;letter-spacing:.08em;text-transform:uppercase}
+.instrument p,.instrument small,.instrument label{color:#b7cfcc}.instrument h2{font-size:15px;font-weight:590}
+.plots{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,1fr);gap:14px;align-items:stretch}
+.plot{min-width:0;display:flex;flex-direction:column}.plot+.plot{border-left:1px solid #2c4446;padding-left:15px}.plot svg{width:100%;display:block;overflow:visible;margin:auto}.plot h2{display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap}.plot h2 small{font-weight:460;letter-spacing:0}.plot figcaption{font-size:12px;line-height:1.4;color:#bed2ce;min-height:35px}.plot span{color:#fff}
+svg text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}#polar{cursor:crosshair;max-width:380px;touch-action:manipulation}
+.keys{gap:7px 15px;color:#d1e2de;font-size:11px;font-weight:520}.keys>span{display:inline-flex;align-items:center;gap:6px}.swatch,.dot{background:var(--color);display:inline-block;width:11px;height:9px;border-radius:2px}.dot{width:7px;height:7px;border-radius:50%}.strip{border-top:1px solid #345050;margin-top:14px;padding-top:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.instrument .line{gap:13px}
+.callout{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #c4ded4;background:#e7f3ed;border-radius:12px;font-size:13px}.callout strong{color:#155645}.callout p{font-size:13px;color:#30594f;margin-top:3px}.callout svg{flex:0 0 20px}.callout.warn{background:#fff5e4;border-color:#eadabc}.callout.warn strong,.callout.warn p{color:#744813}
+#recordings{scroll-margin-top:12px}#evidence{min-height:72px;display:grid;align-content:center}.drop{border:1px dashed #bccdc6;padding:14px;border-radius:10px;margin-top:12px;background:#f8faf8}.drop.over{outline:2px solid var(--sea);background:#e0f4ea}
+#profileText,#filename{overflow-wrap:anywhere}.ctrl label{flex:1;min-width:165px}.ctrl{align-items:end;display:flex;gap:8px;flex-wrap:wrap}.ctrl button{flex:0 1 auto}.obs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.obs span{background:#f1f5f3;padding:9px;border-radius:7px;color:var(--sub);font-size:11px}.obs b{display:block;color:var(--ink);font-size:19px}.band{margin-top:10px;display:block;width:100%}
+.scroll{max-width:100%;overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;text-align:right}th{font-size:11px;font-weight:570;background:#f0f4f1;color:#4b6560}td,th{padding:8px 10px;border-bottom:1px solid #e8eeeb}td:first-child,th:first-child{text-align:left}tr.focus{background:var(--tint);font-weight:650}td button{min-height:25px;padding:2px 5px;font-size:13px;border:0;color:var(--sea);background:transparent;text-decoration:underline}tbody tr:hover{background:#f2f8f4}
+code,pre{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:11px;border-radius:8px;background:#f0f4f1;margin:10px 0}
+.notes{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:19px 20px}.notes h2{font-size:15px;margin-bottom:8px}.notes p,.notes li{font-size:13px;line-height:1.55;color:var(--sub);margin-top:6px}.notes ol{padding-left:19px;margin:0}footer{padding:16px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.bad-form #results{opacity:.35;pointer-events:none}.bad-form .instrument:after{position:absolute;inset:0;content:"Fix the highlighted settings";display:grid;place-content:center;background:#0d2427b3;color:#fff;border-radius:15px}
+@media(min-width:1480px){.workspace{grid-template-columns:318px minmax(0,1fr)}.shell{width:min(1500px,94%)}.plots{gap:24px}.instrument{padding:20px 24px}.plot+.plot{padding-left:24px}}
+@media(max-width:1160px){.workspace{grid-template-columns:268px minmax(0,1fr);gap:12px}.form,.stack{gap:11px}.padded,.section,.instrument{padding:14px}.plots{grid-template-columns:minmax(0,1.42fr) minmax(214px,1fr);gap:8px}.metrics div{padding:0 11px}.plot+.plot{padding-left:10px}input,select{padding-inline:6px}.metrics dd{font-size:23px}.hero{align-items:flex-start}}
+@media(max-width:930px){.hero{gap:12px;flex-wrap:wrap}.hero p{font-size:13px}.workspace{grid-template-columns:246px minmax(0,1fr)}.plots{grid-template-columns:1fr;gap:19px}.plot+.plot{border:0;border-top:1px solid #35504f;padding:12px 0 0}.plot svg{max-width:620px}#polar{max-width:286px}.plot figcaption{min-height:0}.metrics{grid-template-columns:1fr 1fr;row-gap:12px}.metrics div:nth-child(3){border:0}.pretitle{display:none}.notes{gap:14px}.obs{grid-template-columns:1fr 1fr}.form,.trio{gap:9px}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.brand span{display:none}}
+@media(max-width:700px){.shell{width:calc(100% - 24px)}main{padding-top:14px}.workspace{display:flex;flex-direction:column;align-items:stretch}.stack#results,.workspace>aside{display:contents}#charts{order:1}#settings{order:3}#headline{order:2}#summary{order:0}#recordings{order:4}#setup{order:5}#matrix{order:6}#export{order:7}.brand{font-size:16px}.brand svg{width:27px}.hero .tools{gap:5px}header .bar{min-height:50px}header nav a{font-size:12px;padding:4px}header nav{gap:5px!important}.hero{margin-bottom:11px}.hero h1{font-size:25px}.hero p{margin-top:4px}.hero .tag{font-size:10px}.presets{gap:5px;margin-bottom:11px}.presets button{font-size:12px;padding:7px 10px}.metrics{padding:10px 0;row-gap:8px}.metrics dd{font-size:21px}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:1fr}.form input,.form select,.ctrl select{font-size:16px}#polar{max-width:306px}.plot h2{font-size:14px}.instrument .line{gap:7px}.keys{gap:6px 10px}.ctrl button{padding-inline:9px}.instrument{padding:13px}.plot svg{margin:6px auto}.badge-small{display:none}.bad-form #results>*{opacity:.4}footer .line{gap:4px}.notes{padding:15px}.tools a,.tools button{font-size:12px}}
+@media(max-width:410px){.brand svg{display:none}.tools .badge-small,header .hide-narrow{display:none}.hero h1{font-size:23px}.ctrl button{font-size:12px}.presets button{padding-inline:8px}}
+@media print{body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}.shell{width:100%}button,.tools,.presets,header nav,input[type=range],#controls,.drop,.strip .line{display:none!important}.workspace{display:block}.workspace aside{display:none}.panel,.instrument,.callout{box-shadow:none;break-inside:avoid}.plots{grid-template-columns:1.4fr 1fr}.metrics{grid-template-columns:repeat(4,1fr)}.notes{display:block}h1{font-size:24px}.notes p{font-size:11px}.metrics dd{font-size:18px}#printScene{display:block!important;font-size:12px;margin-bottom:10px}td,th{padding:4px;font-size:11px}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="bar shell">
+    <a class="brand" href="#top">
+      <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#006859"/>
+        <g stroke="#a9f0cc" fill="none" stroke-width="1.4"><circle cx="17" cy="17" r="10.7"/><circle cx="17" cy="17" r="6.1"/><path d="M17 17L8 7M17 17L26 7"/></g>
+        <circle cx="17" cy="17" r="2.25" fill="#fff"/><circle cx="25" cy="10" r="2" fill="#ffe093"/>
+      </svg>SR18 Studio <span>Mount Planner</span>
+    </a>
+    <nav class="line" aria-label="Planner sections">
+      <a href="#settings">Setup</a><a href="#recordings">PCD</a><a class="hide-narrow" href="#matrix">Distance</a><a href="#guide">Guide</a>
+      <button id="saveScene">Save scene</button>
+    </nav>
+  </div>
+</header>
+<main class="shell" id="top">
+  <div class="hero">
+    <div><h1>Can the scan reach the target?</h1>
+      <p>Move a box around the sensor, check the view past the chassis and compare a recorded frame.</p></div>
+    <div class="tools"><span id="badge" class="tag amber">Illustrative angles</span>
+      <button id="demo" class="primary">Try sample PCD</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+  <noscript><div class="alert">Enable JavaScript for the interactive diagrams. The Python tools also run offline.</div></noscript>
+  <div class="line presets" role="group" aria-label="Load a scenario" id="scenarios"><span class="pretitle">Scenarios</span></div>
+  <div id="error" role="alert" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <p id="printScene" hidden></p>
+  <div class="workspace">
+    <aside class="stack">
+      <section class="panel" id="settings" aria-label="Scene settings">
+        <div class="section">
+          <div class="bar"><h2>Sensor mount</h2><span class="num">01</span></div>
+          <div id="pose" class="form"></div>
+          <label class="one"><input type="range" id="pitchSlider" aria-label="Adjust pitch in degrees" min="-45" max="45" step=".5"></label>
+          <p class="hint">Use the scan centre height above the base plane. Positive pitch tips +X down.</p>
+          <details id="mountMore"><summary>Offsets, slope &amp; range</summary><div class="form" id="limits"></div><p class="hint">The ground rises along base +X with positive slope. Phase rotates the model columns around sensor +Z.</p></details>
+        </div>
+        <div class="section">
+          <div class="bar"><h2>Target box</h2><span class="num">02</span></div>
+          <div id="target" class="form"></div>
+          <label class="one"><input type="range" id="frontSlider" aria-label="Adjust horizontal front distance in metres" min=".05" max="6" step=".05"></label>
+          <p class="hint">Measure horizontally from the sensor centre to the near face. The box faces the sensor. Lift starts at ground under that face centre.</p>
+        </div>
+        <div class="section">
+          <div class="bar"><h2>Chassis &amp; posts</h2><span class="num" id="nBodies">0</span></div>
+          <p class="hint">Opaque boxes use their centre in base coordinates. X points forward and Y points left.</p>
+          <div id="bodies"></div>
+          <div class="tools"><button id="post">+ Post</button><button id="deck">+ Deck</button></div>
+        </div>
+      </section>
+      <section id="setup" class="panel">
+        <div class="section">
+          <h2>Beam profile</h2>
+          <p class="hint" id="profileText"></p><p role="status" id="beamStatus" class="hint" hidden></p>
+          <div class="tools"><button id="loadAngles">Load angles</button><button id="getAngles">CSV template</button></div>
+          <button class="subtle" id="clearAngles">Use evenly spaced beams</button>
+          <div class="form" id="scan"></div>
+          <p class="hint">Column count and phase describe a model sweep. Actual PCD directions take precedence for measurements.</p>
+        </div>
+        <div class="section">
+          <h2>Scene files</h2>
+          <div class="tools"><button id="loadScene">Open scene</button><button id="saveScene2">Save JSON</button></div>
+          <details><summary>Base to cloud transform</summary>
+            <pre id="tf"></pre>
+            <p class="hint">Proposed installation pose in metres, with a unit quaternion. Check the physical axes separately. No IMU rotation is applied here.</p>
+          </details>
+        </div>
+      </section>
+    </aside>
+    <div class="stack" id="results">
+      <dl class="panel metrics" id="summary" aria-live="polite">
+        <div><dt>Unblocked rays</dt><dd id="reach">—</dd><small id="support">Model only</small></div>
+        <div><dt>Rings reaching box</dt><dd id="ringCount">—</dd><small id="rings">Of 18 rings</small></div>
+        <div><dt>Blocked by body</dt><dd id="blocked">—</dd><small id="otherStops">Other limits</small></div>
+        <div><dt>Returns near box</dt><dd id="match">—</dd><small id="matchNote">No PCD loaded</small></div>
+      </dl>
+      <section class="instrument" id="charts" aria-label="Mounting diagrams">
+        <div class="plots">
+          <figure class="plot">
+            <h2>Side projection <small id="cutline"></small></h2>
+            <svg id="section" viewBox="0 0 560 310" role="img" aria-label="Projected target, sensor height, beam paths and occluders"></svg>
+            <figcaption id="cutNotes"></figcaption>
+          </figure>
+          <figure class="plot">
+            <h2>360° target map <small id="radius"></small></h2>
+            <svg id="polar" viewBox="0 0 344 328" role="group" tabindex="0" aria-label="Select a box position with the pointer or arrow keys. Left increases bearing. Up increases distance."></svg>
+            <figcaption id="hover" aria-live="polite"></figcaption>
+          </figure>
+        </div>
+        <div class="strip">
+          <div class="keys">
+            <span><i class="swatch" style="--color:var(--vis)"></i>Reaches box</span>
+            <span><i class="swatch" style="--color:var(--block)"></i>Body</span>
+            <span><i class="swatch" style="--color:#ad95be"></i>Ground</span>
+            <span><i class="swatch" style="--color:#ab9a65"></i>Range limit</span>
+            <span><i class="swatch" style="--color:#3c5156"></i>No model ray</span>
+          </div>
+          <div class="line" id="controls">
+            <label><input type="checkbox" checked id="drawRays">Rays</label>
+            <label><input type="checkbox" checked id="drawObserved">PCD points</label>
+          </div>
+        </div>
+      </section>
+      <div class="callout" id="headline">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10v7M12 6v2" stroke="currentColor" stroke-width="2.1"/></svg>
+        <div><strong id="verdict"></strong><p id="reason"></p></div>
+      </div>
+      <section class="panel padded" id="recordings">
+        <div class="bar"><h2>Compare a recording</h2><span class="tag" id="source">Local only</span></div>
+        <div id="drop" class="drop">
+          <div class="ctrl">
+            <label>Axes in the PCD
+              <select id="frame"><option value="">Choose input axes</option><option value="ros">ROS · X forward, Y left</option><option value="sdk">SDK · Y forward, X right</option></select>
+            </label>
+            <button id="choosePCD" class="primary">Open PCD</button>
+            <button id="demo2">Try sample</button><button id="clearFrame" hidden>Clear</button>
+          </div>
+          <p role="status" class="hint" id="loadStatus" hidden></p><p class="hint" id="filename">Drop a single binary or ASCII PCD here. Inputs stay on this device.</p>
+        </div>
+        <div id="evidence">
+          <p class="hint" id="context">No frame yet. The map and rays show geometry only. Blank space gives no evidence of free space.</p>
+          <div id="observed" hidden>
+            <div class="obs" id="tally"></div>
+            <div id="estimating" style="margin-bottom:14px">
+              <div class="tools"><button id="estimate">Estimate angles from PCD</button><button id="saveEstimate" hidden>Save estimated CSV</button></div>
+              <p class="hint" id="estimateNote" role="status"></p>
+            </div>
+            <div class="bar"><h3>Recorded directions</h3><small class="muted">5° bins · +X at centre</small></div>
+            <svg id="band" class="band" viewBox="0 0 730 75" role="img" aria-label="Horizontal azimuth bins with positive points, assigned zero ranges and bins lacking evidence"></svg>
+            <p class="hint" id="unknown"></p>
+            <p class="compact" style="margin-top:9px" id="delta"></p>
+            <div id="frameWarning" class="alert" hidden></div>
+            <details><summary>Compare repeat measurements</summary>
+              <p class="hint">Set the measured distance for each frame. Keep the same pose, target size, beam profile and input axes. Each trial needs a distinct frame.</p>
+              <div class="tools"><button id="addTrial">Keep this trial</button><button id="exportTrials" disabled>Trial CSV</button><button id="resetTrials" disabled>Clear trials</button></div>
+              <p class="hint" id="trialCount">No trials saved in this tab.</p><p role="status" id="trialStatus" class="hint"></p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="panel padded" id="matrix">
+        <div class="bar"><h2>What changes with distance?</h2><button id="saveDistance">Distance CSV</button></div>
+        <p class="hint">Each row moves the same box along the selected bearing. Pick a distance to inspect it. Recorded evidence applies only to the selected placement.</p>
+        <div class="scroll">
+          <table aria-label="Predicted beam counts at sampled distances"><thead><tr>
+            <th scope="col">Front (m)</th><th scope="col">Intersects</th><th scope="col">Reaches</th><th scope="col">Body</th><th scope="col">Ground</th><th scope="col">Range</th><th scope="col">Rings</th>
+          </tr></thead><tbody id="predictions"></tbody></table>
+        </div>
+      </section>
+      <section class="panel padded" id="export">
+        <h2>Take the results with you</h2>
+        <p class="hint">The report includes pose, angles, model counts, sector results and a recording summary when available. Check your sharing rights before sending a profile or report.</p>
+        <div class="tools" style="margin-top:12px">
+          <button class="primary" id="report">Report JSON</button><button id="saveMap">Sector CSV</button>
+          <button id="print">Print report</button><button id="offline">Save offline app</button>
+          <a class="action" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip">Python kit ↓</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="panel notes" id="guide">
+    <div><h2>Check a physical installation</h2>
+      <ol>
+        <li>Measure the scan centre, roll, pitch and yaw relative to the base. Enter the chassis and posts. Set the box dimensions and the distance to its near face.</li>
+        <li>Choose a verified beam profile for the device. For extended PCDs you can also estimate the directions encoded in the file. The sample assumes 18 evenly spaced elevations. The estimation filter expects three distinct positive encoder positions per ring and offsets within ±45°. Actual elevation and azimuth offsets can differ.</li>
+        <li>With the platform stationary, capture an empty scene and two separate frames at each marked distance. Keep the box orientation and axes consistent. Check the front-face residual and the counts before using the result.</li>
+      </ol>
+      <p>A nearby point can belong to the floor or background. Confirm the target with an empty-scene comparison. The error is a median over matched front-face points only.</p>
+    </div>
+    <div><h2>Read the diagrams</h2>
+      <p>The side view projects the nearest ray per ring within the displayed angular slice. Its axes use different scales. The nominal map independently places the box at 72 bearings and 24 distances. A cell shows any unblocked ray first, then body, ground or range limits. Click a cell for the counts.</p>
+      <p>PCD points use recorded XYZ. Choose SDK for native Studio and Windows Viewer exports in SDK coordinates, or ROS for a cloud already converted to X forward, Y left and Z up. Only stored zero ranges with a matching angle profile, channel and encoder are placed as zero-return directions. Other origins and missing directions remain unknown.</p>
+      <p>The model uses the first geometric surface. It omits reflectivity, motion, weather, transparent objects and beam spread. It cannot certify detection or a clear path.</p>
+      <p><a href="https://en.benewake.com/SR18/index.html">SR18 product overview</a> · <a href="https://www.ros.org/reps/rep-0103.html">ROS axes</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/mount-planner">Python source</a></p>
+    </div>
+  </section>
+  <input type="file" accept=".csv" id="anglesFile" hidden>
+  <input type="file" accept=".json" id="sceneFile" hidden>
+  <input type="file" accept=".pcd,.PCD" id="pcdFile" hidden>
+</main>
+<footer class="shell bar">
+  <span>SR18 Mount Planner 0.1.0 · An independent hobby project by makephysical-netizen</span>
+  <span class="line"><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/issues">Report an issue</a> · <a id="licenseLink" href="#license">License</a></span>
+  <details id="license" class="one" style="width:100%"><summary>Software and sample terms</summary><pre>SR18 Mount Planner 0.1.0
+https://github.com/makephysical-netizen/sr18-studio/tree/main/mount-planner
+
+I maintain this tool as an independent hobby project. Product names identify
+the intended use. No manufacturer endorsement is implied.
+
+Code, tests, configuration, interface and documentation are offered under
+the MIT license in LICENSE. The HTML file includes both notices.
+
+The artificial measurements produced by make_fixture.py, the matching
+in-browser example and the sample results are available under CC BY 4.0.
+When sharing those measurements or results, credit &quot;SR18 Mount Planner
+synthetic low box&quot; by makephysical-netizen (2026), include the source URL
+above, link to https://creativecommons.org/licenses/by/4.0/ and note any
+changes. The sample angles are a fictional uniform grid.
+
+The package contains no manufacturer software, equipment calibration,
+logo, physical observations or third-party assets. Your measurements,
+angles, installation details and reports remain under their own terms.
+
+MIT License
+
+Copyright (c) 2026 makephysical-netizen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+</footer>
+<script id="geometry">
+/* Original mount geometry and PCD reader. MIT, see the license below. */
+const Mount = (() => {
+"use strict";
+const BASE = {"version":1,"x":0.0,"y":0.0,"z":0.45,"roll":0.0,"pitch":0.0,"yaw":0.0,"slope":0.0,"near":0.15,"far":12.0,"columns":600,"phase":0.0,"bearing":0.0,"front":2.2,"width":0.4,"depth":0.3,"height":0.2,"bottom":0.0,"tolerance":0.03,"bodies":[],"angles":null,"inferred":false},
+      MODES = {"upright":{},"tilted":{"pitch":12.0},"inverted":{"roll":180.0},"blocked":{"bodies":[{"x":0.32,"y":0.0,"z":0.37,"length":0.08,"width":0.19,"height":0.3,"yaw":0.0}]},"rover":{"z":0.34,"pitch":9.0,"front":0.9,"height":0.15,"bodies":[{"x":0.03,"y":0.0,"z":0.12,"length":0.58,"width":0.42,"height":0.24,"yaw":0.0}]},"table":{"z":0.32,"bottom":0.71,"height":0.065,"width":0.85,"depth":0.55,"front":1.3},"slope":{"z":0.46,"slope":8.0,"pitch":4.0,"height":0.12,"width":0.3,"front":1.25,"bodies":[{"x":0.03,"y":0.0,"z":0.12,"length":0.58,"width":0.42,"height":0.24,"yaw":0.0}]},"side":{"bearing":90.0,"front":1.2,"height":0.52,"bodies":[{"x":0.06,"y":0.36,"z":0.37,"length":0.08,"width":0.08,"height":0.3,"yaw":20.0}]}},
+      RANGES = {"x":[-20,20],"y":[-20,20],"z":[0.01,20],"roll":[-180,180],"pitch":[-180,180],"yaw":[-180,180],"slope":[-40,40],"near":[0,50],"far":[0.1,200],"phase":[-180,180],"bearing":[-180,180],"front":[0.05,100],"width":[0.005,20],"depth":[0.005,20],"height":[0.005,20],"bottom":[0,20],"tolerance":[0.0001,1]},
+      BODY = {"x":[-100,100],"y":[-100,100],"z":[-20,100],"length":[0.001,100],"width":[0.001,100],"height":[0.001,100],"yaw":[-180,180]},
+      HEADER = "ring,channel,elevation_deg,ros_azimuth_offset_deg",
+      VERSION = "0.1.0";
+
+const RAD = Math.PI/180, EPS = 1e-9, LIMIT = 32*1024*1024;
+const copy = v => JSON.parse(JSON.stringify(v));
+const preset = key => copy({...BASE,...MODES[key]});
+const cos = d => Math.cos(d*RAD), sin = d => Math.sin(d*RAD);
+const norm = a => ((a%360)+540)%360-180;
+function must(ok, reason) { if(!ok) throw new Error(reason); }
+function num(x,k,lim) {
+  must(Number.isFinite(x) && x>=lim[0] && x<=lim[1], k+" must be between "+lim[0]+" and "+lim[1]+".");
+  return x;
+}
+function fields(a,b) {
+  return a && typeof a === "object" && !Array.isArray(a) &&
+         Object.keys(a).length===Object.keys(b).length &&
+         Object.keys(b).every(k=>Object.prototype.hasOwnProperty.call(a,k));
+}
+function profile(rows) {
+  must(Array.isArray(rows) && rows.length===18,"Expected 18 angle rows.");
+  let last=-90;
+  rows.forEach((r,i)=>{
+    must(Array.isArray(r) && r.length===4 && r[0]===i && r[1]===17-i,
+         "Use ascending rings 0 to 17 with descending channels.");
+    num(r[2],"Elevation",[-89.99,89.99]); num(r[3],"Offset",[-180,180]);
+    must(r[2]>last,"Elevation must increase with ring."); last=r[2];
+  });
+  return rows;
+}
+const decimal = s => /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s);
+function angles(text) {
+  let lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
+  const split=l=>l.split(",").map(x=>x.trim().replace(/^"([^"]*)"$/,"$1"));
+  must(split(lines.shift()).join(",")===HEADER,"Use the four-column angle template.");
+  return profile(lines.filter(l=>l.trim()).map(l=>split(l).map(s=>{
+    must(decimal(s),"Supply a number for each angle field."); return Number(s);
+  })));
+}
+const sample = () => Array.from({length:18},(_,i)=>[i,17-i,-8+i*48/17,0]);
+const grid = c=>c.angles===null?sample():profile(c.angles);
+function check(c){
+  must(fields(c,BASE) && c.version===1,"Expected a version 1 scene.");
+  for(const [k,lim] of Object.entries(RANGES)) num(c[k],k,lim);
+  must([300,600].includes(c.columns),"Set 300 or 600 columns.");
+  must(c.near<c.far,"Far limit must exceed near limit.");
+  must(c.z>c.x*Math.tan(c.slope*RAD)+EPS,"The sensor must be above the ground.");
+  must(Array.isArray(c.bodies) && c.bodies.length<=12,"Use 0 to 12 blockers.");
+  for(const b of c.bodies){
+    must(fields(b,BODY),"Check the blocker fields.");
+    for(const [k,lim] of Object.entries(BODY)) num(b[k],"Blocker "+k,lim);
+    const a=cos(b.yaw),s=sin(b.yaw), x=c.x-b.x,y=c.y-b.y;
+    must(Math.abs(x*a+y*s)>b.length/2+EPS || Math.abs(y*a-x*s)>b.width/2+EPS ||
+         Math.abs(c.z-b.z)>b.height/2+EPS,"A blocker touches or contains the sensor.");
+  }
+  grid(c);
+  must(typeof c.inferred==="boolean" && (!c.inferred || c.angles!==null),"Missing profile provenance.");
+  return c;
+}
+function transform(c){
+  const cr=cos(c.roll/2), sr=sin(c.roll/2), cp=cos(c.pitch/2), sp=sin(c.pitch/2);
+  const cy=cos(c.yaw/2), sy=sin(c.yaw/2);
+  return {parent:"base_link",child:"sr18",xyz_m:[c.x,c.y,c.z],
+    xyzw:[sr*cp*cy-cr*sp*sy,cr*sp*cy+sr*cp*sy,cr*cp*sy-sr*sp*cy,cr*cp*cy+sr*sp*sy]};
+}
+function rotation(c){
+  const a=cos(c.yaw), b=sin(c.yaw), p=cos(c.pitch), q=sin(c.pitch);
+  const g=cos(c.roll),h=sin(c.roll);
+  const xx=a*p, xy=a*q*h-b*g, xz=a*q*g+b*h;
+  const yx=b*p, yy=b*q*h+a*g, yz=b*q*g-a*h;
+  return (x,y,z)=>[xx*x+xy*y+xz*z, yx*x+yy*y+yz*z, -q*x+p*h*y+p*g*z];
+}
+// All intervals are measured from the sensor. Only the first surface counts.
+function box(x,y,z,l,r,b,t,d,u) {
+  let lo=0,hi=Infinity;
+  if(Math.abs(x)<1e-12){if(l>EPS || r<-EPS) return Infinity;}
+  else{lo=Math.max(0,(x>0?l:r)/x); hi=(x>0?r:l)/x;if(lo>hi+EPS)return Infinity;}
+  if(Math.abs(y)<1e-12){if(b>EPS || t<-EPS) return Infinity;}
+  else{lo=Math.max(lo,(y>0?b:t)/y);hi=Math.min(hi,(y>0?t:b)/y);if(lo>hi+EPS)return Infinity;}
+  if(Math.abs(z)<1e-12){if(d>EPS || u<-EPS) return Infinity;}
+  else{lo=Math.max(lo,(z>0?d:u)/z);hi=Math.min(hi,(z>0?u:d)/z);}
+  return lo>hi+EPS?Infinity:lo;
+}
+function world(c){
+  check(c);
+  const rot=rotation(c),slope=Math.tan(c.slope*RAD), eye=c.z-c.x*slope;
+  const bodies=c.bodies.map(b=>{
+    const a=cos(b.yaw),s=sin(b.yaw),dx=b.x-c.x,dy=b.y-c.y;
+    const x=dx*a+dy*s,y=dy*a-dx*s,z=b.z-c.z;
+    return [a,s,x-b.length/2,x+b.length/2,y-b.width/2,y+b.width/2,z-b.height/2,z+b.height/2];
+  });
+  return (v,ring)=>{
+    const [x,y,z]=rot(...v);
+    const down=x*slope-z;let stop=down>1e-12?eye/down:Infinity;
+    let cause="ground",index=-1;
+    for(let j=0;j<bodies.length;j++){
+      const [a,s,l,r,b,t,d,u]=bodies[j];
+      const depth=box(a*x+s*y,a*y-s*x,z,l,r,b,t,d,u);
+      if(depth<=stop){stop=depth;cause="body";index=j;}
+    }
+    return {x,y,z,ring,stop,cause,index,heading:Math.atan2(y,x)/RAD};
+  };
+}
+function prepare(c) {
+  const emit=world(c), rays=[];
+  for(const [ring,,el,off] of grid(c)){
+    const h=cos(el),z=sin(el);
+    for(let i=0;i<c.columns;i++){
+      const az=c.phase+off+360*i/c.columns;
+      rays.push(emit([h*cos(az),h*sin(az),z],ring));
+    }
+  }
+  return rays;
+}
+function placement(c,d=c.front,bearing=c.bearing){
+  const a=cos(bearing),s=sin(bearing);
+  const lo=(c.x+d*a)*Math.tan(c.slope*RAD)+c.bottom-c.z;
+  return {a,s,d,end:d+c.depth,half:c.width/2,lo,hi:lo+c.height};
+}
+function entry(v,p) {
+  const f=v.x*p.a+v.y*p.s;
+  if(f<=0) return Infinity;
+  return box(f,v.y*p.a-v.x*p.s,v.z,p.d,p.end,-p.half,p.half,p.lo,p.hi);
+}
+function category(c,v,t) {
+  if(!Number.isFinite(t)) return "miss";
+  if(v.stop<=t+EPS) return v.cause;
+  if(t<c.near-EPS || t>c.far+EPS) return "range";
+  return "clear";
+}
+function empty(){return {miss:0,body:0,ground:0,range:0,clear:0,rings:Array(18).fill(0),support:0};}
+function predict(c,rays=prepare(c),front=c.front,bearing=c.bearing) {
+  const p=placement(c,front,bearing),m=empty();
+  for(const v of rays) {
+    const kind=category(c,v,entry(v,p));
+    m[kind]++;
+    if(kind==="clear") m.rings[v.ring]++;
+  }
+  m.support=rays.length-m.miss;
+  return m;
+}
+const extent=c=>Math.min(100,Math.max(6,c.front*1.2));
+const distances=c=>Array.from(new Set([.3,.5,.75,1,1.25,1.5,2,2.5,3,4,5,6,8,10,c.front])).sort((a,b)=>a-b);
+function table(c,rays){
+  return distances(c).map(d=>({front_m:d,...predict(c,rays,d)}));
+}
+function sectors(c,rays,steps=24,radius=extent(c)) {
+  const rows=[];
+  for(let b=-180;b<180;b+=5){
+    const a=cos(b),s=sin(b);
+    const cells=Array.from({length:steps},(_,i)=>{
+      const d=(i+1)*radius/steps;
+      return {p:placement(c,d,b),stats:{bearing_deg:b,front_m:d,support:0,clear:0,body:0,ground:0,range:0}};
+    });
+    for(const v of rays){
+      const f=v.x*a+v.y*s;
+      if(f<=0) continue;
+      const side=Math.abs(v.y*a-v.x*s);
+      const maxD=(f*c.width*.5+EPS)/side;
+      for(const cell of cells){
+        if(cell.p.d>maxD) break;
+        const t=entry(v,cell.p);
+        if(Number.isFinite(t)){
+          cell.stats.support++; cell.stats[category(c,v,t)]++;
+        }
+      }
+    }
+    for (const cell of cells) rows.push(cell.stats);
+  }
+  return rows;
+}
+
+const TYPES = {
+ F4:"getFloat32",F8:"getFloat64",U1:"getUint8",U2:"getUint16",U4:"getUint32",U8:"getBigUint64",
+ I1:"getInt8",I2:"getInt16",I4:"getInt32",I8:"getBigInt64"
+};
+const WANTED=new Set(["x","y","z","channel","ring","azimuth_raw","distance_cm"]);
+function readPCD(input){
+  const bytes=input instanceof Uint8Array?input:new Uint8Array(input);
+  must(bytes.length>0 && bytes.length<=LIMIT,"Choose a PCD up to 32 MiB.");
+  let pos=0;
+  const header=Object.create(null);
+  function nextLine(){
+    let end=bytes.indexOf(10,pos);
+    if(end===-1) end=bytes.length;
+    must(end-pos<=8192,"PCD line exceeds 8192 bytes.");
+    const data=bytes.subarray(pos,end);
+    for(const byte of data) must(byte<128,"Expected an ASCII PCD header or row.");
+    pos=end+1;
+    return String.fromCharCode(...data).trim();
+  }
+  while(!header.DATA){
+    must(pos<bytes.length,"Missing DATA in PCD.");
+    const line=nextLine();
+    must(pos<=65536 && pos<=bytes.length,"Incomplete or oversized PCD header.");
+    if(!line || line.startsWith("#")) continue;
+    const [key,...vals]=line.split(/\s+/);
+    must(!header[key] && vals.length,"Ambiguous PCD header.");
+    header[key]=vals;
+  }
+  const scalar=k=>{
+    must(header[k] && header[k].length===1 && /^\d{1,8}$/.test(header[k][0]),"Check PCD "+k+".");
+    return Number(header[k][0]);
+  };
+  const n=scalar("POINTS"), names=header.FIELDS||[];
+  must(n>0 && n<=200000 && n===scalar("WIDTH")*scalar("HEIGHT"),"Check frame dimensions. Use up to 200,000 rows.");
+  must(names.length<=48 && new Set(names).size===names.length &&
+       names.every(k=>/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) &&
+       ["x","y","z"].every(k=>names.includes(k)),"Check unique x, y and z fields.");
+  for(const k of ["TYPE","SIZE"])must(header[k] && header[k].length===names.length,"Check TYPE and SIZE.");
+  must(!header.COUNT || (header.COUNT.length===names.length && header.COUNT.every(x=>x==="1")),"Only scalar fields are supported.");
+  let stride=0;
+  const layout=names.map((name,i)=>{
+    const ty=header.TYPE[i],type=ty+header.SIZE[i],size=Number(header.SIZE[i]),at=stride;
+    must(Object.hasOwnProperty.call(TYPES,type),"Unsupported PCD scalar type.");
+    if(["x","y","z"].includes(name)) must(ty==="F","XYZ must be floating-point metres.");
+    stride+=size;
+    return {name,at,size,ty,method:TYPES[type]};
+  });
+  must(stride*n<=LIMIT,"Decoded frame exceeds 32 MiB.");
+  const mode=header.DATA.join(" ");
+  const rows=[];
+  if(mode==="binary"){
+    must(pos+stride*n===bytes.length,"Binary length differs from the PCD header.");
+    const view=new DataView(bytes.buffer,bytes.byteOffset+pos,n*stride);
+    const keep=layout.filter(f=>WANTED.has(f.name));
+    for(let i=0;i<n;i++){
+      const row={};
+      for(const f of keep) row[f.name]=Number(view[f.method](i*stride+f.at,true));
+      rows.push(row);
+    }
+  }else if(mode==="ascii"){
+    while(pos<bytes.length){
+      const line=nextLine();
+      if(!line) continue;
+      const parts=line.split(/\s+/),row={};
+      must(parts.length===layout.length && rows.length<n,"Wrong ASCII field or row count.");
+      layout.forEach((f,j)=>{
+        const s=parts[j];
+        must(s.length<=64,"Oversized ASCII scalar.");
+        let v;
+        if(f.ty==="F"){
+          must(decimal(s)||/^[+-]?(?:nan|inf(?:inity)?)$/i.test(s),"Bad ASCII floating-point value.");
+          v=Number(s);
+          if(f.size===4 && Number.isFinite(v)){
+            v=Math.fround(v);
+            must(Number.isFinite(v),"Outside float32 range.");
+          }
+        }else{
+          must(/^[+-]?\d+$/.test(s),"Bad ASCII integer.");
+          const max=1n<<BigInt(f.size*8-(f.ty==="U"?0:1)), num=BigInt(s);
+          must(num>=(f.ty==="U"?0n:-max) && num<max,"Value outside integer range.");
+          v=Number(num);
+        }
+        if(WANTED.has(f.name)) row[f.name]=v;
+      });
+      rows.push(row);
+    }
+    must(rows.length===n,"Wrong ASCII row count.");
+  }else throw new Error("Select binary or ASCII PCD without compression.");
+  return rows;
+}
+function point(row,frame){
+  let {x,y,z,ring,channel:ch,azimuth_raw:az,distance_cm:cm}=row;
+  if(frame==="sdk") [x,y]=[y,-x];
+  else must(frame==="ros","Choose the input axes.");
+  for(const [k,n] of [[ring,17],[ch,17],[az,36000],[cm,65535]]){
+    if(k!==undefined && !(Number.isInteger(k) && k>=0 && k<=n))return {kind:"invalid"};
+  }
+  if(ch!==undefined){
+    if(ring!==undefined && ring!==17-ch)return {kind:"invalid"};
+    ring=17-ch;
+  }
+  const length=Math.hypot(x,y,z);
+  if(!Number.isFinite(length)||length>100000) return {kind:"invalid"};
+  if(length===0) return {kind:cm===0?"zero":cm===undefined?"unknown":"invalid",ring,az,length};
+  if(cm!==undefined && (!cm || Math.abs(cm/100-length)>.011)) return {kind:"invalid"};
+  return {kind:"positive",v:[x/length,y/length,z/length],length,ring,az};
+}
+function median(a){
+  if(!a.length)return null;
+  a.sort((a,b)=>a-b);
+  let h=Math.floor(a.length/2);
+  return a.length%2?a[h]:(a[h-1]+a[h])/2;
+}
+function estimate(rows,frame){
+  const groups=Array.from({length:18},()=>new Map());
+  for(const row of rows){
+    const {kind,v,ring,az}=point(row,frame);
+    must(kind!=="invalid","Invalid rows prevent angle estimation.");
+    if(kind!=="positive")continue;
+    must(ring!==undefined && az!==undefined,"This file lacks channel or ring and encoder data. Use an extended PCD with azimuth_raw, or load an angle CSV.");
+    const el=Math.atan2(v[2],Math.hypot(v[0],v[1]))/RAD;
+    const off=norm(Math.atan2(v[1],v[0])/RAD+az*.01);
+    if(!groups[ring].has(az%36000))groups[ring].set(az%36000,[el,off]);
+  }
+  const table=profile(groups.map((g,i)=>{
+    must(g.size>=3,"Ring "+i+" needs three distinct positive bearings to infer a direction.");
+    const values=Array.from(g.values()), el=median(values.map(v=>v[0])), off=median(values.map(v=>v[1]));
+    must(Math.abs(off)<=45,"Encoder offset outside the estimate window. Check the input axes.");
+    return [i,17-i,el,off];
+  }));
+  for(const row of rows){
+    const {kind,v,ring,az}=point(row,frame);
+    if(kind!=="positive")continue;
+    const el=Math.atan2(v[2],Math.hypot(v[0],v[1]))/RAD;
+    const delta=norm(Math.atan2(v[1],v[0])/RAD+az*.01-table[ring][3]);
+    must(Math.max(Math.abs(el-table[ring][2]),Math.abs(delta))<=.05,
+      "Angles vary within a ring. Supply a verified profile.");
+  }
+  return table;
+}
+function observe(c,rows,frame){
+  const emit=world(c),p=placement(c),tab=grid(c);
+  const stats={rows:rows.length,positive:0,zero:0,unknown:0,invalid:0,directed_zero:0,checked:0,conflicts:0,
+    on_path:0,no_return:0,short:0,long:0,near_surface:0,blocked_path:0,front_count:0};
+  const seen=Array.from({length:18},()=>new Set()),azimuths=new Set(),points=[],locations=[];
+  const sectors=Array.from({length:72},()=>[0,0]);
+  let worst=0;
+  for(const row of rows){
+    const pt=point(row,frame);
+    const {kind,v,ring,az}=pt;
+    stats[kind]++;
+    if(kind==="invalid"||kind==="unknown")continue;
+    points.push(pt);
+    if(ring===undefined || az===undefined)continue;
+    azimuths.add(az%36000);
+    if(!v || !c.angles) continue;
+    const el=Math.atan2(v[2],Math.hypot(v[0],v[1]))/RAD;
+    const delta=norm(Math.atan2(v[1],v[0])/RAD+az*.01-tab[ring][3]);
+    const error=Math.max(Math.abs(el-tab[ring][2]),Math.abs(delta));
+    if(error>.05)stats.conflicts++;
+    worst=Math.max(worst,error);
+    stats.checked++;seen[ring].add(az%36000);
+  }
+  const deltas=[],fronts=[];
+  for(const pt of points){
+    let {v,length,ring,az}=pt;
+    if(!v){
+      if(az===undefined || ring===undefined || seen[ring].size<3 || stats.conflicts) continue;
+      const el=tab[ring][2], angle=tab[ring][3]-az*.01;
+      v=[cos(el)*cos(angle),cos(el)*sin(angle),sin(el)];
+      stats.directed_zero++;
+    }
+    const ray=emit(v,ring);
+    if(Math.hypot(ray.x,ray.y)>1e-12)sectors[Math.floor((ray.heading+362.5+1e-9)%360/5)][length===0?1:0]++;
+    const near=entry(ray,p);
+    const kind=category(c,ray,near);
+    const loc={ray,length,near,kind,result:"other"};
+    locations.push(loc);
+    if(stats.conflicts) continue;
+    if(kind==="body" || kind==="ground")stats.blocked_path++;
+    if(kind!=="clear") continue;
+    stats.on_path++;
+    if(!length)loc.result="no_return";
+    else{
+      const delta=length-near;
+      if(Math.abs(delta)>c.tolerance+EPS)loc.result=delta<0?"short":"long";
+      else{
+        loc.result="near_surface";
+        deltas.push(delta);
+        const d=ray.x*p.a+ray.y*p.s;
+        if(Math.abs(near*d-c.front)<1e-7)fronts.push(length*d);
+      }
+    }
+    stats[loc.result]++;
+  }
+  stats.front_count=fronts.length;
+  stats.median_delta_m=median(deltas);
+  stats.front_estimate_m=median(fronts);
+  stats.front_error_m=fronts.length?stats.front_estimate_m-c.front:null;
+  stats.max_angle_error_deg=stats.checked?worst:null;
+  stats.raw_columns=azimuths.size||null;
+  stats.unassigned_zero=stats.zero-stats.directed_zero;
+  stats.comparison=stats.conflicts?"angle_conflict":stats.invalid?"review_invalid":
+    !stats.on_path?"no_direction":!fronts.length?"no_front_match":"candidate";
+  return {axes:frame,stats,sectors,locations};
+}
+return {VERSION,BASE,MODES,RANGES,BODY,HEADER,LIMIT,EPS,RAD,copy,preset,check,profile,grid,angles,sample,
+  cos,sin,norm,must,transform,rotation,box,world,prepare,placement,entry,category,predict,
+  extent,distances,table,sectors,readPCD,point,observe,estimate};
+})();
+
+</script>
+<script id="interface">
+(() => {
+"use strict";
+const M=Mount, $=id=>document.getElementById(id);
+const localProfile=/*LOCAL*/null;
+const freshApp="<!doctype html>\n"+document.documentElement.outerHTML;
+const text=(id,value)=>{$(id).textContent=value;};
+const on=(id,name,fn)=>$(id).addEventListener(name,fn);
+const click=(id,fn)=>on(id,"click",fn);
+const fmt=(v,n=2)=>v.toFixed(n).replace(/\.?0+$/,(s,pos,str)=>str.includes(".")? "":s);
+const count=v=>v.toLocaleString("en-US");
+const mm=d=>d===null?"unavailable":(d>0?"+":"")+fmt(d*1000,2)+" mm";
+const signed=a=>(a>0?"+":"")+fmt(a,2)+"°";
+const title={upright:"Upright",tilted:"Tilted 12°",inverted:"Inverted",blocked:"Front post",
+             rover:"Low box",table:"Table edge",slope:"Slope",side:"Side view"};
+const labels={
+  x:"Offset X (m)",y:"Offset Y (m)",z:"Height (m)",roll:"Roll (°)",pitch:"Pitch (°)",yaw:"Yaw (°)",
+  slope:"Slope (°)",near:"Near limit (m)",far:"Far limit (m)",phase:"Phase (°)",columns:"Columns",
+  front:"Distance (m)",bearing:"Bearing (°)",width:"Width (m)",depth:"Depth (m)",height:"Height (m)",
+  bottom:"Lift (m)",tolerance:"Match ± (m)"
+};
+const bLabels={x:"Centre X",y:"Centre Y",z:"Centre Z",length:"Length",width:"Width",height:"Height",yaw:"Yaw (°)"};
+const colors={clear:"#72e6b0",body:"#f9b46d",ground:"#ad95be",range:"#ab9a65",miss:"#3c5156",
+              grid:"#304a4c",text:"#b4cbc8",obs:"#7acbff",zero:"#f7cf68"};
+let c=M.preset(),current="upright",obs=null,rays=null,model=null,map=null,dist=null;
+let recording=null,profileName="",previous=null,valid=true,request=0,serial=0;
+let trials=[],trialKey="";
+const profileTag=()=>{
+  if(c.inferred)return "Estimated from PCD";
+  if(c.angles===null || JSON.stringify(c.angles)===JSON.stringify(M.sample()))return "Illustrative angles";
+  if(localProfile && JSON.stringify(c.angles)===JSON.stringify(localProfile))return "Local nominal";
+  return "Supplied angles";
+};
+function say(message,kind="notice"){
+  const box=$(kind);box.textContent=message;box.hidden=!message;
+}
+function setValid(yes,msg=""){
+  valid=yes;
+  document.body.classList.toggle("bad-form",!yes);
+  for(const id of ["saveScene","saveScene2","report","saveDistance","saveMap","print","addTrial"]){
+    $(id).disabled=!yes;
+  }
+  $("results").setAttribute("aria-busy",String(!yes));
+  say(msg,"error");
+}
+function button(label,fn,container){
+  const node=document.createElement("button");
+  node.type="button";node.textContent=label;node.addEventListener("click",fn);
+  container.append(node);return node;
+}
+function formField(holder,key,b=null,i=0) {
+  const tag=document.createElement("label"),id=b?"b"+i+"-"+key:key;
+  const labelsHere=b?bLabels:labels;
+  tag.htmlFor=id;
+  tag.textContent=labelsHere[key];
+  const el=document.createElement(key==="columns"?"select":"input");el.id=id;
+  if(!b && (key==="z"||key==="height"))el.setAttribute("aria-label",key==="z"?"Sensor height (m)":"Target height (m)");
+  if(key==="columns"){
+    for(const n of [600,300])el.add(new Option(String(n),String(n)));
+  }else{
+    el.type="number";el.required=true;
+    [el.min,el.max]=(b?M.BODY:M.RANGES)[key];
+    el.step="any";
+  }
+  el.value=(b||c)[key];tag.append(el);holder.append(tag);
+  function edit(){
+    const value=el.value.trim()===""?NaN:Number(el.value);
+    (b||c)[key]=value;
+    if(key!=="tolerance" && key!=="phase" && key!=="columns")current="";
+    say("");queue();
+  }
+  el.addEventListener("input",edit);
+  el.addEventListener("change",edit);
+}
+function syncBodies(){
+  const list=$("bodies");list.replaceChildren();
+  c.bodies.forEach((b,i)=>{
+    const node=document.createElement("div");node.className="blocker";
+    const bar=document.createElement("div");bar.className="bar";
+    const caption=document.createElement("h3");caption.textContent="Box "+(i+1)+" · metres";
+    bar.append(caption);
+    const del=button("Remove",()=>{c.bodies.splice(i,1);current="";syncBodies();queue();},bar);
+    del.setAttribute("aria-label","Remove blocker "+(i+1));del.className="subtle";
+    node.append(bar);
+    const group=document.createElement("div");group.className="form trio";
+    Object.keys(bLabels).forEach(k=>formField(group,k,b,i));
+    node.append(group);list.append(node);
+  });
+  text("nBodies",c.bodies.length);$("post").disabled=$("deck").disabled=c.bodies.length>=12;
+}
+function setAll(){
+  for(const key of Object.keys(labels))$(key).value=c[key];
+  syncBodies();say("");say("","loadStatus");say("","beamStatus");render();
+}
+function useMode(k){
+  const saved=c.angles,inferred=c.inferred;
+  c=M.preset(k);c.angles=saved;c.inferred=inferred;current=k;setAll();
+  if(recording)say("The current PCD stays loaded. A different pose is a what-if comparison.");
+}
+function setBox(bearing,d){
+  c.bearing=Number(M.norm(bearing).toFixed(6));c.front=Number(Math.min(100,Math.max(.05,d)).toFixed(6));
+  $("front").value=c.front;$("bearing").value=c.bearing;
+  current="";queue();
+}
+function addBody(b){
+  if(c.bodies.length>=12)return;
+  c.bodies.push(M.copy(b));current="";syncBodies();render();
+}
+function setup(){
+  for(const [id,keys] of Object.entries({pose:["z","pitch","roll","yaw"],limits:["x","y","slope","near","far","tolerance"],
+    target:["front","bearing","width","height","depth","bottom"],scan:["columns","phase"]})){
+    for(const k of keys)formField($(id),k);
+  }
+  for(const [k,name] of Object.entries(title)){
+    const b=button(name,()=>useMode(k),$("scenarios"));b.id="preset-"+k;
+  }
+  click("post",()=>addBody(M.MODES.blocked.bodies[0]));
+  click("deck",()=>addBody(M.MODES.rover.bodies[0]));
+  for(const k of ["pitch","front"]){
+    on(k+"Slider","input",e=>{$(k).value=e.target.value;$(k).dispatchEvent(new Event("input"));});
+  }
+  for(const k of ["drawRays","drawObserved"])on(k,"change",()=>{if(valid)drawSection();});
+  click("reset",()=>{
+    ++serial;previous=null;recording=null;obs=null;current="upright";profileName="";
+    c=M.preset();c.angles=localProfile;$("frame").value="";
+    $("drawRays").checked=$("drawObserved").checked=true;
+    setAll();if(trials.length)say("Settings reset. Saved trials stay in this tab until you clear them.");
+  });
+  on("polar","click",e=>{
+    const cell=locate(e);
+    if(cell)setBox(cell.bearing_deg,cell.front_m);
+  });
+  on("polar","pointermove",e=>{
+    const cell=locate(e);
+    if(cell)showCell(cell);else defaultCell();
+  });
+  on("polar","pointerleave",defaultCell);
+  on("polar","keydown",e=>{
+    const inc={ArrowLeft:[5,0],ArrowRight:[-5,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if(inc && valid){e.preventDefault();setBox(c.bearing+inc[0],c.front+M.extent(c)*inc[1]/24);}
+  });
+  click("licenseLink",()=>{$("license").open=true;});
+  setupFileControls();
+  c.angles=localProfile;
+  setAll();
+}
+function queue(){
+  if(request)cancelAnimationFrame(request);
+  request=requestAnimationFrame(()=>{request=0;render();});
+}
+function render(){
+  if(request){cancelAnimationFrame(request);request=0;}
+  try{M.check(c);}catch(e){setValid(false,e.message);return;}
+  setValid(true);
+  rays=M.prepare(c);model=M.predict(c,rays);map=M.sectors(c,rays);dist=M.table(c,rays);
+  const frame=$("frame").value;
+  obs=recording && frame?M.observe(c,recording.rows,frame):null;
+  $("pitchSlider").min=Math.min(-45,c.pitch);$("pitchSlider").max=Math.max(45,c.pitch);$("pitchSlider").value=c.pitch;
+  $("frontSlider").max=Math.max(6,Math.ceil(c.front));$("frontSlider").value=c.front;
+  for(const k of Object.keys(title))$("preset-"+k).setAttribute("aria-pressed",String(current===k));
+  const tag=profileTag(),profile=M.grid(c);
+  text("badge",tag);$("badge").className="tag"+(tag==="Illustrative angles"||c.inferred?" amber":"");
+  const descr=c.inferred?"Estimated from recorded directions. Use an independent profile to check physical alignment.":tag==="Illustrative angles"?"Even spacing for teaching. Replace with your own verified angle table.":
+    tag==="Local nominal"?"Local nominal geometry. Check the unit-specific angles before fitting hardware.":
+    (profileName||"Scene profile")+". Confirm the source and offset signs.";
+  text("profileText",fmt(profile[0][2])+"° to "+fmt(profile[17][2])+"°. "+descr);
+  $("clearAngles").hidden=c.angles===null;
+  const tf=M.transform(c);text("tf","base_link → sr18\nXYZ (m)  "+tf.xyz_m.map(v=>fmt(v,6)).join("  ")+"\nXYZW     "+tf.xyzw.map(v=>fmt(v,8)).join("  "));
+  text("printScene",[tag,"XYZ (m) "+tf.xyz_m.join(", "),"RPY (°) "+[c.roll,c.pitch,c.yaw].join(", "),
+    "Target W × D × H (m) "+[c.width,c.depth,c.height].join(" × "),"Front "+c.front+" m at "+c.bearing+"°","Lift "+c.bottom+" m",
+    "Slope "+c.slope+"°",c.columns+" columns",c.bodies.length+" blockers",recording?recording.name:"No PCD"].join("   ·   "));
+  const rings=model.rings.map((n,i)=>n?i:null).filter(x=>x!==null);
+  text("reach",count(model.clear));text("support","Of "+count(model.support)+" intersecting");
+  text("ringCount",rings.length+" / 18");text("rings",rings.length && rings.length<7?"Ring "+rings.join(", "):rings.length?"Zero-based, low to high":"No unblocked paths");
+  text("blocked",count(model.body));
+  text("otherStops",model.ground+" ground · "+model.range+" range");
+  text("match",obs && !obs.stats.conflicts?count(obs.stats.near_surface):"—");
+  text("matchNote",obs?obs.stats.conflicts?"Resolve angle conflict":(recording.demo?"Sample":"Recorded")+" · ±"+fmt(c.tolerance*1000,3)+" mm":recording?"Select input axes":"No PCD loaded");
+  tips();drawSection();drawMap();measurements();buildTable();
+}
+function tips(){
+  const m=model;
+  const visible=dist.filter(r=>r.clear>0);
+  const note=visible.length?"Nearest sampled reach is "+fmt(visible[0].front_m,3)+" m. Coverage can have gaps between distances.":"No unblocked path at the tested distances. Try another height or pitch.";
+  let title,reason;
+  if(m.clear){
+    title=m.body?"A blocker hides part of the box.":"The model reaches the box at "+fmt(c.front,3)+" m.";
+    reason=m.body?m.body+" paths meet the chassis first. Try moving the post or changing the bearing. "+note:note;
+  }else if(!m.support){
+    title="The model misses the box at this position.";
+    reason=note+" This is a gap between or outside the sampled rays.";
+  }else if(m.body){
+    title="The chassis cuts off the view.";
+    reason=m.body+" rays meet a blocker first. Compare the view with that blocker removed.";
+  }else if(m.ground){
+    title="The ground cuts off the view.";reason="Check the slope, base height and target lift.";
+  }else{
+    title="The box lies outside the selected range limits.";reason="Check the near and far limits for your use case.";
+  }
+  text("verdict",title);text("reason",reason+" Geometry alone cannot confirm a return.");
+  $("headline").classList.toggle("warn",!m.clear || m.body>0);
+}
+function buildTable(){
+  const body=$("predictions");
+  body.replaceChildren();
+  for(const r of dist){
+    const row=document.createElement("tr");
+    if(r.front_m===c.front)row.className="focus";
+    const d=button(fmt(r.front_m,5),()=>{
+      setBox(c.bearing,r.front_m);
+      if(innerWidth<701)$("summary").scrollIntoView({block:"start"});
+    },row.insertCell());
+    d.setAttribute("aria-label","Set front distance to "+r.front_m+" m");
+    for(const v of [r.support,r.clear,r.body,r.ground,r.range,r.rings.filter(Boolean).length])row.insertCell().textContent=count(v);
+    body.append(row);
+  }
+}
+
+const round=x=>Number(x.toFixed(3));
+const line=(x1,y1,x2,y2,stroke,width=1,dash="",opacity=1)=>'<line x1="'+round(x1)+'" y1="'+round(y1)+'" x2="'+round(x2)+'" y2="'+round(y2)+'" stroke="'+stroke+'" stroke-width="'+width+'" opacity="'+opacity+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+const label=(x,y,s,fill=colors.text,anchor="middle",size=12)=>'<text x="'+round(x)+'" y="'+round(y)+'" fill="'+fill+'" text-anchor="'+anchor+'" style="font-size:'+size+'px">'+s+'</text>';
+const dot=(x,y,r,color)=>'<circle cx="'+round(x)+'" cy="'+round(y)+'" r="'+r+'" fill="'+color+'"/>';
+const rect=(x,y,w,h,color,attr="")=>'<rect x="'+round(x)+'" y="'+round(y)+'" width="'+round(w)+'" height="'+round(h)+'" fill="'+color+'" '+attr+'/>';
+function bodySpan(b,a,s){
+  const co=M.cos(b.yaw),si=M.sin(b.yaw),x=b.x-c.x,y=b.y-c.y;
+  let near=0,far=Infinity;
+  for(const [dir,center,half] of [[co*a+si*s,x*co+y*si,b.length/2],[co*s-si*a,y*co-x*si,b.width/2]]){
+    if(Math.abs(dir)<1e-12){if(Math.abs(center)>half)return null;continue;}
+    const l=(center-half)/dir,r=(center+half)/dir;
+    near=Math.max(near,Math.min(l,r));far=Math.min(far,Math.max(l,r));
+  }
+  return far>near?[near,far]:null;
+}
+function step(size){
+  const mag=10**Math.floor(Math.log10(size)),n=size/mag;
+  return mag*(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10);
+}
+function drawSection(){
+  const p=M.placement(c),a=p.a,s=p.s,sl=Math.tan(c.slope*M.RAD),end=Math.max(1,(p.end)*1.28);
+  const floor=d=>(c.x+d*a)*sl;
+  const low=Math.min(0,floor(0),floor(end),p.lo+c.z);
+  const high=Math.max(.4,floor(end),p.hi+c.z,c.z*1.41);
+  const space=(high-low)*.14,base=low-space*.42,top=high+space;
+  const L=48,R=545,T=24,B=265;
+  const X=d=>L+(R-L)*d/end,Y=z=>B-(B-T)*(z-base)/(top-base);
+  let out='<defs><clipPath id="cut"><rect x="48" y="24" width="497" height="241"/></clipPath></defs>';
+  let dx=step(end/6),dz=step((top-base)/5);
+  for(let d=0;d<=end+1e-8;d+=dx){
+    out+=line(X(d),T,X(d),B,colors.grid)+label(X(d),B+17,fmt(d,3));
+  }
+  for(let z=Math.ceil(base/dz)*dz;z<=top+1e-8;z+=dz){
+    out+=line(L,Y(z),R,Y(z),colors.grid)+label(L-9,Y(z)+4,fmt(z,3),colors.text,"end");
+  }
+  out+=label(L,14,"Height (m)",colors.text,"start",12)+label((L+R)/2,303,"Forward distance along bearing (m)");
+  out+='<g clip-path="url(#cut)">';
+  out+='<path d="M'+L+' '+round(Y(floor(0)))+' L'+R+' '+round(Y(floor(end)))+' V'+B+' H'+L+'Z" fill="#233d3d"/>';
+  out+=line(L,Y(floor(0)),R,Y(floor(end)),"#758a84",1.5);
+  out+=rect(X(p.d),Y(p.hi+c.z),X(p.end)-X(p.d),Y(p.lo+c.z)-Y(p.hi+c.z),"#24534e",'stroke="#9bf3ca" stroke-width="1.5"');
+  for(const b of c.bodies){
+    const region=bodySpan(b,a,s);
+    if(!region)continue;
+    const z=b.z+b.height/2;
+    out+=rect(X(region[0]),Y(z),X(region[1])-X(region[0]),Y(z-b.height)-Y(z),"#7d5334",'stroke="#f9b46d" stroke-width="1.3"');
+  }
+  const reps=Array(18).fill(null);
+  for(const v of rays){
+    if(v.x*a+v.y*s<=1e-10)continue;
+    const diff=Math.abs(M.norm(v.heading-c.bearing));
+    if(diff<=Math.max(1,360/c.columns) && (!reps[v.ring] || reps[v.ring].diff>diff))reps[v.ring]={diff,v};
+  }
+
+  if($("drawRays").checked){
+    for(const rep of reps){
+      if(!rep) continue;
+      const {v}=rep,forward=v.x*a+v.y*s,t=M.entry(v,p),kind=M.category(c,v,t);
+      const stop=Math.min(t,v.stop,c.far,end/forward);
+      const dx=X(stop*forward),dy=Y(c.z+stop*v.z);
+      const highlight=kind==="clear" || kind==="body" || kind==="ground" || kind==="range";
+      const color=highlight?colors[kind]:v.stop<c.far && v.cause==="body"?"#bc8a57":"#648683";
+      const split=Math.min(stop,c.near);
+      if(split>0)out+=line(L,Y(c.z),X(split*forward),Y(c.z+split*v.z),"#8da09f",1,"3 3",.5);
+      out+=line(X(split*forward),Y(c.z+split*v.z),dx,dy,color,highlight?2.25:1,"",highlight?1:.73);
+      if(highlight)out+=dot(dx,dy,3.5,color);
+
+    }
+  }
+  let pts=0;
+  if(obs && !obs.stats.conflicts && $("drawObserved").checked){
+    let path="",matches="";
+    for(const entry of obs.locations){
+      if(!entry.length)continue;
+      const v=entry.ray,d=entry.length*(v.x*a+v.y*s),z=c.z+entry.length*v.z;
+      if(d<0||d>end||z>top||z<base || Math.abs(entry.length*(v.y*a-v.x*s))>p.half)continue;
+      pts++;
+      const bit="M"+round(X(d))+" "+round(Y(z))+"h.1";
+      if(entry.result==="near_surface")matches+=bit;else path+=bit;
+    }
+    out+='<path d="'+path+'" stroke="'+colors.obs+'" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>';
+    out+='<path d="'+matches+'" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+  }
+  out+='</g>';
+  out+=dot(L,Y(c.z),7,"#0c2b2c")+dot(L,Y(c.z),4.5,"#e9fffa");
+  out+=label(L+8,Y(c.z)-12,fmt(c.z,3)+" m","#ecfffa","start",12);
+  out+=label((X(p.d)+X(p.end))/2,Math.max(17,Y(p.hi+c.z)-10),"Box","#abedcf","middle",13);
+  $("section").innerHTML=out;
+  text("cutline",signed(c.bearing)+" · "+fmt(c.front,3)+" m");
+  const info=obs&&!obs.stats.conflicts&&$("drawObserved").checked?
+    "Blue = PCD points in a "+fmt(c.width)+" m slice ("+count(pts)+"). White = near the box.":"A profile can miss side hits. Counts use the full 3D box.";
+  text("cutNotes",($("drawRays").checked?reps.filter(Boolean).length+" rays within ±"+fmt(Math.max(1,360/c.columns))+"°. ":"Model rays hidden. ")+info);
+}
+function cellColor(s){
+  if(s.clear)return s.clear<4?"#359579":s.clear<18?"#4ec398":s.clear<65?"#71ddb0":"#9ef2ca";
+  return s.body?colors.body:s.ground?colors.ground:s.range?colors.range:colors.miss;
+}
+const px=(b,r)=>round(172-r*M.sin(b)),py=(b,r)=>round(164-r*M.cos(b));
+function drawMap(){
+  const extent=M.extent(c),R=132,step=R/24;
+  let out="",bins={};
+  for(const row of map){
+    const b=row.bearing_deg,r=R*row.front_m/extent,inner=r-step;
+    const xy=(angle,radius)=>px(angle,radius)+","+py(angle,radius);
+    const col=cellColor(row);
+    bins[col]=(bins[col]||"")+"M"+xy(b-2.5,r)+"L"+xy(b+2.5,r)+"L"+xy(b+2.5,inner)+"L"+xy(b-2.5,inner)+"Z";
+  }
+  for(const [col,path] of Object.entries(bins))out+='<path fill="'+col+'" stroke="'+col+'" stroke-width=".45" d="'+path+'"/>';
+  for(let b=0;b<360;b+=30)out+=line(172,164,px(b,R),py(b,R),"#132c2f",1,"",.36);
+  for(let i=1;i<=4;i++){
+    const r=R*i/4;
+    out+='<circle cx="172" cy="164" r="'+r+'" fill="none" stroke="#0b282a" stroke-width="1.1" opacity=".65"/>';
+    const d=fmt(extent*i/4,2);
+    const x=px(-134,r),y=py(-134,r);
+    out+=rect(x-d.length*3.4-3,y-7,6.8*d.length+6,14,"#163434",'rx="4" opacity=".83"')+label(x,y+4,d,"#effdfa","middle",10);
+  }
+  out+=label(172,18,"+X   0°","#dbefeb","middle",13)+label(172,319,"180°","#bed3d0");
+  out+=label(4,168,"+90°","#dbeeea","start",12)+label(340,168,"−90°","#dbeeea","end",12);
+  const x=px(c.bearing,R*c.front/extent),y=py(c.bearing,R*c.front/extent);
+  out+=line(172,164,x,y,"#061f22",3.5)+line(172,164,x,y,"#fff",1.75,"4 3");
+  out+=dot(172,164,5.5,"#102728")+dot(172,164,2.2,"#f4fffa");
+  out+=dot(x,y,7,"#092327")+dot(x,y,5.4,"#fff")+dot(x,y,3.1,"#114840");
+  $("polar").innerHTML=out;
+  text("radius",fmt(extent,2)+" m · 5° sectors");
+  defaultCell();
+}
+function locate(e){
+  const svg=$("polar"),mtx=svg.getScreenCTM();
+  if(!mtx || !valid)return null;
+  const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  const p=pt.matrixTransform(mtx.inverse()),x=172-p.x,y=164-p.y;
+  const d=Math.hypot(x,y);
+  if(d>132 || d<1)return null;
+  const b=M.norm(Math.round(Math.atan2(x,y)/M.RAD/5)*5);
+  return map[(b+180)/5*24+Math.min(23,Math.max(0,Math.ceil(d/132*24)-1))];
+}
+function showCell(cell){
+  text("hover",signed(cell.bearing_deg)+" · "+fmt(cell.front_m,3)+" m · "+cell.clear+" reach · "+cell.body+" body · "+cell.ground+" ground · "+cell.range+" out of range.");
+}
+function defaultCell(){
+  text("hover","Click to move the box. Arrows adjust bearing and distance. Each cell is a separate box test.");
+}
+
+
+function drawBand(){
+  const seg=obs.sectors;
+  const max=Math.max(1,...seg.flat());
+  let out=label(0,16,"Returns","#204a62","start",12)+label(0,39,"Zero range","#815726","start",12);
+  const left=88,unit=8.7;
+  for(let i=0;i<72;i++){
+    const bin=(i+36)%72,v=seg[bin],x=left+i*unit;
+    for(let n=0;n<2;n++){
+      let fill=n?"#bb7626":"#137ab0",opacity=.42+.58*Math.sqrt(v[n]/max);
+      if(!v[n]){fill=!v[0]&&!v[1]?"#a7b1b5":"#e8eeec";opacity=1;}
+      out+='<g><title>'+signed(i*5-180)+" · "+count(v[n])+(n?" zero ranges":" returns")+'</title>';
+      out+=rect(x,3+23*n,unit-1,18,fill,'opacity="'+round(opacity)+'" rx="1"')+'</g>';
+    }
+  }
+  for(let i=0;i<=4;i++){
+    out+=label(left+i*18*unit,62,(i*90-180)+"°","#526863","middle",12);
+  }
+  $("band").innerHTML=out;
+}
+function measurements(){
+  const active=!!recording;
+  $("clearFrame").hidden=!active;$("observed").hidden=!obs;
+  text("filename",active?recording.name+" · "+count(recording.rows.length)+" rows":
+       "Drop one uncompressed PCD here. Binary or ASCII, up to 32 MiB. Files stay on this device.");
+  text("source",!active?"Local only":recording.demo?"Synthetic example":"Local frame");
+  $("source").className="tag"+(active&&recording.demo?" amber":"");
+  if(!obs){
+    text("context",active?"Select the correct sensor axes to place the points. The PCD header alone cannot tell us.":
+         "No frame loaded. The diagrams show geometry only. An empty sector gives no evidence of free space.");
+    updateTrials();
+    return;
+  }
+  const s=obs.stats;
+  $("estimating").hidden=recording.demo;
+  $("saveEstimate").hidden=!c.inferred;
+  $("estimate").disabled=s.raw_columns===null || !!s.invalid;
+  const estimateHint=s.raw_columns===null?"This frame lacks azimuth_raw or channel information. Only XYZ is available for placement. ":
+    s.invalid?"Check invalid records before estimating directions. ":"";
+  text("estimateNote",estimateHint+(c.inferred?"An estimated profile is active. Check it against independent angles before fitting hardware.":
+    estimateHint?"Load a verified angle table for your setup.":"Use encoder fields to reconstruct the directions in this PCD. Check the selected axes first."));
+  const tally=$("tally");tally.replaceChildren();
+  for(const [value,name] of [[s.positive,"Positive returns"],[s.zero,"Stored zero ranges"],[s.unknown,"Unlabelled origins"],[s.invalid,"Invalid records"]]){
+    const node=document.createElement("span"),n=document.createElement("b");n.textContent=count(value);
+    node.append(n,document.createTextNode(name));tally.append(node);
+  }
+  const missing=obs.sectors.filter(b=>!b[0]&&!b[1]).length;
+  drawBand();
+  text("unknown","Blue shows observed returns. Amber shows "+count(s.directed_zero)+" directional zero ranges. "+
+       missing+" grey bins have no assigned direction. "+count(s.unassigned_zero)+" zero ranges lack usable angles. "+
+       (s.raw_columns!==null?count(s.raw_columns)+" distinct encoder positions.":"Encoder coverage unavailable."));
+  const issues=[];
+  if(s.conflicts){
+    issues.push(count(s.conflicts)+" angle conflicts. Check the input axes and beam profile. The target comparison and point overlay are paused.");
+    text("delta","Only the directional summary of the supplied XYZ is available.");
+  }else{
+    let msg=s.on_path?count(s.on_path)+" recorded directions reach the box model. "+s.near_surface+
+      " match within tolerance, "+s.short+" end before, "+s.long+" extend past and "+s.no_return+" have zero range. ":
+      "No usable recorded direction reaches the modelled box. ";
+    if(s.front_count)msg+="Matched front median "+fmt(s.front_estimate_m,5)+" m ("+mm(s.front_error_m)+", "+s.front_count+" points). Verify the object independently.";
+    else msg+="No matched front-face estimate.";
+    text("delta",msg);
+  }
+  if(s.unknown)issues.push("Origins without range metadata are unknown. They do not count as measured zero ranges.");
+  if(s.invalid)issues.push("Invalid records are excluded.");
+  if(s.unassigned_zero && !s.conflicts)issues.push("Placing zero ranges requires matching sensor angles, encoder values and three distinct positive bearings per ring.");
+  if(!recording.demo && s.raw_columns && s.raw_columns!==c.columns)issues.push("The encoder position count differs from the model. Check cropping, recording gaps and column settings.");
+  if(!recording.demo && profileTag()==="Illustrative angles")issues.push("Load a verified angle table for a device-specific model.");
+  if(recording.demo && !isOriginalDemo())issues.push("The sample scene has changed. The recorded points still describe the original setup.");
+  $("frameWarning").hidden=!issues.length;text("frameWarning",issues.join(" "));
+  $("addTrial").disabled=!!s.conflicts || !!s.invalid || recording.demo || !recording.sha256;
+  if(!recording.sha256&&!recording.demo){
+    $("frameWarning").hidden=false;text("frameWarning",issues.join(" ")+" Trial logging needs a browser with SHA-256 support.");
+  }
+  updateTrials();
+}
+function trialId(){
+  const cleaned={...c};delete cleaned.front;
+  return JSON.stringify([cleaned,$("frame").value]);
+}
+function updateTrials(){
+  text("trialStatus","");
+  $("exportTrials").disabled=$("resetTrials").disabled=!trials.length;
+  text("trialCount",trials.length?trials.length+" frames across "+new Set(trials.map(r=>r.front_m)).size+
+      " positions. Download the CSV before closing.":"No trials kept in this tab.");
+}
+function keepTrial(){
+  if(!valid||!obs||!recording||recording.demo||!recording.sha256||obs.stats.conflicts||obs.stats.invalid)return;
+  if(trials.length && trialKey!==trialId()){text("trialStatus","The setup or axes changed. Export and clear your trials before starting another setup.");return;}
+  if(trials.some(t=>t.frame_sha256===recording.sha256)){text("trialStatus","This frame is already included. Capture a distinct repeat.");return;}
+  trialKey=trialId();
+  trials.push({front_m:c.front,repeat:1+trials.filter(r=>r.front_m===c.front).length,
+    frame_sha256:recording.sha256,axes:obs.axes,profile:profileTag(),model_clear:model.clear,model_body:model.body,
+    model_ground:model.ground,model_range:model.range,...obs.stats});
+  say("");updateTrials();
+}
+function download(name,blob){
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function saveText(name,value,type){download(name,new Blob([value],{type:type+";charset=utf-8"}));}
+function json(name,obj){saveText(name,JSON.stringify(obj,null,2)+"\n","application/json");}
+function csv(name,rows){
+  const keys=Object.keys(rows[0]);
+  const cols=[keys.join(","),...rows.map(row=>keys.map(k=>row[k]??"").join(","))];
+  saveText(name,cols.join("\n")+"\n","text/csv");
+}
+function report(){
+  if(!valid)return;
+  let observations=null;
+  if(obs)observations={axes:obs.axes,synthetic:recording.demo,sha256:recording.sha256,stats:obs.stats,sectors:obs.sectors};
+  const data={schema:"mount.study/1",version:M.VERSION,scene:c,profile:profileTag(),
+    transform:M.transform(c),model,observations,at_distance:dist,sectors:map};
+  json("mount-report.json",data);
+}
+function demoRows(){
+  const rows=[];
+  for(let k=0;k<600;k++){
+    const az=k*60;
+    if(az>=8400 && az<11100)continue;
+    for(let ring=0;ring<18;ring++){
+      const el=-8+ring*48/17,a=-az/100;
+      const x=M.cos(el)*M.cos(a),y=M.cos(el)*M.sin(a),z=M.sin(el);
+      let d=5.5+.15*M.sin(3*a);
+      if(z<0)d=Math.min(d,-.45/z);
+      if(x>1e-10){
+        const t=2.2/x;
+        if(Math.abs(y*t)<=.2 && .45+z*t>=0 && .45+z*t<=.2)d=Math.min(d,t+.005/x);
+      }
+      if((az>=20000&&az<21800)||(k+31*ring)%197===0)d=0;
+      rows.push({x:Math.fround(x*d),y:Math.fround(y*d),z:Math.fround(z*d),channel:17-ring,
+                 azimuth_raw:az,distance_cm:Math.floor(100*d)});
+    }
+  }
+  return rows;
+}
+function isOriginalDemo(){
+  return JSON.stringify(c)===JSON.stringify({...M.preset(),angles:M.sample()}) && $("frame").value==="ros";
+}
+function demo(){
+  serial++;
+  if(!recording || !recording.demo){
+    previous={config:valid?M.copy(c):M.preset(),current,profileName,recording,frame:$("frame").value};
+  }
+  current="upright";profileName="";
+  c=M.preset();c.angles=M.sample();
+  recording={name:"Synthetic low box · S2 A",rows:demoRows(),sha256:null,demo:true};
+  $("frame").value="ros";
+  setAll();
+  say("Sample loaded with fictional angles. Clear it to return to your setup.");
+}
+function clearFrame(){
+  serial++;
+  if(recording && recording.demo && previous){
+    c=previous.config;profileName=previous.profileName;current=previous.current;
+    recording=previous.recording;$("frame").value=previous.frame;previous=null;
+    setAll();return;
+  }
+  recording=null;previous=null;$("frame").value="";say("");render();
+}
+async function hash(buf){
+  if(!window.crypto || !window.crypto.subtle)return null;
+  const bytes=new Uint8Array(await window.crypto.subtle.digest("SHA-256",buf));
+  return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function handleFile(file,kind){
+  if(!file)return;
+  const id=++serial;say("","loadStatus");say("","beamStatus");
+  try{
+    const limit=kind==="pcd"?M.LIMIT:kind==="angles"?65536:131072;
+    M.must(file.size>0 && file.size<=limit,"Empty or oversized input. Check the file type.");
+    if(kind==="pcd"){
+      const buf=await file.arrayBuffer(),rows=M.readPCD(buf);
+      const sha256=await hash(buf);
+      if(id!==serial)return;
+      if(recording && recording.demo && previous){
+        c=previous.config;current=previous.current;profileName=previous.profileName;$("frame").value=previous.frame;
+      }
+      previous=null;recording={rows,sha256,name:file.name,demo:false};setAll();
+      if(!$("frame").value)$("frame").focus();
+    }else{
+      const src=await file.text();
+      if(id!==serial)return;
+      if(kind==="angles"){
+        const table=M.angles(src);
+        c.inferred=false;c.angles=table;profileName=file.name;
+      }else{
+        const next=M.check(JSON.parse(src.replace(/^\uFEFF/,"")));
+        c=next;current="";profileName="Scene profile";
+      }
+      if(recording && recording.demo){recording=null;previous=null;$("frame").value="";}
+      setAll();
+      if(recording)say("Scene changed. Check that the loaded frame uses this setup.");
+    }
+  }catch(error){
+    if(id===serial){
+      const message="Could not load "+file.name+". "+error.message+" Previous inputs are unchanged.";
+      say(message);say(message,kind==="pcd"?"loadStatus":"beamStatus");
+    }
+  }
+}
+function setupFileControls(){
+  for(const [id,kind] of [["loadAngles","angles"],["loadScene","scene"],["choosePCD","pcd"]]){
+    const input=$(kind+"File");
+    click(id,()=>input.click());
+    input.addEventListener("change",()=>{const file=input.files[0];input.value="";handleFile(file,kind);});
+  }
+  for(const name of ["dragover","dragenter","dragleave","drop"]){
+    on("drop",name,e=>{
+      e.preventDefault();$("drop").classList.toggle("over",["dragover","dragenter"].includes(name));
+      if(name==="drop"){
+        if(e.dataTransfer.files.length===1)handleFile(e.dataTransfer.files[0],"pcd");
+        else say("Choose one PCD frame at a time.");
+      }
+    });
+  }
+  on("frame","change",()=>{say("");render();});
+  click("clearAngles",()=>{++serial;c.angles=null;c.inferred=false;profileName="";say("");render();});
+  click("getAngles",()=>saveText("illustrative-angles.csv",M.HEADER+"\n"+M.sample().map(row=>row.join(",")).join("\n")+"\n","text/csv"));
+  for(const id of ["saveScene","saveScene2"])click(id,()=>{if(valid)json("mount-scene.json",c);});
+  for(const id of ["demo","demo2"])click(id,demo);
+  click("estimate",()=>{
+    if(!recording||recording.demo||!valid)return;
+    try{
+      const rows=M.estimate(recording.rows,$("frame").value);
+      c.angles=rows;c.inferred=true;profileName="";say("");render();
+    }catch(e){text("estimateNote",e.message+" The current profile is unchanged.");}
+  });
+  click("saveEstimate",()=>{if(c.inferred)saveText("estimated-angles.csv",M.HEADER+"\n"+c.angles.map(r=>r.join(",")).join("\n")+"\n","text/csv");});
+  click("clearFrame",clearFrame);click("addTrial",keepTrial);
+  click("exportTrials",()=>{if(trials.length)csv("mount-trials.csv",trials);});
+  click("resetTrials",()=>{trials=[];trialKey="";updateTrials();});
+  click("saveDistance",()=>{if(valid)csv("mount-distance.csv",dist.map(({rings,...rest})=>rest));});
+  click("saveMap",()=>{if(valid)csv("mount-sectors.csv",map);});
+  click("report",report);click("print",()=>{if(valid)window.print();});
+  $("offline").hidden=!!localProfile;
+  click("offline",()=>{if(!localProfile)saveText("mount-planner.html",freshApp,"text/html");});
+}
+setup();
+})();
+
+</script>
+</body>
+</html>
