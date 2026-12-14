@@ -1,4 +1,12 @@
-# SR18 Studio 1.6.4 preview
+# SR18 Studio release notes
+
+## Point Cloud Roundtrip 0.1.0
+
+[Release and downloads](https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0) · [Check a PCD header locally](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html)
+
+Convert ROS 2 MCAP to PCD or CSV and verify the return path. The Python package includes field checks and a seven-scan demo. The ZIP adds typed PCD examples, tests and an optional ROS 2 Jazzy RViz2 source package. Keep the full frame bundle. The optional RAW bridge requires a separate authorized local decoder. This release does not include a macOS installer.
+
+## SR18 Studio 1.6.4 preview
 
 SR18 Studio is my independent hobby project for using the Benewake SR18 on macOS. These notes record changes in my local build.
 
