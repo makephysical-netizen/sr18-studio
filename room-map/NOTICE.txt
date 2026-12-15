@@ -1,0 +1,22 @@
+SR18 Room Map 0.1.0
+https://github.com/makephysical-netizen/sr18-studio/tree/main/room-map
+
+I maintain this unofficial exercise as a hobby. Product and project names
+identify compatible tools. No vendor endorsement is implied.
+
+The Python scripts, guide, tests and Room Map browser code are provided
+under the MIT license in LICENSE.
+
+The original synthetic scene, generated synthetic data and reference
+results, including the six synthetic examples embedded in room-map.html,
+are available under CC BY 4.0. Credit "SR18 Room Map synthetic examples"
+by makephysical-netizen (2026), link to the source above and to
+https://creativecommons.org/licenses/by/4.0/ and indicate any changes.
+
+No device recordings, calibration tables, manufacturer software, logos,
+third-party executables, packages or container images are included. Install
+external programs under their own terms. Files you provide remain subject
+to their original rights.
+
+This example is intended for offline experimentation. It does not establish
+hardware accuracy, clearance or suitability for navigation.
