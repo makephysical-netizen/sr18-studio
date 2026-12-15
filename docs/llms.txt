@@ -10,6 +10,15 @@ Independent hobby project by makephysical-netizen. These tools work locally. No 
 
 The angle probe expects an SR18 Capture Quality RAW JSON report. It cannot reconstruct gaps from XYZ, from MCAP, or from counters alone. In the synthetic example, 50° lies between two consecutive packets. The missing interval is not evidence of a clear path.
 
+## Measure walls in a ROS 2 occupancy grid
+
+- [Open a trinary PGM locally or try six synthetic maps](https://makephysical-netizen.github.io/sr18-studio/room-map.html)
+- [Rebuild maps with pointcloud_to_laserscan, SLAM Toolbox and Nav2 Map Server](https://github.com/makephysical-netizen/sr18-studio/tree/main/room-map)
+- [Room Map 0.1.0 ZIP for offline use](https://github.com/makephysical-netizen/sr18-studio/releases/download/room-map-v0.1.0/SR18_Room_Map_0.1.0.zip)
+- [Room Map checksums and release notes](https://github.com/makephysical-netizen/sr18-studio/releases/tag/room-map-v0.1.0)
+
+The saved 5 Hz and 10 Hz examples are synthetic. The viewer needs metres per cell for local maps. It withholds a size when opposite walls cannot be identified. The ROS 2 Jazzy exercise checks a PGM and YAML reload with Nav2 Map Server.
+
 ## Count zone visits and run sensor-free LiDAR exercises
 
 - [Browser demo for entry, exit, dwell and uncertain intervals](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)

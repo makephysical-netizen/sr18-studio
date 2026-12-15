@@ -13,6 +13,7 @@ I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work w
 | Convert MCAP to PCD or CSV | [Point Cloud Roundtrip](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html) | 1,728 points and 18 rings in frame one |
 | Count zone visits | [Offline Lab](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html) | Four entries and four exits |
 | Try ROS 2 without hardware | [Gazebo](https://makephysical-netizen.github.io/sr18-studio/start.html#gazebo) · [Nav2](https://makephysical-netizen.github.io/sr18-studio/start.html#nav2) | Compare simulated rates or retained obstacle marks |
+| Measure a ROS 2 map | [Room Map](https://makephysical-netizen.github.io/sr18-studio/room-map.html) · [ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/room-map-v0.1.0/SR18_Room_Map_0.1.0.zip) | Compare SLAM Toolbox wall spacing with the PGM image size |
 | Measure or label a scene | [PCD to LAS](https://makephysical-netizen.github.io/sr18-studio/start.html#las) · [Volume and QGIS](https://makephysical-netizen.github.io/sr18-studio/start.html#volume) · [CVAT](https://makephysical-netizen.github.io/sr18-studio/start.html#cvat) | Check a known shape, then change one input |
 
 **Which seven-frame sample?** The [Developer Kit](https://makephysical-netizen.github.io/sr18-studio/start.html#ros2) has 75,600 points and no IMU messages. The [Offline Lab ROS 2 example](https://makephysical-netizen.github.io/sr18-studio/start.html#jazzy) has 12,096 points and 280 IMU messages. [Check a recording](https://makephysical-netizen.github.io/sr18-studio/quality.html) before comparing results.
@@ -22,6 +23,14 @@ I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work w
 The Apple silicon Mac app is currently a local preview. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
 
 ## Work with LiDAR data without a sensor
+
+### Measure a room with ROS 2 and SLAM Toolbox
+
+[Inspect a map in the browser](https://makephysical-netizen.github.io/sr18-studio/room-map.html) · [Download Room Map 0.1.0](https://github.com/makephysical-netizen/sr18-studio/releases/download/room-map-v0.1.0/SR18_Room_Map_0.1.0.zip) · [Python and ROS 2 instructions](room-map/README.md) · [Release](https://github.com/makephysical-netizen/sr18-studio/releases/tag/room-map-v0.1.0)
+
+Can you measure a room when two walls are missing? Compare six synthetic occupancy grids or open a local PGM. The example projects 3D clouds to LaserScan, builds a map with SLAM Toolbox and checks the exported image and YAML through Nav2 Map Server. Try ideal odometry, a 12 cm drift and a case with too little evidence.
+
+### Count visits and try other offline examples
 
 **[Count zone crossings in your browser](https://makephysical-netizen.github.io/sr18-studio/offline-lab.html)** · **[Download Offline Lab 0.1.0 (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip)** · [Python wheel](https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl) · [Test record](https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html#verification)
 
