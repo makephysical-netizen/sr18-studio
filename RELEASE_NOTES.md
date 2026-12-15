@@ -1,5 +1,13 @@
 # SR18 Studio release notes
 
+## Room Map 0.1.0 · 2026-12-15
+
+[Explore the maps](https://makephysical-netizen.github.io/sr18-studio/room-map.html) · [ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/room-map-v0.1.0/SR18_Room_Map_0.1.0.zip) · [Source, test record and reuse terms](room-map/README.md)
+
+Measure opposing walls or inspect an 8-bit trinary PGM locally. Reproduce six synthetic runs with MCAP, pointcloud_to_laserscan, SLAM Toolbox and Nav2 Map Server on ROS 2 Jazzy. Four examples recovered both reference distances. Two withheld the measurement because wall evidence was incomplete. All 127,090 cells survived export and reload.
+
+This is an offline exercise with simulated data. It does not test sensor modes, a physical room or robot navigation.
+
 ## Web tools · 2026-12-15
 
 [Pick a task](https://makephysical-netizen.github.io/sr18-studio/start.html) · [Try Scan Gaps](https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html)
