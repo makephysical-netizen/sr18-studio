@@ -2,6 +2,15 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+## [Industry cases with Python checks](https://makephysical-netizen.github.io/sr18-studio/cases/)
+
+- [LiDAR people counting at a store entrance](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · 1 entry · 1 exit
+- [Pallet occupancy with a LiDAR dwell filter](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html) · 1 occupied bay at 5 s
+- [LiDAR SLAM loop closure and heading error](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html) · 0.49 m peak error
+- [Stockpile volume change from two LiDAR scans](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) · +1.02 m³
+- [Two-lane vehicle counts and speed from LiDAR tracks](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) · 3 in lane 1 · 1 in lane 2
+- [LiDAR zone monitoring with a dwell threshold](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) · 1 event at 5 s
+
 ## Six application exercises with synthetic CSV files and videos
 
 - [Count doorway crossings](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) · One entry and one exit

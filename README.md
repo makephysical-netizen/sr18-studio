@@ -2,6 +2,19 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
+## [Six LiDAR industry cases with Python and CSV](https://makephysical-netizen.github.io/sr18-studio/cases/)
+
+[Download the offline casebook](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.0.0/lidar-industry-cases.zip) · Unzip and open `index.html`. Each synthetic example includes a browser demo, video, Python 3 check, expected output and field test. No hardware or additional packages required.
+
+| Industry | Question | Sample result |
+| --- | --- | --- |
+| [Retail analytics](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) | One shopper, two crossings. How many visits? | 1 entry · 1 exit |
+| [Warehouse operations](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html) | Did a pallet stay, or just pass through? | 1 occupied bay at 5 s |
+| [Mobile robotics](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html) | The robot came home. Is the map aligned? | 0.49 m peak error |
+| [Aggregates and bulk materials](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) | How much aggregate arrived between scans? | +1.02 m³ |
+| [Transport analytics](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) | Four crossings. Which lane carried more traffic? | 3 in lane 1 · 1 in lane 2 |
+| [Facilities monitoring](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) | When should a visit become a dwell event? | 1 event at 5 s |
+
 **[Try six LiDAR applications](https://makephysical-netizen.github.io/sr18-studio/apps/)** · [Download all six for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs.zip) · [Checksums](https://makephysical-netizen.github.io/sr18-studio/apps/SHA256SUMS.txt)
 
 Run an interactive exercise in a browser, watch the short video or change one parameter and export a CSV. These simplified examples use synthetic tracks and shapes. They require no sensor or installation.
