@@ -1,0 +1,22 @@
+KUCL: Korea University Camera-LIDAR Dataset, version 1.0 (2019).
+Jaehyeon Kang and Nakju Lett Doh, Korea University.
+https://doi.org/10.5281/zenodo.2640062
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Source: indoor.zip, scans/scan0001.txt through scan0005.txt, acquired
+with a Velodyne VLP-16. These are separate observations. No cameras,
+timestamps, poses, ground truth or SR18 measurements are included.
+
+Changes by makephysical-netizen: normalized whitespace, replaced the
+point count line with an ASCII PCD header and named reflectivity
+"intensity". The original four numeric columns, point order and axes
+are preserved. points.js uses XYZ only. The plots, video, poster and
+CSV are derived from these scans. Attribute the original authors,
+retain the DOI and license link and describe your changes when sharing.
+The scans and these data derivatives are distributed under CC BY 4.0.
+No affiliation with or endorsement by the dataset authors is implied.
+
+Original site code, scripts and tutorial text: MIT, see LICENSE.
+pcd.py is adapted from the SR18 Mount Planner reader under MIT.
+The code license does not replace the data license.

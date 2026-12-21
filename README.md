@@ -2,6 +2,10 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
+## [Where did 66 LiDAR returns go?](https://makephysical-netizen.github.io/sr18-studio/real-scans/)
+
+[Explore five real indoor scans](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · [Download the PCDs, video and Python check](https://github.com/makephysical-netizen/sr18-studio/releases/download/real-scans-v1.0.0/kucl-sector-check.zip). Compare 180 sectors at two height settings. These are separate Velodyne VLP-16 captures from [KUCL v1.0](https://doi.org/10.5281/zenodo.2640062) by Jaehyeon Kang and Nakju Lett Doh, converted to PCD under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](https://makephysical-netizen.github.io/sr18-studio/real-scans/NOTICE.txt). Use your own SR18 PCD to repeat the check.
+
 **[Check your own PCD sequence](https://makephysical-netizen.github.io/sr18-studio/field/)** · [Get the Python kit, 50 synthetic frames and six videos](https://github.com/makephysical-netizen/sr18-studio/releases/download/field-checks-v0.1.0/sr18-field-checks.zip) · [Discuss field issues](https://github.com/makephysical-netizen/sr18-studio/discussions)
 
 ## [Six LiDAR industry cases with Python and CSV](https://makephysical-netizen.github.io/sr18-studio/cases/)

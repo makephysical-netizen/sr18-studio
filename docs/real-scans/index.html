@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real LiDAR PCD download and azimuth coverage check | SR18 Studio</title>
+<meta name="description" content="Explore five real Velodyne VLP-16 indoor scans from KUCL. Compare azimuth sectors with and without a height filter, then run the same Python check on your PCD.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/real-scans/">
+<meta property="og:title" content="Where did 66 LiDAR returns go?">
+<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/real-scans/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1140px,92%);background:#f6f8f5;color:#102b39;font:17px/1.5 system-ui}nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid #cbd9d5}nav a:first-child{margin-right:auto}a,small{font-weight:680;color:#006651}small{letter-spacing:.07em}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.055em;line-height:1.05;margin:12px 0}header{margin:35px 0 26px}p{max-width:76ch}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin:25px 0}canvas,video{width:100%;display:block;border-radius:15px;background:#102539}canvas{aspect-ratio:1.36;cursor:crosshair}aside{padding:22px;border:1px solid #cfdfd9;background:white;border-radius:15px}h2{letter-spacing:-.035em;line-height:1.2}button,.btn,select{background:white;font:inherit;font-weight:650;padding:9px 13px;border:1px solid #b3cfc5;border-radius:9px;color:#005b4a;cursor:pointer}button[aria-pressed=true],.btn{background:#006653;color:white;text-decoration:none}.num{font-size:2rem;font-weight:770;letter-spacing:-.04em}.row label{flex:1}select{display:block;width:100%}#summary{padding:12px;background:#eef6f3;border-radius:9px}pre{padding:18px;overflow:auto;background:#102539;color:#fff;border-radius:12px}article{min-width:0}footer{padding:24px 0;border-top:1px solid #cbd9d5;margin-top:30px;font-size:15px}video{aspect-ratio:16/9}@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}aside{padding:14px}.row,nav{gap:9px}header{margin-top:20px}button,select{font-size:15px}}
+</style></head>
+<body><nav><a href="../">SR18 Studio</a><a href="../field/">Field checks</a><a href="#python">Python</a><a href="NOTICE.txt">Data license</a></nav>
+<header><small>KUCL INDOOR SCANS · VELODYNE VLP-16</small><h1>Where did 66 LiDAR returns go?</h1>
+<p>Scan 04 has 66 points between 220° and 230°. Keep only the central height band and all 66 disappear. Before moving a sensor, check whether a software filter explains a gap.</p>
+<div class="row"><a class="btn" id="bundle" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/real-scans-v1.0.0/kucl-sector-check.zip">Download five PCDs + code</a><a href="expected.csv" download>All 180 sector counts</a><a href="#watch">Watch the walkthrough</a></div></header>
+<section class="grid"><article><canvas width="1088" height="800" id="plot" aria-label="Top-down LiDAR returns. Use the sector menu to select a direction."></canvas><p>Top view · +X right, +Y up. Select a wedge on the plot or use the menus. The plot clips at 6 coordinate units. Counts include points beyond the plot.</p></article>
+<aside><div class="row"><label>Scan<select id="scan"></select></label><label>Azimuth<select id="sector"></select></label></div><p class="row"><button id="all" aria-pressed="true">All heights</button><button id="band" aria-pressed="false">|z| ≤ 0.5</button></p>
+<small>SELECTED SECTOR</small><div class="num" id="number" aria-live="polite"></div><div id="delta"></div><p id="summary"></p><p id="why"></p>
+<div class="row"><a id="pcd" download>Download this PCD</a><button id="reset">Reset</button></div></aside></section>
+<section class="grid"><article><h2>Check the gap before changing the mount</h2>
+<ol><li>Choose <b>|z| ≤ 0.5</b>. Scan 04 changes from eight empty sectors to ten.</li><li>Keep the band selected and switch to 310°–320°. There are 17 returns outside this band and none inside.</li><li>Switch to Scan 02. Even at full height this sector has no returns. The filter alone cannot explain that gap.</li></ol>
+<p>An empty sector means the scan provides no returns under the selected conditions. It cannot establish free space or identify the cause. Each scan is a separate capture. Do not use these five files as a timed trajectory.</p></article>
+<article id="watch"><h2>Video walkthrough</h2><video controls playsinline preload="none" poster="preview.png" src="coverage.mp4"></video><a href="coverage.mp4" download>Save the captioned video</a></article></section>
+<section id="python"><h2>Reproduce it with Python 3.9+</h2>
+<p>Unzip the kit and run these commands inside the folder. On Windows, use <code>py -3</code> in place of <code>python3</code>. No dependencies or device required.</p>
+<pre>python3 verify.py
+python3 sectors.py &gt; counts.csv
+python3 sectors.py your-scan.pcd &gt; your-counts.csv</pre>
+<p>Use scalar XYZ in an ASCII or uncompressed little-endian binary PCD. Check axes and scale first. The script uses native coordinate units, excludes horizontal ranges below 0.05 and measures angles counterclockwise from +X. Each 10° sector includes its lower edge and excludes its upper edge. The band includes both z limits. The threshold is an example, not a vehicle clearance limit.</p>
+<p>For your own SR18 scan, export one PCD from Studio. Compare both count columns before adjusting the mount. Recheck with a known target if a direction stays empty. Files stay on your computer.</p></section>
+<footer>Data from <a href="https://doi.org/10.5281/zenodo.2640062">KUCL v1.0, Jaehyeon Kang and Nakju Lett Doh, Korea University</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to PCD, plotted and summarized by makephysical-netizen. These are VLP-16 scans. SR18 performance is not being measured. <a href="NOTICE.txt">Changes and attribution</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/discussions/6">Discuss the results</a></footer>
+<script src="points.js"></script><script src="plot.js"></script></body></html>
