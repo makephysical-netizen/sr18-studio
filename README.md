@@ -2,6 +2,19 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
+**[Try six LiDAR applications](https://makephysical-netizen.github.io/sr18-studio/apps/)** · [Download all six for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs.zip) · [Checksums](https://makephysical-netizen.github.io/sr18-studio/apps/SHA256SUMS.txt)
+
+Run an interactive exercise in a browser, watch the short video or change one parameter and export a CSV. These simplified examples use synthetic tracks and shapes. They require no sensor or installation.
+
+| Task | Default result |
+| --- | --- |
+| [Count doorway crossings](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) | One entry and one exit |
+| [Check pallet occupancy](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html) | Only bay A qualifies at 5 s |
+| [Check robot loop closure](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) | Zero endpoint error with 0.49 m peak error |
+| [Measure stockpile change](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | A gain of 1.02 m³ |
+| [Count vehicles in two lanes](https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html) | Three crossings in lane 1 and one in lane 2 |
+| [Review a zone dwell event](https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html) | A dwell event at 5 s |
+
 **[Choose a task by file or tool](https://makephysical-netizen.github.io/sr18-studio/start.html)** · [Rotate a 3D sample](https://makephysical-netizen.github.io/sr18-studio/#cloud) · [Get the developer kit](#sr18-studio-developer-kit-010)
 
 **A scan is missing a slice, but the CRC count is zero.** [Try the angle probe at 50°](https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html). Two consecutive packets in the example are 10.8° apart. Check the 17 missing steps, then open your own Capture Quality RAW report locally.

@@ -2,6 +2,15 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+## Six application exercises with synthetic CSV files and videos
+
+- [Count doorway crossings](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) · One entry and one exit
+- [Check pallet occupancy](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html) · Only bay A qualifies at 5 s
+- [Check robot loop closure](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) · Zero endpoint error with 0.49 m peak error
+- [Measure stockpile change](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) · A gain of 1.02 m³
+- [Count vehicles in two lanes](https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html) · Three crossings in lane 1 and one in lane 2
+- [Review a zone dwell event](https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html) · A dwell event at 5 s
+
 ## Start with a file or a task
 
 - [Task finder with checks and direct package links](https://makephysical-netizen.github.io/sr18-studio/start.html)
