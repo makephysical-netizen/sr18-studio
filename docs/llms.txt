@@ -2,6 +2,8 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+- [Six stationary PCD checks with Python and demo data](https://makephysical-netizen.github.io/sr18-studio/field/)
+
 ## [Industry cases with Python checks](https://makephysical-netizen.github.io/sr18-studio/cases/)
 
 - [LiDAR people counting at a store entrance](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · 1 entry · 1 exit

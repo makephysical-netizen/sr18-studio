@@ -2,6 +2,8 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
+**[Check your own PCD sequence](https://makephysical-netizen.github.io/sr18-studio/field/)** · [Get the Python kit, 50 synthetic frames and six videos](https://github.com/makephysical-netizen/sr18-studio/releases/download/field-checks-v0.1.0/sr18-field-checks.zip) · [Discuss field issues](https://github.com/makephysical-netizen/sr18-studio/discussions)
+
 ## [Six LiDAR industry cases with Python and CSV](https://makephysical-netizen.github.io/sr18-studio/cases/)
 
 [Download the offline casebook](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.0.0/lidar-industry-cases.zip) · Unzip and open `index.html`. Each synthetic example includes a browser demo, video, Python 3 check, expected output and field test. No hardware or additional packages required.
