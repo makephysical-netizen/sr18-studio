@@ -43,6 +43,9 @@ article:target{border-color:var(--accent);background:#122e36}article p{font-size
 <div class="filter" role="group" aria-label="Filter tasks"><button type="button" data-mode="all" aria-pressed="true">All</button><button type="button" data-mode="browser" aria-pressed="false">In a browser</button><button type="button" data-mode="pcd" aria-pressed="false">PCD</button><button type="button" data-mode="raw" aria-pressed="false">RAW &amp; IMU</button><button type="button" data-mode="ros" aria-pressed="false">MCAP &amp; ROS 2</button><button type="button" data-mode="maps" aria-pressed="false">Maps &amp; 3D</button><button type="button" data-mode="learn" aria-pressed="false">Teaching &amp; labels</button></div>
 <p id="count" role="status"></p></div>
 <section aria-label="Tasks" id="tasks">
+<article id="scan-check" data-group="browser learn pcd" data-words="scan check lidar blind spot gaps coverage azimuth PCD CSV SR18 Velodyne VLP-16 region range Python">
+<div class="top"><span>PCD / CSV · Local</span><a href="#scan-check">Task link</a></div>
+<h2>Measure a region and find gaps</h2><p>Compare height filters on your scan. Drag a box and export a report.</p><div class="go"><a href="scan-check/">Try Scan Check →</a> <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/scan-check-v0.1.0/scan-check.zip">Offline ZIP</a></div></article>
 <article id="real-scans" data-group="browser learn" data-words="real scans indoor lidar dataset kucl velodyne vlp-16 pcd azimuth gap blind spot height">
 <div class="top"><span>Real PCD · KUCL VLP-16</span><a href="#real-scans">Task link</a></div>
 <h2>Inspect five real indoor scans</h2><p>Look for gaps introduced by a height filter.</p><p><span>Check </span>Scan 04 changes from 66 to zero returns in one sector.</p><div class="go"><a href="real-scans/">Explore data →</a></div></article>

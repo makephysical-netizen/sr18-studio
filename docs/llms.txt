@@ -2,6 +2,7 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
+- [Scan Check for SR18 and Velodyne PCD, sector gaps and region range](https://makephysical-netizen.github.io/sr18-studio/scan-check/) · [Offline ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/scan-check-v0.1.0/scan-check.zip)
 - [Five real KUCL VLP-16 scans and an azimuth check](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · CC BY 4.0 · independent captures, no SR18 data
 - [Six stationary PCD checks with Python and demo data](https://makephysical-netizen.github.io/sr18-studio/field/)
 

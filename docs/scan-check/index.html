@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan Check · Open PCD, inspect LiDAR gaps and measure a region</title>
+<meta name="description" content="Open ASCII or binary PCD and XYZ CSV locally. Check LiDAR blind spots, draw a region, measure range and export a reproducible report. Try a real VLP-16 scan.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/scan-check/">
+<link rel="stylesheet" href="scan.css"></head>
+<body><nav><b>SR18 Studio　/　Scan Check</b><a id="home" href="https://makephysical-netizen.github.io/sr18-studio/start.html">All tools</a><a href="#help">Quick start</a><a id="kit" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/scan-check-v0.1.0/scan-check.zip">Offline kit + Python ↓</a></nav>
+<main><header><div><small>LiDAR Application Lab　 /　 FILE INSPECTION</small><h1>Check coverage and range</h1><p>Drop a PCD or XYZ CSV here. Your files stay on this device.</p></div>
+<div class="buttons"><button id="sample">Try VLP-16</button><button id="snap" hidden>Studio frame</button><button id="open" class="primary">Open files</button><input id="files" type="file" accept=".pcd,.csv" multiple hidden></div></header>
+<div id="error" role="alert" hidden></div>
+<section class="bar"><div><b id="source">Reading sample…</b><div id="meta"></div><select id="choose" aria-label="Select scan" hidden></select></div>
+<label>Source units<select id="unit"><option value="unknown">Unconfirmed</option><option value="m">Meters</option><option value="mm">Millimeters</option><option value="cm">Centimeters</option></select></label>
+<label class="confirm"><input type="checkbox" id="centered"> Sensor at origin, +Z up</label></section>
+<div class="layout">
+<article><div class="buttons"><b>Top view</b><button id="full">All heights</button><button id="slice" aria-pressed="true">Height band</button><label>View radius <input type="number" id="radius" min="0.001" step="any" value="6"></label><button id="fit">Fit</button></div>
+<canvas id="plot" width="960" height="720" aria-label="Top view. Click to inspect a sector. Drag a rectangle to measure. Numeric bounds are below."></canvas>
+<p class="legend"><span>● In region</span><span>■ Filtered out sector</span><span>■ No raw returns</span></p>
+<p id="caption"></p><p>Click a direction or drag a rectangle. Zoom with the wheel. +X right · +Y up. Plot zoom never changes counts.</p>
+<details open><summary>Region bounds · <span id="units">m</span></summary>
+<div id="bounds"><label>X min<input id="xmin" type="number" step="any"></label><label>X max<input id="xmax" type="number" step="any"></label><label>Y min<input id="ymin" type="number" step="any"></label><label>Y max<input id="ymax" type="number" step="any"></label></div>
+<div class="buttons"><button id="apply">Apply bounds</button><button id="clear">Use entire height band</button></div></details>
+</article>
+<div class="stack"><aside><small>01　 /　 DIRECTION CHECK</small><div class="pair"><label>Bottom Z<input type="number" step="any" id="low" value="-0.5"></label><label>Top Z<input type="number" step="any" id="high" value="0.5"></label></div>
+<label>Inspect a sector<select id="sector"></select></label>
+<strong id="comparison"></strong><div id="strips"></div><p id="summary"></p><p id="advice"></p><p id="guide"></p></aside>
+<aside><small>02　 /　 REGION MEASUREMENT</small><strong id="count" aria-live="polite"></strong><div class="metrics"><div>Nearest<b id="near">—</b></div><div>Median<b id="median">—</b></div><div>Farthest<b id="far">—</b></div></div><p id="rangeNote"></p></aside>
+<aside><small>03　 /　 EXPORT</small><div class="buttons"><button id="report" class="primary">HTML report</button><button id="json">JSON</button><button id="csv">Sector CSV</button></div><p>HTML includes a plot of your data. Review before sharing. JSON stores the file fingerprint and settings.</p></aside></div></div>
+<section id="help"><h2>Check your first scan</h2>
+<ol><li><b>Try VLP-16.</b> At 220°–230° Scan 04 has 66 returns. Keeping only ±0.5 removes all 66. A gap in the filtered view alone cannot identify a sensor fault.</li>
+<li><b>Open files.</b> Use scalar PCD v0.7 ASCII or uncompressed little-endian binary (float32/64 XYZ), or a plain numeric CSV with unique lowercase x,y,z headers. Order is flexible. Up to 500,000 rows and 64 MiB per file. Multiple files are independent scans. No automatic time or pose assumptions.</li>
+<li><b>Confirm the frame.</b> Pick the source unit and confirm the origin and Z direction. A unit change resets bounds. For survey coordinates, first convert to a sensor-local frame. Unconfirmed axes or units allow exploratory counts only.</li>
+<li><b>Measure.</b> Drag across the plot or set inclusive XY limits. Region statistics always use the height band, including in All heights view. Ranges are 3D distances to the origin. Empty regions are unknown. No inference about safe passage, blind-spot cause or sensor accuracy is possible from these counts alone.</li>
+<li><b>Repeat.</b> Download the offline kit and run <code>python3 scan.py input.pcd --replay scan-check.json</code> in the extracted folder. Use <code>--sequence</code> for an ordered file,time_s manifest. The report does not include source points. Keep the input file. Source files are never modified.</li></ol>
+<p><a href="scan.mp4" id="movie">Watch the walkthrough</a> · <a href="https://makephysical-netizen.github.io/sr18-studio/real-scans/">More real PCDs</a> · <a href="https://makephysical-netizen.github.io/sr18-studio/field/">Six field checks</a></p>
+<p>Independent project by makephysical-netizen. The example is KUCL v1.0 indoor scan 04, Velodyne VLP-16, by Jaehyeon Kang and Nakju Lett Doh, Korea University. <a href="https://doi.org/10.5281/zenodo.2640062">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to PCD and plotted. Demo interprets the source coordinates as meters with the sensor at the origin for illustration.</p></section></main>
+<script src="scan-sample.js"></script><script src="scan-core.js"></script><script src="scan-ui.js"></script></body></html>

@@ -1,0 +1,17 @@
+Scan Check 0.1.0. Independent hobby project by makephysical-netizen.
+Code and instructions use the MIT license in LICENSE. The PCD parser
+builds on the MIT-licensed Field Checks and SR18 Mount Planner.
+
+KUCL: Korea University Camera-LIDAR Dataset, v1.0, 2019.
+Jaehyeon Kang and Nakju Lett Doh, Korea University.
+https://doi.org/10.5281/zenodo.2640062
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The demo uses indoor.zip, scans/scan0004.txt, a Velodyne VLP-16 scan.
+Whitespace normalized and point-count header replaced by PCD 0.7.
+Reflectivity is named intensity. Source XYZ axes and point order retained.
+The sample PCD, embedded copy in scan-sample.js, sample results and
+visualizations (including the video) use CC BY 4.0. Credit the authors,
+link to the source and license, and note modifications when sharing.
+No endorsement is implied. No SR18 device recordings are distributed.
