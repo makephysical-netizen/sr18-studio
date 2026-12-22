@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live ROS 2 · LiDAR</title><link rel="stylesheet" href="/live.css"><script defer src="/live.js"></script></head>
+<body><main>
+<header><div><small id="engine">POINTCLOUD2</small><h1>Live ROS 2</h1></div><strong id="status" role="status">Connecting…</strong></header>
+<p id="source">Waiting for the local reader</p>
+<details id="setup"><summary>Choose a source</summary>
+<form id="form">
+<label>Topic<input id="topic" required list="topics" placeholder="/demo/points" maxlength="200"></label><datalist id="topics"></datalist>
+<label>Expected frame ID<input id="frame" required placeholder="demo" maxlength="128"></label>
+<label>Mount<select id="mode"><option value="fixed">Fixed</option><option value="vehicle">Moving</option></select></label>
+<label class="full"><input id="reliable" type="checkbox"> Request reliable delivery for a reliable publisher (e.g. recorded data). Leave off for sensor streams.</label>
+<label class="full"><input type="checkbox" id="axes" required> I verified meters, X forward, Y left, Z up and the mount. No TF conversion.</label>
+<div class="full"><button>Start / restart</button> <button type="button" id="stop">Stop reader</button></div>
+</form><p>One shared reader. A restart clears analysis history for all tabs. Use a single publisher with increasing timestamps at 5 Hz or faster. For fixed scenes, start with an empty background. Verify zones and sensor height before interpreting results. The amber measurement box is X 2–3 m, Y ±0.4 m, Z −1 to 1.5 m.</p>
+<p id="error" role="alert"></p></details>
+<div id="metrics"></div>
+<section><div class="plot"><canvas width="800" height="800" aria-label="Top view of sampled returns"></canvas>
+<div class="caption">Top view · +X up · +Y left · 2 m grid · sampled</div></div><div id="apps"></div></section>
+<p id="notice"></p>
+<details open><summary>Stream health</summary><pre id="health"></pre>
+<button id="save" disabled>Save current JSON</button></details>
+<footer>Independent hobby project · Local processing · Research only. Do not use for safety decisions or vehicle control.</footer>
+</main></body></html>

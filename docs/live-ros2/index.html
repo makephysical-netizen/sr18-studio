@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live ROS 2 PointCloud2 viewer and LiDAR diagnostics | SR18 Studio</title>
+<meta name="description" content="Check ROS 2 Jazzy LiDAR topics, frame IDs, QoS, dropouts and recovery. Run a local Python dashboard with real PointCloud2 data or a synthetic room.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/live-ros2/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b121c;color:#edf6ff;font:17px/1.6 system-ui,sans-serif}
+main{width:min(1060px,90%);margin:30px auto}a{color:#6ae8d2;text-underline-offset:4px}
+header{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;padding:42px 0}
+h1{font-size:clamp(40px,6vw,66px);letter-spacing:-.05em;line-height:1.06;margin:10px 0}
+h2{line-height:1.2}p,li{color:#c2d2e1}small{letter-spacing:.08em;color:#78d9e8}
+.btn{display:inline-block;text-decoration:none;font-weight:700;background:#6ae8d2;color:#081726;padding:12px 19px;border-radius:10px;margin:8px 14px 8px 0}
+section,figure{margin:0 0 20px;border:1px solid #2f475f;background:#121e2e;padding:clamp(14px,3vw,28px);border-radius:16px}
+figure img{width:100%;display:block}figcaption,footer{font-size:14px;color:#afc6dc}
+pre{overflow:auto;background:#09131f;padding:15px;border-radius:10px;font-size:15px}
+code{overflow-wrap:anywhere}h2:first-child{margin-top:0}footer{margin:30px 0}
+@media(max-width:780px){header{grid-template-columns:1fr;padding:24px 0}figure{margin:0}}
+</style></head>
+<body><main>
+<nav><a href="../">SR18 Studio</a> &nbsp; / &nbsp; <a href="../start.html#live-ros2">All tasks</a></nav>
+<header><div><small>ROS 2 JAZZY · LOCAL PYTHON TOOL</small><h1>Is my LiDAR streaming?</h1>
+<p>See the points, verify the frame and check what happens when the stream goes quiet. Try it with a simulated room before connecting a sensor.</p>
+<a class="btn" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.1.0/live-ros2.zip">Download reader · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/live-ros2">Source &amp; guide</a></div>
+<figure><img src="demo.png" width="700" alt="Synthetic room and six point return checks in the local dashboard" style="height:auto"><figcaption>Real dashboard · synthetic box · 4,800 points per scan</figcaption></figure></header>
+<section><h2>Try the two-second pause</h2>
+<p>Use Ubuntu 24.04 with ROS 2 Jazzy, NumPy and the standard message packages. Unzip the download, open a Bash terminal in the <code>live-ros2</code> folder and make sure domain 71 is unused.</p>
+<pre>source /opt/ros/jazzy/setup.bash
+export ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+python3 simulate.py --pause --seconds 120 &amp;
+python3 dashboard.py --topic /demo/points --frame demo</pre>
+<p>Open <code>http://127.0.0.1:17620/</code> on that computer. Look for about 5 Hz. Every ten seconds the data pauses. The display clears and a new segment starts when the signal returns. Press Ctrl+C to stop the reader.</p></section>
+<section><h2>Connect a real driver</h2><p>In a fresh terminal with your driver’s ROS settings, run <code>python3 dashboard.py</code>. Choose the topic and exact frame ID. Confirm the sensor axes and mount. Use best effort for typical sensor streams. Request reliable delivery only when the publisher supports it.</p>
+<ul><li>Check input and output Hz, processing p95, stale data and recovery.</li><li>Inspect six geometric examples for gate, bay, obstacle, span, lane and proximity checks. They count returns or measure geometry. They do not classify objects. A zero count can mean points fell outside the example height band. Check your mounting height.</li><li>Use a single PointCloud2 publisher with increasing stamps, XYZ in meters and a rate of 5 Hz or higher. No TF conversion is applied.</li></ul>
+<p>Tested with live SR18 data and a ROS 2 replay of Velodyne scans. Other hardware needs its own validation. No third-party recording or vendor SDK is included.</p>
+<p>ZIP SHA-256<br><code>e4631fad5d42437a18b6038766b8c5bf96e654ba752f38b2f47f66420b0f27ec</code></p></section>
+<footer>Independent hobby project · MIT · Research only · No safety or control use · <a href="../replay/">Have a recording instead?</a></footer></main></body></html>
