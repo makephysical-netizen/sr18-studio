@@ -49,3 +49,8 @@ aside label{display:block;margin:9px 0}
 dialog .caption{padding-top:6px}
 @media(max-width:790px){.workbench{grid-template-columns:minmax(0,1fr)}dialog{padding:10px}aside{padding:10px}dialog header{flex-wrap:nowrap}.actions{gap:5px}.actions button{padding:8px}}
 [hidden]{display:none!important}
+
+.propose{background:#0c2933;border:1px solid #28545b;padding:10px;border-radius:10px;margin:8px 0}
+.propose p{margin:6px 0;font-size:13px;line-height:1.4}
+#proposal{color:#a2f6de}
+#mountInfo{color:#ffda9e}

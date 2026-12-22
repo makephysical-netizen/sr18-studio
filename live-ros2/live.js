@@ -43,7 +43,7 @@ function render(data){
   el('status').className=m?'ok':'';
   el('engine').textContent=data?.engine||'POINTCLOUD2';
   el('source').textContent=s?[s.topic,s.frame,data.mode,data.profile.height+' m',data.profile.axes+' · '+data.profile.units,'Session '+data.session,'Segment '+(s.epoch+1)].join('  /  '):'Choose a local ROS 2 topic to begin.';
-  el('notice').textContent=data?.engine==='Studio'?'Studio uses example zones and the default 0.85 m warehouse and traffic mount. A gap resets analysis. The amber box measures X span, not object size.':'Signal checks only. Counts are point returns, not people, vehicles or alarms.';
+  el('notice').textContent=data?.engine==='Studio'?'Check the active mount and task zones before use. A gap resets analysis. The amber box measures X span, not object size.':'Signal checks only. Counts are point returns, not people, vehicles or alarms.';
   if(data&&first){
     first=false;el('setup').open=!s;
     if(s){el('topic').value=s.topic;el('frame').value=s.frame;el('mode').value=data.mode;el('reliable').checked=s.context.qos.startsWith('Reliable')}
@@ -157,11 +157,17 @@ function allowed(){
     latest.mode===el('mode').value && active.axes===el('basis').value && active.units===el('units').value;
 }
 el('suggest').onclick=()=>{if(allowed())for(const k of ['roll','pitch','height'])el(k).value=candidate[k]};
+el('reviewMount').onclick=()=>{
+  el('setup').open=true;
+  el('cal').scrollIntoView({block:'center'});
+};
 function updateSetup(data){
   latest=data;
   candidate=data?.stream?.sample?.result.calibration;
   if(!data){el('suggest').disabled=true;el('cal').textContent='No fresh data';return}
   active=data.profile;
+  el('reviewMount').textContent=candidate?.height?'Review '+candidate.height+' m floor estimate':'Review mount';
+  el('reviewMount').title=candidate?.status||'Check height, tilt, axes and units';
   if(!draft)fill(active);
   el('suggest').disabled=!allowed();
   el('cal').textContent=candidate?.height?
@@ -220,7 +226,164 @@ function drawExtras(g,v,k,o,s){
     stroke(g,v.danger||rect(v.safety),'#ff996c',true,o,s);
   }
 }
+// Geometric proposals use the same metre-space preview the operator sees.
+function propose(points,k,v,moving=false,index=0){
+  const fail=reason=>({reason});
+  if(moving&&!['robotics','measurement'].includes(k))return fail('Fixed mount required for this task.');
+  const [l,b,r,t]=v.region;
+  const xy=points.filter(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=l&&x<=r&&y>=b&&y<=t&&Math.hypot(x,y)>.25);
+  const round=x=>Math.round(100*x)/100;
+  const clamp=(x,a,z)=>Math.min(z,Math.max(a,x));
+  const bounds=(a,q=0)=>{
+    const axis=i=>a.map(p=>p[i]).sort((x,y)=>x-y);
+    const x=axis(0),y=axis(1),j=Math.floor(a.length*q),e=a.length-1-j;
+    return [x[j],y[j],x[e],y[e]];
+  };
+  const grid=new Map();
+  for(const p of xy){
+    const id=Math.floor(p[0]*4)*512+Math.floor(p[1]*4);
+    if(!grid.has(id))grid.set(id,[]);
+    grid.get(id).push(p);
+  }
+  const cells=Array.from(grid.values(),a=>a[0]);
+  if(cells.length<24)return fail('Too few distinct returns. Broaden the crop or change the view.');
+  const [x,y,u,w]=bounds(cells,.03);
+  if(Math.min(u-x,w-y)<.65)return fail('Only a narrow strip is visible. Check the axes and crop.');
+  const fit=box=>box[0]>=l&&box[1]>=b&&box[2]<=r&&box[3]<=t;
+  const done=(patch,why)=>fit(patch[k])?{patch,reason:why+' · '+cells.length+' occupied 25 cm cells. Review before use.'}:fail('Expand the input crop first.');
+  if(k==='robotics'){
+    const box=[Math.max(l,x-.4),Math.max(b,y-.4),Math.min(r,u+.4),Math.min(t,w+.4)].map(round);
+    return done({robotics:box},'Central 94% span per axis plus margin. Check retained walls');
+  }
+  if(k==='traffic'){
+    // Require longitudinal coverage on both sides of the sensor and across Y.
+    let best=null;
+    for(let j=-25;j<=22;j+=.5){
+      const lane=cells.filter(([a,h])=>h>=j&&h<=j+6);
+      if(lane.length<36)continue;
+      const [a,c,d,e]=bounds(lane,.03);
+      const reach=Math.floor(Math.min(-a,d,r,-l,40));
+      if(reach<10||e-c<4.8||j<b||j+6>t)continue;
+      const bins=new Set(lane.filter(([z])=>Math.abs(z)<reach).map(([z])=>Math.floor(z*5/reach)));
+      if(bins.size<8)continue;
+      const score=lane.length+bins.size*5-Math.abs(c+e-2*j-6)*4;
+      if(!best||score>best.score)best={score,j,reach,lane};
+    }
+    if(!best)return fail('No supported two-lane span. Align X to travel and verify at least 10 m each way.');
+    const {reach,j,lane}=best;
+    const mid=lane.map(p=>p[0]).sort((a,b)=>a-b)[Math.floor(lane.length/2)];
+    const limit=Math.min(10,reach-5);
+    return done({traffic:[-reach,j,reach,j+6],roadGate:round(clamp(mid,-limit,limit))},'Long X span. Assumes two 3 m lanes. Verify road and gate');
+  }
+  if(k==='people'){
+    // Seek a low-clutter corridor backed by returns across several adjacent rays.
+    let best=null;
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI/16,c=Math.cos(a),s=Math.sin(a);
+      const local=cells.map(([x,y])=>[x*c+y*s,y*c-x*s]).filter(([d,h])=>d>0&&d<=7&&Math.abs(h)<1.2);
+      const far=local.filter(([d])=>d>=1.2).sort((a,b)=>a[0]-b[0]);
+      if(far.length<6||new Set(far.map(p=>Math.floor(p[1]*2))).size<3)continue;
+      const depth=far[Math.floor(.65*far.length)][0],mid=Math.min(4.4,depth*.57);
+      const width=clamp(depth*.28,.55,1.25);
+      const clutter=local.filter(([d,h])=>Math.abs(d-mid)<.55&&Math.abs(h)<width).length;
+      const pt=(d,h)=>[round(d*c-h*s),round(d*s+h*c)];
+      const box=bounds([-.55,.55].flatMap(d=>[-width,width].map(h=>pt(mid+d,h))));
+      const score=depth+.05*Math.min(20,far.length)-clutter*.6;
+      if(fit(box)&&clutter<8&&(!best||score>best.score))best={score,people:box,countLine:[...pt(mid,-width),...pt(mid,width)]};
+    }
+    if(!best)return fail('No clear gate candidate. Draw across the walking path.');
+    const {people,countLine}=best;
+    return done({people,countLine},'Low-clutter crossing candidate. Verify the route and IN arrow');
+  }
+  if(!['warehouse','safety','measurement'].includes(k))return fail('Choose one application first.');
+  const groups=[];
+  for(const start of grid.keys()){
+    const stack=[start],pts=[];
+    let size=0;
+    while(stack.length){
+      const id=stack.pop(),a=grid.get(id);
+      if(!a)continue;
+      grid.delete(id);size++;pts.push(...a);
+      for(const d of [-513,-512,-511,-1,1,511,512,513])if(grid.has(id+d))stack.push(id+d);
+    }
+    if(size<3||pts.length<5)continue;
+    const [a,c,d,e]=bounds(pts,.03),cx=(a+d)/2,cy=(c+e)/2;
+    const width=d-a,height=e-c;
+    if(Math.min(width,height)<.12||Math.max(width,height)>3.5||Math.hypot(cx,cy)<.45)continue;
+    const margin=k==='measurement'?.1:k==='warehouse'?.2:.35;
+    const dx=Math.max(.32,width/2+margin),dy=Math.max(.32,height/2+margin);
+    const box=[cx-dx,cy-dy,cx+dx,cy+dy].map(round);
+    if(!fit(box)||(k!=='measurement'&&box.some(z=>Math.abs(z)>7)))continue;
+    const outer=[box[0]-.65,box[1]-.65,box[2]+.65,box[3]+.65].map(round);
+    if(k==='safety'&&(!fit(outer)||rect(outer).some(p=>Math.hypot(...p)>6.99)))continue;
+    const score=Math.sqrt(size)/(1+Math.hypot(cx,cy)*.35)/(1+Math.abs(Math.max(width,height)-(k==='warehouse'?1.2:.8)));
+    groups.push({box,outer,score});
+  }
+  if(!groups.length)return fail('No isolated footprint. Try another view or draw manually.');
+  const i=index%groups.length;
+  const prefix='Footprint '+(i+1)+' of '+groups.length+' · ';
+  const {box,outer}=groups.sort((a,b)=>b.score-a.score)[i];
+  if(k==='safety')return done({safety:box,perimeter:rect(outer),danger:rect(box)},prefix+'Nested outlines only. Hazard boundaries require human review');
+  return done({[k]:box},prefix+(k==='warehouse'?'Possible first bay. Verify empty and loaded states':'Compact footprint. Verify target and height band'));
+}
+// One vote per distinct frame per cell. Never accumulate a moving sensor.
+function stableView(frames){
+  if(frames.length<3)return frames.at(-1)||[];
+  const votes=new Map();
+  for(const points of frames){
+    const seen=new Set();
+    for(const p of points){
+      const id=Math.floor(p[0]*4)*512+Math.floor(p[1]*4);
+      if(seen.has(id))continue;
+      seen.add(id);
+      const list=votes.get(id)||[];
+      list.push(p);votes.set(id,list);
+    }
+  }
+  const keep=[];
+  for(const list of votes.values()){
+    if(list.length>frames.length/2)keep.push(...list);
+  }
+  return keep;
+}
+function mountInfo(){
+  const c=latest?.stream?.sample?.result?.calibration;
+  el('mountInfo').textContent=!frame?'No current points':c?.height?
+    'Floor candidate '+c.height+' m · roll '+c.roll+'° · pitch '+c.pitch+'°. Confirm in Mount & zones before drawing.':
+    c?c.status+' · keeping '+active.height+' m. Check height and heading.':'Synthetic XY only · no mount estimate.';
+}
+let choiceIndex=0;
+el('nextChoice').onclick=()=>{choiceIndex++;suggestScene()};
+el('autoScene').onclick=()=>{choiceIndex=0;suggestScene()};
+function suggestScene(){
+  if(!frame||session!==latest?.session||drag||corners.length||busy)return;
+  if(JSON.stringify(active.region)!==JSON.stringify(scene.region)){
+    el('proposal').textContent='Apply the new crop first.';return;
+  }
+  if(latest.stream?.epoch!==editEpoch)return;
+  const pts=frozen||frame;
+  const frames=hold||snapshots;
+  const evidence=frames.length?stableView(frames):pts;
+  const {patch,reason}=propose(evidence,task(),scene,latest.mode==='vehicle',choiceIndex);
+  el('nextChoice').hidden=!patch||!reason.startsWith('Footprint')||reason.includes(' of 1 ·');
+  el('proposal').textContent=(frames.length>2?frames.length+' frames · ':'Single preview · ')+reason;
+  if(!patch)return;
+  hold=frames;frozen=pts;el('freeze').textContent='Resume view';
+  el('preset').value='';
+  edit(()=>Object.assign(scene,patch));
+  const reach=Math.max(...scene[task()].map(Math.abs));
+  el('range').value=String([5,10,20,40].find(r=>r>=reach+.7)||40);
+  paint();
+};
+
 function paint(){
+  if(dialog.open){
+    mountInfo();
+
+    if(latest?.stream?.epoch!==editEpoch)el('warning').textContent='New stream segment. Reopen the editor.';
+    el('autoScene').disabled=latest?.stream?.epoch!==editEpoch||!frame||session!==latest?.session||busy||!!drag||!!corners.length||task()==='region';
+    el('nextChoice').disabled=el('autoScene').disabled;
+  }
   if(!dialog.open)return;
   const r=Number(el('range').value),s=450/r;
   pen.clearRect(0,0,900,900);
@@ -245,12 +408,21 @@ function paint(){
   el('undo').disabled=!corners.length&&!historyBack.length;
   el('redo').disabled=!!corners.length||!historyNext.length;
   el('finish').disabled=corners.length<3;
-  el('applyDraw').disabled=busy||!!corners.length||!!drag||!frame||latest?.session!==session;
+  el('applyDraw').disabled=latest?.stream?.epoch!==editEpoch||busy||!!corners.length||!!drag||!frame||latest?.session!==session;
 }
+let snapshots=[],lastStamp='',lastSource='',editEpoch,hold;
 function refreshEditor(data){
+  const stream=data?.stream;
+  const key=JSON.stringify([data?.session,stream?.epoch]);
+  const m=stream?.sample;
+  if(key!==lastSource||!m){snapshots=[];lastStamp='';lastSource=key}
+  if(m&&lastStamp!==m.stamp_ns){
+    lastStamp=m.stamp_ns;
+    snapshots=[...snapshots,m.result.xy].slice(data.mode==='vehicle'?-1:-5);
+  }
   frame=data?.stream?.sample?.result.xy;
   el('draw').disabled=!frame;
-  el('drawingStatus').textContent=frame?'Edit areas, fences and counting lines':'Waiting for a live frame';
+  el('drawingStatus').textContent=frame?'Suggest from points or draw manually · verify the mount first':'Waiting for a live frame';
   if(dialog.open){
     if(data&&data.session!==session)el('warning').textContent='Source changed. Close and reopen the editor.';
     paint();
@@ -270,6 +442,8 @@ function changeTool(){
   el('reverse').hidden=tool()!=='line';paint();
 }
 function changeTask(){
+  el('nextChoice').hidden=true;
+  el('proposal').textContent='Preview a draft from visible returns. Undo or adjust before applying.';
   const k=task();
   el('preset').replaceChildren(new Option('Custom geometry',''));
   library.forEach(([app,name],i)=>{if(k===app)el('preset').add(new Option(name,String(i)))});
@@ -282,21 +456,26 @@ function changeTask(){
 for(const [k,name] of Object.entries({...labels,region:'All applications · input crop'}))el('task').add(new Option(name,k));
 el('draw').onclick=()=>{
   if(!frame)return;
-  scene=structuredClone(active);session=latest.session;library=latest.templates;
+  scene=structuredClone(active);session=latest.session;editEpoch=latest.stream?.epoch;hold=null;library=latest.templates;
   frozen=null;historyBack=[];historyNext=[];el('warning').textContent='';
   el('freeze').textContent='Freeze view';el('task').value=el('zone').value;
   dialog.showModal();changeTask();
 };
 el('preset').onchange=()=>{
+  el('nextChoice').hidden=true;
   if(el('preset').value==='')return;
   const [,name,guide,patch]=library[Number(el('preset').value)];
   corners=[];drag=null;edit(()=>Object.assign(scene,structuredClone(patch)));
-  el('instructions').textContent=name+' · '+guide;
+  el('proposal').textContent='Template selected.';el('instructions').textContent=name+' · '+guide;
 };
-el('task').onchange=changeTask;el('tool').onchange=changeTool;
+el('task').onchange=()=>{
+  if(!latest.stream){frozen=null;hold=null;el('freeze').textContent='Freeze view'}
+  changeTask();
+};el('tool').onchange=changeTool;
 el('range').onchange=paint;
 el('freeze').onclick=()=>{
-  frozen=frozen?null:frame;
+  el('nextChoice').hidden=true;
+  frozen=frozen?null:frame;hold=frozen?snapshots:null;
   el('freeze').textContent=frozen?'Resume view':'Freeze view';paint();
 };
 el('cancelDraw').onclick=()=>dialog.close();
@@ -306,6 +485,7 @@ el('resetTask').onclick=()=>{
   changeTask();
 };
 el('undo').onclick=()=>{
+  el('proposal').textContent='Check the current draft before applying.';
   if(corners.length)corners.pop();
   else if(historyBack.length){historyNext.push(scene);scene=historyBack.pop()}
   el('preset').value='';paint();
@@ -377,7 +557,7 @@ el('layoutFile').onchange=async e=>{
   }catch{el('warning').textContent='Invalid layout. Choose a lidar-layout/1 JSON file.'}
 };
 el('applyDraw').onclick=async()=>{
-  if(!frame||latest.session!==session||busy)return;
+  if(!frame||latest.session!==session||latest.stream?.epoch!==editEpoch||busy)return;
   const s=latest.stream,mode=latest.mode,selected=task();
   busy=true;paint();
   const ok=await choose({topic:s.topic,frame:s.frame,mode,reliable:s.context.qos.startsWith('Reliable'),profile:scene,axes:true,expectedSession:session});

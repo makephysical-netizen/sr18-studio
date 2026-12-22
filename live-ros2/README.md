@@ -4,6 +4,27 @@ Use this local dashboard when you can see a LiDAR topic but need to check whethe
 
 Tested on Ubuntu 24.04 with ROS 2 Jazzy. The monitor uses Python, NumPy, rclpy, sensor_msgs, diagnostic_msgs and tf2_msgs. Use the system Python that came with ROS. No cloud account, GPU or browser extension is needed. The page listens on loopback only.
 
+## Suggest from points
+
+[Try the six tasks with synthetic data](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html). Pick an application, click **Suggest from points**, then adjust or undo the draft. Try **Next footprint** to cycle through compact groups. Export a draft without uploading a scan.
+
+1. For ROS 2, use **Review mount** first. Check the units and axes. A stationary sensor needs at least four consistent floor votes in five observations. Compare the height, roll and pitch against a known reference before clicking **Use estimate**. A platform can mimic the floor. Verify yaw separately. Confirm the axes and click **Start / restart** before proposing a zone.
+2. Open **Draw on point cloud**. Select your task, click **Suggest from points** and check the frozen preview. Analysis continues. Use **Resume view** to gather a new preview. **Apply & restart** clears tracking history in the shared session. Close without applying to discard changes.
+3. Check the result against a measured landmark or a known crossing. If evidence is sparse, use a template or draw manually. After any mount change, review all existing zones again.
+
+The editor works locally on sampled XY points in metres. On a fixed stream it keeps up to five recent distinct previews, using majority support in 25 cm cells from three frames onward. A moving sensor uses one frame and offers only mapping and measurement. The browser demo uses a single synthetic XY preview without mount estimation.
+
+| Task | What the draft represents | What you must check |
+| --- | --- | --- |
+| People | A low-clutter strip across a possible approach | Actual route, endpoints and IN arrow |
+| Warehouse | A compact group with a margin for the first bay | Correct pallet location, empty vs loaded |
+| Robotics | Central 94% extent per axis, padded by 40 cm within the crop | Walls, corners and omitted far obstacles |
+| Measurement | A compact footprint with a margin | Target, visible span and height band |
+| Traffic | A longitudinal band with support on both sides and a transverse gate | Two assumed 3 m lanes, X direction and real road boundaries |
+| Perimeter | Two nested outlines around a compact group | Actual hazard geometry and required separation |
+
+Geometry cannot identify a door, pallet, lane or hazard by itself. A different object may be selected. Use for exploration only. Never rely on these suggestions for safety, access control or vehicle motion. For optional editor checks run `node test_proposals.cjs` in the extracted directory.
+
 ## Start in a browser
 
 [Try the drawing demo](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html) or open **draw.html** in the extracted folder. It runs locally with synthetic points. No ROS installation is required for drawing a draft.

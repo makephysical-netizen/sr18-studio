@@ -2,7 +2,7 @@
 
 Independent hobby project by makephysical-netizen. These tools work locally. No upload of a recording is required.
 
-- [Draw polygon fences and counting lines on synthetic LiDAR data with 12 scene templates](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html)
+- [Suggest and edit polygon fences and counting lines on synthetic LiDAR data with 12 scene templates](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html)
 - [ROS 2 PointCloud2 discovery, mount calibration and detection zones](https://makephysical-netizen.github.io/sr18-studio/live-ros2/)
 - [Trace a LiDAR path, check loop closure and export CSV](https://makephysical-netizen.github.io/sr18-studio/vehicle-path/)
 - [Replay LiDAR sequences, PCD timestamps and zone transitions](https://makephysical-netizen.github.io/sr18-studio/replay/) · [ROS 2 MCAP workflow](https://makephysical-netizen.github.io/sr18-studio/replay/guide.html) · [Offline ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/sequence-v0.1.0/sequence.zip)
