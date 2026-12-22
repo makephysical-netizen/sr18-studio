@@ -1,8 +1,29 @@
-# Set up a LiDAR and inspect ROS 2 point clouds
+# Draw LiDAR zones, counting lines and fences on ROS 2 point clouds
 
 Use this local dashboard when you can see a LiDAR topic but need to check whether its points, frame, timing and recovery make sense. It reads **sensor_msgs/msg/PointCloud2** from an existing ROS 2 driver. No vendor SDK is bundled. This is my independent hobby project.
 
 Tested on Ubuntu 24.04 with ROS 2 Jazzy. The monitor uses Python, NumPy, rclpy, sensor_msgs, diagnostic_msgs and tf2_msgs. Use the system Python that came with ROS. No cloud account, GPU or browser extension is needed. The page listens on loopback only.
+
+## Start in a browser
+
+[Try the drawing demo](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html) or open **draw.html** in the extracted folder. It runs locally with synthetic points. No ROS installation is required for drawing a draft.
+
+Choose an application and a template. A template replaces that task’s geometry only. Freeze the view to hold the point preview while drawing. Live analysis continues. The plot uses metres with X up and Y left. Choose a 5, 10, 20 or 40 m half-range. Drag diagonally for a rectangle. Redraw to replace it, or undo and redo individual edits.
+
+| Application | Templates | What to draw |
+| --- | --- | --- |
+| People | Office doorway, Wide lobby | Drag a gate segment across the route. Reverse it to switch the IN side. Draw the occupancy rectangle separately. |
+| Warehouse | Pallet bay, Rack face | Drag a rectangle over the first bay. Verify empty and occupied examples. |
+| Robotics | Corridor, Room mapping | Choose a large enough crop to keep features on both sides. |
+| Measurement | Parcel bench, Bulk material | Select a footprint. Verify the height band and compare visible X span against a ruler. |
+| Traffic | Two-lane road, Driveway | Draw a symmetric two-lane corridor. Click to place a gate across both lanes. |
+| Safety | Machine cell, Loading dock | Click 3–12 corners, then **Close polygon**. Blue is the outer perimeter. Orange is the danger area. Avoid crossing edges. |
+
+Use **Export layout** to save a JSON draft containing the six tasks and the shared crop. It excludes point data, topic, units, height band, mount and orientation. In the local reader, select **Draw on point cloud → Load layout**. Review every boundary on your own points. **Apply & restart** validates the draft and starts a fresh analysis for all tabs. Invalid geometry keeps the previous analysis. Closing the editor discards edits. Save the applied profile under **Mount & zones** to reuse it in that browser.
+
+Gate length must be at least 0.5 m. People and warehouse rectangles have a 0.5 m minimum dimension and fit within ±7 m. Fence vertices stay within a 7 m radius, with at least 0.15 m per edge and 0.25 m² per polygon. Road rectangles snap to symmetric X limits of at least ±10 m. The full Y width must be 5.2–10 m. Keep the gate within ±10 m and at least 5 m from either end.
+
+The browser demo is a layout editor. The downloadable reader measures returns near each line (within 10 cm) and inside the perimeter. These are geometric checks for setup, not tracked crossings. It does not include the private application models.
 
 ## Try it without a LiDAR
 
@@ -11,7 +32,7 @@ In the extracted folder, run these commands in a Bash terminal with ROS 2 Jazzy 
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-python3 -m unittest test_stream test_site
+python3 -m unittest test_stream test_site test_drawing
 python3 simulate.py --floor --pause --seconds 120 &
 python3 dashboard.py --topic /demo/points --frame demo
 ```

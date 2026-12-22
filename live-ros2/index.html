@@ -5,6 +5,7 @@
 <body><main>
 <header><div><small id="engine">POINTCLOUD2</small><h1>Live ROS 2</h1></div><strong id="status" role="status">Connecting…</strong></header>
 <p id="source">Waiting for the local reader</p>
+<div class="launch"><button id="draw" disabled>Draw on point cloud</button><span id="drawingStatus">Start a stream to edit the scene</span></div>
 <details id="setup"><summary>Choose a source · Mount &amp; zones</summary>
 <div id="sources"></div>
 <p>Discovered ROS 2 publishers on this domain. A topic may be replayed or derived. Check the driver and mount before starting.</p>
@@ -39,4 +40,25 @@
 <details open><summary>Stream health</summary><pre id="health"></pre>
 <button id="save" disabled>Save current JSON</button></details>
 <footer>Independent hobby project · Local processing · Research only. Do not use for safety decisions or vehicle control.</footer>
-</main></body></html>
+</main>
+<dialog id="editor" aria-labelledby="titleDraw">
+<header><div><small>TOP VIEW · METRES</small><h2 id="titleDraw">Edit scene</h2></div><button class="minor" id="cancelDraw">Close</button></header>
+<div class="workbench">
+<div class="mapPane">
+<div class="actions"><button class="minor" id="freeze">Freeze view</button><label>Range <select id="range"><option>5</option><option selected>10</option><option>20</option><option>40</option></select></label>
+<button class="minor" id="undo">Undo</button><button class="minor" id="redo">Redo</button></div>
+<canvas width="900" height="900" id="map" aria-label="Draw a region on the top view"></canvas>
+<div class="caption"><span id="coords">+X up · +Y left</span><span id="grid"></span></div>
+</div>
+<aside><label>Application<select id="task"></select></label>
+<label>Scene template<select id="preset"></select></label>
+<p id="instructions"></p>
+<label>Draw<select id="tool"></select></label>
+<p id="tips"></p><div class="actions"><button id="finish">Close polygon</button><button id="reverse">Reverse line</button><button class="minor" id="resetTask">Reset task</button></div>
+<pre id="geometry"></pre>
+<p id="warning" role="alert"></p>
+<div class="actions"><button class="minor" id="exportLayout">Export layout</button><button class="minor" id="openLayout">Load layout</button><input hidden id="layoutFile" type="file" accept=".json,application/json"></div>
+<button id="applyDraw">Apply &amp; restart</button>
+<p>Edits start from the active profile. Applying restarts analysis for all tabs and clears tracks. Close to discard. After applying, save the setup under Mount &amp; zones.</p>
+</aside></div>
+</dialog></body></html>

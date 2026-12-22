@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 import numpy as np
 
 from cloud_stream import Stream, subscribe
+from drawing import contains, gate as line_for, strip, templates
 from site_setup import DEFAULT, Setup, inside, validate
 
 ASSETS = {"/": "index.html", "/live.js": "live.js", "/live.css": "live.css"}
@@ -36,7 +37,8 @@ class Checks:
         lane = inside(xyz, v["traffic"]) & usable
         rack = inside(xyz, v["warehouse"]) & usable
         d = np.hypot(x, y)
-        roi = usable & inside(xyz, v["safety"]) & (d > 0.05)
+        danger = contains(xyz, v["danger"]) if v["danger"] else inside(xyz, v["safety"])
+        roi = usable & danger & (d > 0.05)
         cells = np.floor(
             xyz[usable & inside(xyz, v["robotics"]) & (d > 0.05) & (d < 10), :2] * 5
         ).astype(np.int32)
@@ -55,6 +57,12 @@ class Checks:
             people=f"{gate.sum()} gate returns",
             traffic=f"{lane.sum()} lane returns",
         )
+        if self.mode == "fixed":
+            apps["people"] += f" · {(usable&strip(xyz,line_for(v))).sum()} on line"
+            apps["traffic"] += f" · {(lane&(abs(x-v['roadGate'])<=.1)).sum()} on line"
+            apps[
+                "safety"
+            ] += f" · {(usable&contains(xyz,v['perimeter'])).sum()} inside perimeter"
         if self.mode != "fixed":
             for k in ("warehouse", "people", "traffic", "safety"):
                 apps[k] = "Fixed mount required"
@@ -180,6 +188,8 @@ class Manager:
                 raise ValueError("Choose a mount")
             if q.get("axes") is not True:
                 raise ValueError("Confirm the input units, axes and mount")
+            if q.get("expectedSession", self.serial) != self.serial:
+                raise ValueError("Source changed. Reopen the editor.")
             mode = q["mode"]
             v = validate(q.get("profile", {}))
             factory = lambda: Setup(mode, v, self.engine)
@@ -365,6 +375,7 @@ class Manager:
                 profile=self.profile,
                 sources=self.sources,
                 defaults=DEFAULT,
+                templates=templates(),
                 engine="Studio" if self.engine != Checks else "Signal checks",
                 stream=sample,
             )

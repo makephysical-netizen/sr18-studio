@@ -32,3 +32,20 @@ footer{margin:24px 0}
 #bounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 form p{margin:0}
 @media(max-width:640px){#bounds{grid-template-columns:1fr 1fr}}
+.launch,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.launch span{font-size:14px;color:#afc6dd}
+dialog{background:#0d1826;color:#ecf7ff;border:1px solid #41536a;border-radius:18px;width:min(1160px,96vw);padding:20px;max-height:94vh}
+dialog::backdrop{background:#030910df}
+dialog h2{margin:0;letter-spacing:-.03em}
+.workbench{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);gap:20px}
+aside{padding:14px 18px;background:#142333;border-radius:14px;min-width:0}
+aside label{display:block;margin:9px 0}
+.actions button,dialog button{font-size:14px;padding:8px 12px}
+.minor{background:#263750;color:#eaf4ff}
+.actions select{display:inline;width:auto;padding:6px;margin:0}
+#map{background:#08131e;touch-action:none;cursor:crosshair;max-height:67vh;width:min(100%,67vh);margin:auto;border-radius:10px}
+#warning{color:#ffbb77}
+#geometry{padding:8px;background:#0d1826;border-radius:8px}
+dialog .caption{padding-top:6px}
+@media(max-width:790px){.workbench{grid-template-columns:minmax(0,1fr)}dialog{padding:10px}aside{padding:10px}dialog header{flex-wrap:nowrap}.actions{gap:5px}.actions button{padding:8px}}
+[hidden]{display:none!important}

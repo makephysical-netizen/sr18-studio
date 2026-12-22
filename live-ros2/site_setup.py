@@ -1,6 +1,7 @@
 """Sensor-local geometry. All downstream distances are in metres."""
 
 import math
+from drawing import SHAPES, validate_shapes
 import numpy as np
 
 AXES = {
@@ -10,6 +11,7 @@ AXES = {
     "RFU": np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1]]),
 }
 DEFAULT = dict(
+    **SHAPES,
     height=0.85,
     roll=0.0,
     pitch=0.0,
@@ -83,6 +85,7 @@ def validate(q):
             raise ValueError(
                 "Road: use symmetric X ±10–40 m, Y span 5.2–10 m, |min Y| ≤25 m"
             )
+    validate_shapes(v)
     return v
 
 

@@ -19,10 +19,18 @@ code{overflow-wrap:anywhere}h2:first-child{margin-top:0}footer{margin:30px 0}
 </style></head>
 <body><main>
 <nav><a href="../">SR18 Studio</a> &nbsp; / &nbsp; <a href="../start.html#live-ros2">All tasks</a></nav>
-<header><div><small>ROS 2 JAZZY · LOCAL PYTHON TOOL</small><h1>Set up a LiDAR in ROS 2</h1>
-<p>Find a live point cloud, check the mount and choose an area to measure. Try the full workflow in a synthetic room before connecting a sensor.</p>
-<a class="btn" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.2.0/live-ros2.zip">Download reader · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/live-ros2">Source &amp; guide</a></div>
-<figure><img src="demo.png" width="700" alt="Synthetic room and six point return checks in the local dashboard" style="height:auto"><figcaption>Real dashboard · synthetic box · 7,800 points per scan · suggested settings in the form, active settings above</figcaption></figure></header>
+<header><div><small>BROWSER DEMO · ROS 2 JAZZY</small><h1>Draw on your point cloud</h1>
+<p>Sketch a counting line, fence or measurement area. Start with one of 12 layouts in your browser. Export the draft and load it on your own ROS 2 cloud.</p>
+<a class="btn" href="draw.html">Try drawing now</a> <a class="download" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.3.0/live-ros2.zip">Download reader · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/live-ros2">Source &amp; guide</a></div>
+<figure><a href="draw.html?app=people"><img src="demo.png" alt="A synthetic lobby with a directional counting line and an occupancy zone"></a><figcaption>Wide lobby · synthetic points · no installation</figcaption></figure></header>
+<section><h2>Choose your application</h2><ul>
+<li><a href="draw.html?app=people">People counting</a> · Office doorway or wide lobby</li>
+<li><a href="draw.html?app=warehouse">Warehouse</a> · Pallet bay or rack face</li>
+<li><a href="draw.html?app=robotics">Robotics</a> · Corridor or room mapping</li>
+<li><a href="draw.html?app=measurement">Measurement</a> · Parcel bench or bulk material</li>
+<li><a href="draw.html?app=traffic">Traffic</a> · Two-lane road or driveway</li>
+<li><a href="draw.html?app=safety">Safety</a> · Machine cell or loading dock</li></ul>
+<p>Choose a template, draw, then select <b>Export layout</b>. The JSON contains geometry only. The demo uses synthetic points and does not run object detection. Use <b>Draw on point cloud → Load layout</b> in the local reader. Verify the mount and all boundaries before selecting <b>Apply &amp; restart</b>.</p></section>
 <section><h2>Try a known height and tilt</h2>
 <p>Use Ubuntu 24.04 with ROS 2 Jazzy, NumPy and the standard message packages. Unzip the download, open a Bash terminal in the <code>live-ros2</code> folder and make sure domain 71 is unused.</p>
 <pre>source /opt/ros/jazzy/setup.bash
@@ -35,5 +43,5 @@ python3 dashboard.py --topic /demo/points --frame demo</pre>
 <p>Keep the sensor stationary over a known level floor. A table can resemble a floor. Review height and tilt before applying them. Set yaw manually. Moving mode disables floor suggestions.</p>
 <ul><li>Check input and output Hz, processing p95, stale data and recovery.</li><li>Inspect six geometric examples for gate, bay, obstacle, span, lane and proximity checks. They count returns or measure geometry. They do not classify objects. A zero count can mean points fell outside the example height band. Check your mounting height.</li><li>Use a single PointCloud2 publisher with increasing stamps, XYZ in meters or millimeters and a rate of 5 Hz or higher. No TF conversion is applied.</li></ul>
 <p>Tested with live SR18 data and a ROS 2 replay of Velodyne scans. Other hardware needs its own validation. No third-party recording or vendor SDK is included.</p>
-<p>ZIP SHA-256<br><code>f782bbc677a8226d26c179d33d861ae12fd175d0953a248cfec5f6a2db7ab3c4</code></p></section>
+<p>ZIP SHA-256<br><code>bac897d25b767a93685e5018f04216511f51d931d0557eb68361cf12ce9e21ea</code></p></section>
 <footer>Independent hobby project · MIT · Research only · No safety or control use · <a href="../replay/">Have a recording instead?</a></footer></main></body></html>

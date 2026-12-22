@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw LiDAR zones, counting lines and polygon fences | Interactive demo</title>
+<meta name="description" content="Draw detection zones and export a local JSON layout with 12 examples for foot traffic, pallets, robotics, measurement, traffic lanes and security.">
+<style>*{box-sizing:border-box}
+body{margin:0;background:#0b121c;color:#eef6ff;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:32px auto;overflow-wrap:anywhere}
+header,.caption{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(30px,5vw,45px);line-height:1.16;margin:5px 0;letter-spacing:-.04em}
+small,.ok,b{color:#67e6ca}
+small{font-weight:700;letter-spacing:.12em}
+p,footer,pre,label,.caption{color:#b4c7dd;font-size:14px}
+strong,#error{color:#ffbf79}
+details,.plot,article,#metrics>div{border:1px solid #29394d;background:#121e2e;border-radius:14px;padding:16px}
+summary,button{cursor:pointer;font-weight:650}
+form,section,#apps,#metrics{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+.full{grid-column:1/-1}
+input,select,button{padding:10px 12px;font:inherit;background:#0b121c;color:white;border:1px solid #41536a;border-radius:8px}
+input:not([type=checkbox]),select{width:100%;display:block;margin-top:5px}
+button{background:#67e6ca;color:#0b121c;font-weight:600;border:none}
+button:disabled{opacity:.5}
+#stop{background:#263750;color:white}
+#metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+#metrics b{display:block;font-size:clamp(18px,2.2vw,28px)}
+section{grid-template-columns:1fr 1.15fr}
+#apps{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{display:flex;justify-content:center;flex-direction:column}
+article b{margin-bottom:6px}
+.focus{border-color:#67e6ca}
+canvas{width:100%;display:block}
+pre{white-space:pre-wrap}
+footer{margin:24px 0}
+@media(max-width:800px){form,section{grid-template-columns:minmax(0,1fr)}#metrics{grid-template-columns:1fr 1fr}article,#metrics>div{padding:10px}main{margin:16px auto}}
+#sources{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#sources button,#remember,#restore,#defaults{background:#243a52;color:#e8f4ff;max-width:100%;overflow-wrap:anywhere;font-size:14px}
+#bounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+form p{margin:0}
+@media(max-width:640px){#bounds{grid-template-columns:1fr 1fr}}
+.launch,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.launch span{font-size:14px;color:#afc6dd}
+dialog{background:#0d1826;color:#ecf7ff;border:1px solid #41536a;border-radius:18px;width:min(1160px,96vw);padding:20px;max-height:94vh}
+dialog::backdrop{background:#030910df}
+dialog h2{margin:0;letter-spacing:-.03em}
+.workbench{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);gap:20px}
+aside{padding:14px 18px;background:#142333;border-radius:14px;min-width:0}
+aside label{display:block;margin:9px 0}
+.actions button,dialog button{font-size:14px;padding:8px 12px}
+.minor{background:#263750;color:#eaf4ff}
+.actions select{display:inline;width:auto;padding:6px;margin:0}
+#map{background:#08131e;touch-action:none;cursor:crosshair;max-height:67vh;width:min(100%,67vh);margin:auto;border-radius:10px}
+#warning{color:#ffbb77}
+#geometry{padding:8px;background:#0d1826;border-radius:8px}
+dialog .caption{padding-top:6px}
+@media(max-width:790px){.workbench{grid-template-columns:minmax(0,1fr)}dialog{padding:10px}aside{padding:10px}dialog header{flex-wrap:nowrap}.actions{gap:5px}.actions button{padding:8px}}
+[hidden]{display:none!important}
+
+dialog{position:relative;margin:14px auto;max-height:none;max-width:96vw;width:min(1140px,95vw);box-sizing:border-box}
+#map{width:min(100%,74vh);max-height:74vh}dialog header{margin-bottom:12px}
+body{padding-bottom:18px}
+</style></head><body><button hidden id="draw"></button><input hidden id="zone" value="people">
+<dialog id="editor" aria-labelledby="titleDraw">
+<header><div><small>SYNTHETIC POINTS · METRES</small><h2 id="titleDraw">Draw a LiDAR layout</h2></div><button class="minor" id="cancelDraw">Reset demo</button></header>
+<div class="workbench">
+<div class="mapPane">
+<div class="actions"><button class="minor" id="freeze">Freeze view</button><label>Range <select id="range"><option>5</option><option selected>10</option><option>20</option><option>40</option></select></label>
+<button class="minor" id="undo">Undo</button><button class="minor" id="redo">Redo</button></div>
+<canvas width="900" height="900" id="map" aria-label="Draw a region on the top view"></canvas>
+<div class="caption"><span id="coords">+X up · +Y left</span><span id="grid"></span></div>
+</div>
+<aside><label>Application<select id="task"></select></label>
+<label>Scene template<select id="preset"></select></label>
+<p id="instructions"></p>
+<label>Draw<select id="tool"></select></label>
+<p id="tips"></p><div class="actions"><button id="finish">Close polygon</button><button id="reverse">Reverse line</button><button class="minor" id="resetTask">Reset task</button></div>
+<pre id="geometry"></pre>
+<p id="warning" role="alert"></p>
+<div class="actions"><button class="minor" id="exportLayout">Export layout</button><button class="minor" id="openLayout">Load layout</button><input hidden id="layoutFile" type="file" accept=".json,application/json"></div>
+
+<p>Practice on synthetic points. Export a geometry draft, then load it in the local ROS 2 reader to validate and apply. No hardware, uploads or object detection here.</p>
+</aside></div>
+</dialog><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const labels={people:'People',warehouse:'Warehouse',robotics:'Robotics',measurement:'Measurement',traffic:'Traffic',safety:'Safety & security'};
+const hints={
+  region:'Shared input crop. All other regions use points inside it. Default ±40 m.',
+  people:'People: the centre gate is replaced by a custom counting line when drawn, Y sets gate width. Minimum size 0.5 m, within ±7 m.',
+  warehouse:'Warehouse: first bay. The Studio second bay and aisle keep their example locations. Minimum 0.5 m, within ±7 m.',
+  robotics:'Robotics: points for mapping. Keep enough geometry for tracking.',
+  measurement:'Measurement: X span of returns inside the rectangle and height band.',
+  traffic:'Traffic: two lanes split the Y range. Use symmetric X ±10–40 m and a total width of 5.2–10 m.',
+  safety:'Safety: inner danger zone. Studio keeps its outer perimeter. Corners must be within 7 m.'
+};
+const active={"countLine": null, "roadGate": 0, "perimeter": [[-3, -2], [3, -2], [3, 2.9], [-3, 2.9]], "danger": null, "height": 0.85, "roll": 0.0, "pitch": 0.0, "yaw": 0.0, "axes": "FLU", "units": "m", "region": [-40, -40, 40, 40], "z": [-0.15, 2.35], "measurement": [2, -0.4, 3, 0.4], "people": [1, -1.5, 3, 1.5], "warehouse": [-1.35, -3.2, -0.55, -2.45], "robotics": [-40, -40, 40, 40], "traffic": [-16, 3, 16, 10], "safety": [0.6, 1.1, 2.4, 2.7]},latest={profile:active,session:1,defaults:active,templates:[["people", "Office doorway", "Centre the line across the door. Walk in and back once. Expect one entry and one exit.", {"people": [1, -1, 3, 1], "countLine": [2, -1, 2, 1]}], ["people", "Wide lobby", "Cover both edges of the walkway. Check two separate crossings in each direction.", {"people": [0.6, -3, 4, 3], "countLine": [2.4, -3, 2.4, 3]}], ["warehouse", "Pallet bay", "Align the rectangle with one pallet footprint. Compare empty and loaded observations.", {"warehouse": [1.5, -0.6, 2.7, 0.6]}], ["warehouse", "Rack face", "Keep the aisle clear. Confirm that an empty rack does not show as occupied.", {"warehouse": [-1.5, -3.5, -0.5, -2.6]}], ["robotics", "Corridor", "Align +X with travel. Include both walls and check a known obstacle. Choose Moving for odometry.", {"robotics": [-2, -2, 9, 2]}], ["robotics", "Room mapping", "Include corners on both sides. Verify a known wall distance before moving.", {"robotics": [-8, -8, 8, 8]}], ["measurement", "Parcel bench", "Align X with the parcel. Exclude the table with the height band and compare against a ruler.", {"measurement": [0.5, -0.6, 2, 0.6]}], ["measurement", "Bulk material", "Cover the pile footprint. Compare the visible X span at two fill levels. This check does not estimate volume.", {"measurement": [1, -3, 7, 3]}], ["traffic", "Two-lane road", "Align +X with the road. Each lane is 3.5 m wide. Check one pass each way.", {"traffic": [-16, 3, 16, 10], "roadGate": 0}], ["traffic", "Driveway", "Use two 2.8 m lanes and check the offset line against the entrance. Verify slow passes.", {"traffic": [-12, 1, 12, 6.6], "roadGate": 2}], ["safety", "Machine cell", "Mark the perimeter and the inner exclusion area. Test with a simulated crossing only.", {"perimeter": [[-3, -3], [3, -3], [3, 3], [-3, 3]], "safety": [1, -1, 2.5, 1], "danger": [[1, -1], [2.5, -1], [2.5, 1], [1, 1]]}], ["safety", "Loading dock", "Trace the dock edge and keep the access route visible. Check the two boundaries separately.", {"perimeter": [[-2, -4], [4, -4], [4, 4], [-2, 4]], "safety": [1, -3, 3, 3], "danger": [[1, -3], [3, -3], [3, 3], [2, 3], [2, 0], [1, 0]]}]]};
+const dialog=el('editor'), map=el('map'), pen=map.getContext('2d');
+const tools={area:'Rectangle',line:'Counting line',road:'Traffic gate',outer:'Outer fence',inner:'Danger fence'};
+let scene,session,historyBack=[],historyNext=[],drag=null,corners=[],frozen=null,frame=null,library=[],busy=false;
+const task=()=>el('task').value,tool=()=>el('tool').value;
+const rect=([x,y,u,v])=>[[x,y],[u,y],[u,v],[x,v]];
+function peopleLine(v){
+  const [x,y,u,w]=v.people;
+  return v.countLine||[(x+u)/2,y,(x+u)/2,w];
+}
+function stroke(g,path,colour,close,o,s){
+  g.beginPath();
+  path.forEach(([x,y],i)=>i?g.lineTo(o-s*y,o-s*x):g.moveTo(o-s*y,o-s*x));
+  if(close){g.closePath();g.fillStyle=colour+'15';g.fill()}
+  g.strokeStyle=colour;g.lineWidth=3;g.stroke();
+  for(const [x,y] of path){g.fillStyle=colour;g.beginPath();g.arc(o-s*y,o-s*x,4,0,2*Math.PI);g.fill()}
+}
+function drawExtras(g,v,k,o,s){
+  if(k==='people'){
+    const [x,y,u,w]=peopleLine(v),a=Math.atan2(w-y,u-x);
+    stroke(g,[[x,y],[u,w]],'#75acff',false,o,s);
+    const mid=[(x+u)/2,(y+w)/2];
+    const end=[mid[0]-Math.sin(a)*32/s,mid[1]+Math.cos(a)*32/s];
+    stroke(g,[mid,end],'#75acff',false,o,s);
+    const px=o-s*end[1],py=o-s*end[0];
+    g.save();g.translate(px,py);g.rotate(Math.atan2(py-o+s*mid[0],px-o+s*mid[1]));
+    g.fillStyle='#75acff';g.beginPath();g.moveTo(7,0);g.lineTo(-9,-8);g.lineTo(-9,8);g.fill();g.restore();
+    g.fillStyle='#c8dfff';g.font='bold 18px system-ui';g.fillText('IN',o-s*end[1]+6,o-s*end[0]-2);
+  }
+  if(k==='traffic'){
+    const [x,y,u,w]=v.traffic,t=v.roadGate??0;
+    stroke(g,[[t,y],[t,w]],'#75acff',false,o,s);
+  }
+  if(k==='safety'){
+    stroke(g,v.perimeter||latest.defaults.perimeter,'#75acff',true,o,s);
+    stroke(g,v.danger||rect(v.safety),'#ff996c',true,o,s);
+  }
+}
+function paint(){
+  if(!dialog.open)return;
+  const r=Number(el('range').value),s=450/r;
+  pen.clearRect(0,0,900,900);
+  for(let i=0;i<=900;i+=90){
+    pen.strokeStyle=i===450?'#456281':'#22364c';pen.lineWidth=1.5;pen.beginPath();
+    pen.moveTo(i,0);pen.lineTo(i,900);pen.moveTo(0,i);pen.lineTo(900,i);pen.stroke();
+  }
+  pen.fillStyle='#67e6ca';
+  for(const [x,y] of frozen||frame||[])pen.fillRect(448-s*y,448-s*x,5,5);
+  pen.fillStyle='#fff';pen.beginPath();pen.arc(450,450,6,0,Math.PI*2);pen.fill();
+  if(task()!=='safety'||!scene.danger)stroke(pen,rect(scene[task()]),'#ffbf79',true,450,s);
+  drawExtras(pen,scene,task(),450,s);
+  if(corners.length)stroke(pen,corners,'#fff',false,450,s);
+  if(drag)stroke(pen,tool()==='area'?rect([...drag.a,...drag.b]):[drag.a,drag.b],'#ffffff',tool()==='area',450,s);
+  el('grid').textContent=(r/5)+' m grid · ±'+r+' m';
+  const format=a=>a.map(n=>Number(n).toFixed(2)).join(', ');
+  const v=scene[task()];
+  el('geometry').textContent=tool()==='line'?'Gate '+format(peopleLine(scene)):
+    tool()==='road'?'Gate X '+scene.roadGate+' m':
+    ['outer','inner'].includes(tool())?(corners.length?corners.length+' draft corners':(tool()==='outer'?scene.perimeter:scene.danger||rect(v)).length+' active draft corners'):
+    format(v)+' m · '+((v[2]-v[0])*(v[3]-v[1])).toFixed(2)+' m²';
+  el('undo').disabled=!corners.length&&!historyBack.length;
+  el('redo').disabled=!!corners.length||!historyNext.length;
+  el('finish').disabled=corners.length<3;
+
+}
+function refreshEditor(data){
+  frame=data?.stream?.sample?.result.xy;
+  el('draw').disabled=!frame;
+  el('drawingStatus').textContent=frame?'Edit areas, fences and counting lines':'Waiting for a live frame';
+  if(dialog.open){
+    if(data&&data.session!==session)el('warning').textContent='Source changed. Close and reopen the editor.';
+    paint();
+  }
+}
+function edit(change){
+  historyBack.push(structuredClone(scene));if(historyBack.length>60)historyBack.shift();
+  historyNext=[];change();el('warning').textContent='';paint();
+}
+function changeTool(){
+  corners=[];drag=null;
+  el('tips').textContent=tool()==='area'?'Drag between opposite corners. '+hints[task()]:
+    tool()==='line'?'Drag between two endpoints. The IN arrow shows the positive side. Minimum 0.5 m.':
+    tool()==='road'?'Click to place a gate across both lanes. +X travels up. Leave 5 m at each end.':
+    'Blue outer perimeter, orange danger area. Click 3–12 corners inside a 7 m radius, then close the polygon. Edges must not cross.';
+  el('finish').hidden=!['inner','outer'].includes(tool());
+  el('reverse').hidden=tool()!=='line';paint();
+}
+function changeTask(){
+  const k=task();
+  el('preset').replaceChildren(new Option('Custom geometry',''));
+  library.forEach(([app,name],i)=>{if(k===app)el('preset').add(new Option(name,String(i)))});
+  const options=k==='safety'?['inner','outer','area']:k==='people'?['area','line']:k==='traffic'?['area','road']:['area'];
+  el('tool').replaceChildren(...options.map(n=>new Option(tools[n],n)));
+  el('instructions').textContent='Templates replace only the selected task geometry. Check scale and alignment.';
+  el('range').value=k==='traffic'?'20':k==='robotics'||k==='region'?'40':'10';
+  changeTool();
+}
+for(const [k,name] of Object.entries({...labels,region:'All applications · input crop'}))el('task').add(new Option(name,k));
+el('draw').onclick=()=>{
+  if(!frame)return;
+  scene=structuredClone(active);session=latest.session;library=latest.templates;
+  frozen=null;historyBack=[];historyNext=[];el('warning').textContent='';
+  el('freeze').textContent='Freeze view';el('task').value=el('zone').value;
+  dialog.setAttribute("open","");changeTask();
+};
+el('preset').onchange=()=>{
+  if(el('preset').value==='')return;
+  const [,name,guide,patch]=library[Number(el('preset').value)];
+  corners=[];drag=null;edit(()=>Object.assign(scene,structuredClone(patch)));
+  el('instructions').textContent=name+' · '+guide;
+};
+el('task').onchange=changeTask;el('tool').onchange=changeTool;
+el('range').onchange=paint;
+el('freeze').onclick=()=>{
+  frozen=frozen?null:frame;
+  el('freeze').textContent=frozen?'Resume view':'Freeze view';paint();
+};
+el('cancelDraw').onclick=()=>el('draw').click();
+el('resetTask').onclick=()=>{
+  corners=[];drag=null;
+  edit(()=>{for(const k of [task(),...({people:['countLine'],traffic:['roadGate'],safety:['perimeter','danger']}[task()]||[])])scene[k]=structuredClone(latest.defaults[k])});
+  changeTask();
+};
+el('undo').onclick=()=>{
+  if(corners.length)corners.pop();
+  else if(historyBack.length){historyNext.push(scene);scene=historyBack.pop()}
+  el('preset').value='';paint();
+};
+el('redo').onclick=()=>{if(historyNext.length){historyBack.push(scene);scene=historyNext.pop();paint()}};
+el('reverse').onclick=()=>edit(()=>{const [x,y,u,v]=peopleLine(scene);scene.countLine=[u,v,x,y]});
+function point(e){
+  const b=map.getBoundingClientRect(),r=Number(el('range').value);
+  return [(e.clientY-b.top)/b.height,(e.clientX-b.left)/b.width].map(q=>Math.round((1-2*Math.min(1,Math.max(0,q)))*r*100)/100);
+}
+map.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||busy)return;
+  const a=point(e);el('preset').value='';
+  if(['outer','inner'].includes(tool())){if(corners.length<12)corners.push(a);paint();return}
+  if(tool()==='road'){edit(()=>scene.roadGate=a[0]);return}
+  map.setPointerCapture(e.pointerId);drag={a,b:a};paint();
+};
+map.onpointermove=e=>{
+  if(!e.isPrimary)return;
+  const a=point(e);el('coords').textContent='X '+a[0]+' · Y '+a[1]+' m';
+  if(drag){drag.b=a;paint()}
+};
+map.onpointercancel=()=>{drag=null;paint()};
+map.onpointerup=e=>{
+  if(!drag||!e.isPrimary)return;
+  const [x,y]=drag.a,[u,w]=point(e);drag=null;
+  if(tool()==='line'){edit(()=>scene.countLine=[x,y,u,w]);return}
+  const box=[Math.min(x,u),Math.min(y,w),Math.max(x,u),Math.max(y,w)];
+  if(task()==='traffic'){box[2]=Math.max(10,Math.abs(x),Math.abs(u));box[0]=-box[2]}
+  edit(()=>{scene[task()]=box;if(task()==='safety')scene.danger=null});
+};
+el('finish').onclick=()=>{
+  if(corners.length<3)return;
+  edit(()=>{scene[tool()==='outer'?'perimeter':'danger']=corners;corners=[]});
+};
+const geometryKeys=['region',...Object.keys(labels),'danger','perimeter','countLine','roadGate'];
+function downloadLayout(){
+  const geometry=Object.fromEntries(geometryKeys.map(k=>[k,scene[k]]));
+  const payload=JSON.stringify({format:'lidar-layout/1',geometry},null,2);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}));
+  a.download='lidar-layout.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+el('exportLayout').onclick=()=>{
+  if(corners.length){el('warning').textContent='Close the fence before export.';return}
+  downloadLayout();
+};
+el('openLayout').onclick=()=>el('layoutFile').click();
+el('layoutFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>16384)throw Error();
+    const {format,geometry:v}=JSON.parse(await file.text());
+    const num=x=>Number.isFinite(x)&&Math.abs(x)<=40;
+    const vector=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(num);
+    if(format!=='lidar-layout/1'||!v||Object.keys(v).length!==geometryKeys.length)throw Error();
+    for(const k of geometryKeys){
+      const x=v[k];
+      if(k==='roadGate'){if(!num(x))throw Error()}
+      else if(k==='perimeter'||k==='danger'){
+        if(k==='danger'&&x===null)continue;
+        if(!Array.isArray(x)||x.length<3||x.length>12||!x.every(a=>vector(a,2)))throw Error();
+      }else if(!(k==='countLine'&&x===null)&&!vector(x,4))throw Error();
+    }
+    corners=[];drag=null;edit(()=>Object.assign(scene,v));changeTask();
+    el('warning').textContent='Draft loaded. Validate the draft in your local reader.';
+  }catch{el('warning').textContent='Invalid layout. Choose a lidar-layout/1 JSON file.'}
+};
+
+const dots=[];
+function segment(x,y,u,v,n){
+  for(let i=0;i<n;i++)dots.push([x+(u-x)*i/n+.028*Math.sin(13*i),y+(v-y)*i/n+.028*Math.cos(11*i)]);
+}
+function outline(x,y,w,h,n){
+  segment(x,y,x+w,y,n);segment(x+w,y,x+w,y+h,n);segment(x+w,y+h,x,y+h,n);segment(x,y+h,x,y,n);
+}
+outline(-5,-5,13,10,120);
+for(let j=0;j<4;j++)outline(-3+j*2,-4,1.3,1.1,28);
+outline(2,-.3,.82,.6,22);outline(-2.5,2.2,1,1.8,26);
+const requested=new URLSearchParams(location.search).get('app');
+if(Object.hasOwn(labels,requested))el('zone').value=requested;
+function tick(){
+  const t=Date.now()/1000;
+  const points=task()==='traffic'?[]:dots.slice();
+  if(task()==='traffic'){
+    const road=scene.traffic;
+    for(let j=0;j<3;j++)for(let i=-95;i<=95;i++)points.push([i*.2,road[1]+j*(road[3]-road[1])/2]);
+    for(let j=0;j<2;j++)for(let i=0;i<120;i++){
+      const a=Math.PI*2*i/120;
+      points.push([(j===0?1:-1)*(t*3%28-14)+2*Math.cos(a),road[1]+(.25+j*.5)*(road[3]-road[1])+.76*Math.sin(a)]);
+    }
+  }else{
+    for(let j=0;j<2;j++)for(let i=0;i<42;i++){
+      const a=i*Math.PI/21;
+      points.push([2+(j?1:-1)*2.4*Math.cos(.88*t)+.2*Math.cos(a),(j?.5:-.5)+.18*Math.sin(a)]);
+    }
+  }
+  frame=points;paint();
+}
+frame=dots;el('draw').click();tick();el('task').addEventListener('change',tick);el('preset').addEventListener('change',tick);setInterval(tick,90);
+</script></body></html>
