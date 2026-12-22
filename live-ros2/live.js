@@ -43,7 +43,7 @@ function render(data){
   el('status').className=m?'ok':'';
   el('engine').textContent=data?.engine||'POINTCLOUD2';
   el('source').textContent=s?[s.topic,s.frame,data.mode,data.profile.height+' m',data.profile.axes+' · '+data.profile.units,'Session '+data.session,'Segment '+(s.epoch+1)].join('  /  '):'Choose a local ROS 2 topic to begin.';
-  el('notice').textContent=data?.engine==='Studio'?'Check the active mount and task zones before use. A gap resets analysis. The amber box measures X span, not object size.':'Signal checks only. Counts are point returns, not people, vehicles or alarms.';
+  el('notice').textContent=data?.engine==='Studio'?'Check the active mount and task zones before use. A gap resets analysis. The amber box measures X span, not object size.':'Point counts are returns. Scene evidence shows unverified candidates only.';
   if(data&&first){
     first=false;el('setup').open=!s;
     if(s){el('topic').value=s.topic;el('frame').value=s.frame;el('mode').value=data.mode;el('reliable').checked=s.context.qos.startsWith('Reliable')}
@@ -346,6 +346,60 @@ function stableView(frames){
   }
   return keep;
 }
+let savedEvidence=null;
+function currentEvidence(){
+  return frozen?savedEvidence:latest?.stream?.sample?.result?.semantic;
+}
+function showEvidence(){
+  const data=currentEvidence(),plan=data?.plans[task()];
+  const same=latest?.session===session&&latest?.stream?.epoch===editEpoch&&frame;
+  const card=el('evidence');
+  card.textContent=!same?'Waiting for this stream':data?.status||'No supported class. Use a geometric suggestion.';
+  if(same&&data){
+    for(const item of data.items){
+      const row=document.createElement('div');
+      const title=document.createElement('strong');
+      title.textContent=(plan?.source===item.key?'◆ ':'')+item.label+' · '+item.strength;
+      row.append(title,document.createElement('br'),item.basis,item.age>0?' · last observed '+item.age.toFixed(1)+' s ago':'');
+      card.append(row);
+    }
+  }
+  el('useEvidence').disabled=!same||!plan||!!drag||!!corners.length||busy;
+  el('useEvidence').textContent=plan?'Preview '+data.items.find(x=>x.key===plan.source).label.toLowerCase()+' layout':'No supported layout';
+}
+el('useEvidence').onclick=()=>{
+  const data=currentEvidence(),plan=data?.plans[task()];
+  if(!plan||el('useEvidence').disabled)return;
+  if(JSON.stringify(active.region)!==JSON.stringify(scene.region)){
+    el('warning').textContent='Apply the new crop first.';return;
+  }
+  const item=data.items.find(x=>x.key===plan.source);
+  savedEvidence=data;
+  frozen=frozen||frame;hold=hold||snapshots;
+  el('freeze').textContent='Resume view';el('preset').value='';
+  el('nextChoice').hidden=true;
+  const note={people:'Verify the IN arrow and actual crossing.',warehouse:'Check the first bay.',safety:'Illustrative boundaries only. Never use for protection.',measurement:'Check the height band.',robotics:'Verify retained walls.',traffic:'Opposite lane assumed. Check both lanes.'};
+  el('proposal').textContent=item.label+' draft · '+note[task()];
+  const reach=Math.max(...plan.patch[task()].map(Math.abs));
+  el('range').value=String([5,10,20,40].find(r=>r>=reach+.7)||40);
+  edit(()=>Object.assign(scene,structuredClone(plan.patch)));
+};
+function overlayEvidence(scale){
+  const data=currentEvidence();
+  if(!data||!el('overlay').checked||!frame||latest?.session!==session||latest?.stream?.epoch!==editEpoch)return;
+  pen.save();
+  for(const q of data.items){
+    const colour=q.path.length?'#f4cf63':'#ceadff';
+    if(q.outline.length)stroke(pen,q.outline,colour,true,450,scale);
+    if(q.path.length)stroke(pen,q.path,colour,false,450,scale);
+    const [x,y]=(q.outline[0]||q.path[0]);
+    pen.font='bold 18px system-ui';pen.fillStyle=colour;
+    pen.fillText(q.label+' ?',Math.max(4,Math.min(765,456-y*scale)),Math.max(20,Math.min(890,440-x*scale)));
+  }
+  pen.restore();
+}
+el('overlay').onchange=()=>paint();
+
 function mountInfo(){
   const c=latest?.stream?.sample?.result?.calibration;
   el('mountInfo').textContent=!frame?'No current points':c?.height?
@@ -368,7 +422,7 @@ function suggestScene(){
   el('nextChoice').hidden=!patch||!reason.startsWith('Footprint')||reason.includes(' of 1 ·');
   el('proposal').textContent=(frames.length>2?frames.length+' frames · ':'Single preview · ')+reason;
   if(!patch)return;
-  hold=frames;frozen=pts;el('freeze').textContent='Resume view';
+  savedEvidence=currentEvidence();hold=frames;frozen=pts;el('freeze').textContent='Resume view';
   el('preset').value='';
   edit(()=>Object.assign(scene,patch));
   const reach=Math.max(...scene[task()].map(Math.abs));
@@ -378,7 +432,7 @@ function suggestScene(){
 
 function paint(){
   if(dialog.open){
-    mountInfo();
+    mountInfo();showEvidence();
 
     if(latest?.stream?.epoch!==editEpoch)el('warning').textContent='New stream segment. Reopen the editor.';
     el('autoScene').disabled=latest?.stream?.epoch!==editEpoch||!frame||session!==latest?.session||busy||!!drag||!!corners.length||task()==='region';
@@ -395,7 +449,7 @@ function paint(){
   for(const [x,y] of frozen||frame||[])pen.fillRect(448-s*y,448-s*x,5,5);
   pen.fillStyle='#fff';pen.beginPath();pen.arc(450,450,6,0,Math.PI*2);pen.fill();
   if(task()!=='safety'||!scene.danger)stroke(pen,rect(scene[task()]),'#ffbf79',true,450,s);
-  drawExtras(pen,scene,task(),450,s);
+  drawExtras(pen,scene,task(),450,s);overlayEvidence(s);
   if(corners.length)stroke(pen,corners,'#fff',false,450,s);
   if(drag)stroke(pen,tool()==='area'?rect([...drag.a,...drag.b]):[drag.a,drag.b],'#ffffff',tool()==='area',450,s);
   el('grid').textContent=(r/5)+' m grid · ±'+r+' m';
@@ -422,7 +476,8 @@ function refreshEditor(data){
   }
   frame=data?.stream?.sample?.result.xy;
   el('draw').disabled=!frame;
-  el('drawingStatus').textContent=frame?'Suggest from points or draw manually · verify the mount first':'Waiting for a live frame';
+  const info=data?.stream?.sample?.result.semantic;
+  el('drawingStatus').textContent=frame?(info?.items.length?'Candidates · '+info.items.map(i=>i.label+' ('+i.strength+')').join(', '):info?.status||'Draw or suggest a layout'):'Waiting for a live frame';
   if(dialog.open){
     if(data&&data.session!==session)el('warning').textContent='Source changed. Close and reopen the editor.';
     paint();
@@ -475,7 +530,7 @@ el('task').onchange=()=>{
 el('range').onchange=paint;
 el('freeze').onclick=()=>{
   el('nextChoice').hidden=true;
-  frozen=frozen?null:frame;hold=frozen?snapshots:null;
+  savedEvidence=frozen?null:currentEvidence();frozen=frozen?null:frame;hold=frozen?snapshots:null;
   el('freeze').textContent=frozen?'Resume view':'Freeze view';paint();
 };
 el('cancelDraw').onclick=()=>dialog.close();

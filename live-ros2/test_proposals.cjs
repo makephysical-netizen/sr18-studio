@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const js = fs.readFileSync(__dirname+'/live.js','utf8');
 const core = js.slice(js.indexOf('const rect='),js.indexOf('function peopleLine')) +
-             js.slice(js.indexOf('function propose('),js.indexOf('function mountInfo'));
+             js.slice(js.indexOf('function propose('),js.indexOf('let savedEvidence'));
 const {propose,stableView} = Function(core+';return {propose,stableView}')();
 const v={region:[-40,-40,40,40]};
 const tasks=['people','warehouse','robotics','measurement','safety','traffic'];

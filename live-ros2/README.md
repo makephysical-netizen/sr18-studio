@@ -4,6 +4,21 @@ Use this local dashboard when you can see a LiDAR topic but need to check whethe
 
 Tested on Ubuntu 24.04 with ROS 2 Jazzy. The monitor uses Python, NumPy, rclpy, sensor_msgs, diagnostic_msgs and tf2_msgs. Use the system Python that came with ROS. No cloud account, GPU or browser extension is needed. The page listens on loopback only.
 
+## Scene evidence
+
+[Try a crossing](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html?app=people) or [try a vehicle path](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html?app=traffic). Select **Load synthetic evidence** to see precomputed results from 25 synthetic XYZ frames. Select **Preview** to edit the proposed layout. The gold trail shows observed positions. Exporting a layout saves boundaries only.
+
+On your local ROS 2 stream, use a stationary LiDAR. Start with an empty background. Open **Draw on point cloud** and review **Scene evidence**. The diamond marks the source of the current suggestion. Check the scale, orientation and label before applying. If no label fits, try **Suggest from points** for an unlabeled geometric draft or draw manually.
+
+- A doorway candidate needs a gap between upright surfaces. A path crossing the finite opening adds evidence. Verify the IN direction.
+- Parallel surfaces with a relatively clear interior suggest an aisle. Repeated horizontal bands with upright ends suggest a rack. Check the actual bay and dimensions.
+- The first eight frames establish a 3D background. New returns are grouped by proximity and matched across time. Vertical span, footprint and displacement suggest a person or vehicle. Only the most recent qualifying path per class is displayed, for up to six seconds. These are temporary tracks, without identity recognition.
+- A transverse vehicle gate needs at least 4 m of predominantly X travel. The opposite lane is assumed. A nested outline is only an editing aid.
+- Moderate means repeated structural support or at least four consistent motion observations. Stronger means a straighter track with at least eight observations, or an observed opening crossing. Neither tier is a calibrated probability. A missing label means insufficient evidence. Reflective surfaces, beams, occlusion, parallel walls and partial targets can all mislead the rules.
+- Fixed-scene reasoning stops in moving mode. Sensor odometry is separate and unavailable in this standalone reader. Restart after moving the sensor. No map, visitor identity, vehicle ID or trajectory is included in a layout.
+
+Run `python3 -m unittest test_semantics` for the synthetic checks. This is an experimental, rule-based system. No field accuracy claim or safety certification is implied.
+
 ## Suggest from points
 
 [Try the six tasks with synthetic data](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html). Pick an application, click **Suggest from points**, then adjust or undo the draft. Try **Next footprint** to cycle through compact groups. Export a draft without uploading a scan.
@@ -53,7 +68,7 @@ In the extracted folder, run these commands in a Bash terminal with ROS 2 Jazzy 
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-python3 -m unittest test_stream test_site test_drawing
+python3 -m unittest test_stream test_site test_drawing test_semantics
 python3 simulate.py --floor --pause --seconds 120 &
 python3 dashboard.py --topic /demo/points --frame demo
 ```
@@ -96,7 +111,7 @@ The estimate covers height, roll and pitch only, for an approximately upright se
 
 ### What the six checks measure
 
-These are geometric examples for testing the signal. The separate Studio application models, object classifiers and tracking are outside this download. A return means a point. It does not identify a person, a car or an occupied bay.
+These are geometric examples for testing the signal. Scene evidence includes a small geometric track estimator. The separate Studio application models are outside this download. A return means a point. It does not identify a person, a car or an occupied bay.
 
 | Tile | Example metric in sensor coordinates |
 | --- | --- |

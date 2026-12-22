@@ -2,9 +2,9 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
-## [Suggest LiDAR zones, fences and counting lines from point clouds](https://makephysical-netizen.github.io/sr18-studio/live-ros2/)
+## [Find doorway, aisle, rack, person and vehicle candidates in LiDAR point clouds](https://makephysical-netizen.github.io/sr18-studio/live-ros2/)
 
-[Try automatic layouts and 12 templates](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html) · [Download the local reader](https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.4.0/live-ros2.zip) · [Run the no-hardware example](live-ros2/). Discover LiDAR publishers, set the mount, convert axes and units, estimate floor height and edit regions on ROS 2 Jazzy. View six geometric checks in your browser.
+[Try scene evidence, motion trails and 12 templates](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html) · [Download the local reader](https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.5.0/live-ros2.zip) · [Run the no-hardware example](live-ros2/). Discover LiDAR publishers, set the mount, convert axes and units, estimate floor height and edit regions on ROS 2 Jazzy. View six geometric checks in your browser.
 
 ## [Trace a LiDAR drive from PCD files](https://makephysical-netizen.github.io/sr18-studio/vehicle-path/)
 

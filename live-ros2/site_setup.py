@@ -171,6 +171,9 @@ class Setup:
         self.basis = AXES[v["axes"]].astype(np.float32)
         self.last = -1
         self.planes = []
+        from semantics import Scene
+
+        self.scene = Scene(mode, v)
         self.cal = dict(
             status=(
                 "Moving sensor · manual setup"
@@ -206,11 +209,17 @@ class Setup:
         a = a[inside(a, v["region"])]
         if len(a) < 100:
             self.engine = None
+            self.scene.__init__(self.mode, v)
             result = dict(apps={k: "Insufficient returns in region" for k in BOXES[1:]})
         else:
             if self.engine is None:
                 self.engine = self.factory(self.mode, v)
             result = self.engine(a, t)
+            result["semantic"] = self.scene.update(
+                a,
+                t,
+                result.get("trajectory") or result.get("apps", {}).get("trajectory"),
+            )
         result.update(
             calibration=self.cal,
             selected=len(a),

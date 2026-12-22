@@ -19,10 +19,11 @@ code{overflow-wrap:anywhere}h2:first-child{margin-top:0}footer{margin:30px 0}
 </style></head>
 <body><main>
 <nav><a href="../">SR18 Studio</a> &nbsp; / &nbsp; <a href="../start.html#live-ros2">All tasks</a></nav>
-<header><div><small>BROWSER DEMO · ROS 2 JAZZY</small><h1>Let the points suggest a layout</h1>
-<p>Pick a task and click <b>Suggest from points</b>. Review a counting line, zone or fence, then adjust or export it. Try synthetic points here or use your own ROS 2 stream locally.</p>
-<a class="btn" href="draw.html">Try automatic layout</a> <a class="download" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.4.0/live-ros2.zip">Download reader · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/live-ros2">Source &amp; guide</a></div>
+<header><div><small>BROWSER DEMO · ROS 2 JAZZY</small><h1>Where should the counting line go?</h1>
+<p>Choose a task and click <b>Load synthetic evidence</b>. See how a walking path changes the suggested gate. Review the label and supporting observations before you edit.</p>
+<a class="btn" href="draw.html">Explore scene evidence</a> <a class="download" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.5.0/live-ros2.zip">Download reader · ZIP</a> <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/live-ros2">Source &amp; guide</a></div>
 <figure><a href="draw.html?app=people"><img src="demo.png" alt="A synthetic lobby with a directional counting line and an occupancy zone"></a><figcaption>Wide lobby · synthetic points · no installation</figcaption></figure></header>
+<section><h2>What the trail means</h2><p>A gap in a wall can look like a doorway. A path crossing it adds evidence. The gold line connects observations. Aisle and rack candidates use parallel surfaces or repeated levels. Person and vehicle candidates need motion and plausible dimensions.</p><p>Moderate and Stronger describe evidence, not probabilities. A static vehicle may disappear into the background. Verify labels, dimensions and direction. These rules cannot establish a safe perimeter.</p></section>
 <section><h2>Check before applying</h2><p>Review the mount first. Confirm a reliable floor estimate or measure the height yourself. Check the heading. Suggestions use nearby point groups and visible gaps. They cannot determine what an object is. Try <b>Next footprint</b> if another group is more useful. A road draft assumes two 3 m lanes. Verify all boundaries manually.</p></section>
 <section><h2>Choose your application</h2><ul>
 <li><a href="draw.html?app=people">People counting</a> · Office doorway or wide lobby</li>
@@ -31,7 +32,7 @@ code{overflow-wrap:anywhere}h2:first-child{margin-top:0}footer{margin:30px 0}
 <li><a href="draw.html?app=measurement">Measurement</a> · Parcel bench or bulk material</li>
 <li><a href="draw.html?app=traffic">Traffic</a> · Two-lane road or driveway</li>
 <li><a href="draw.html?app=safety">Safety</a> · Machine cell or loading dock</li></ul>
-<p>Choose a template, draw, then select <b>Export layout</b>. The JSON contains geometry only. The demo uses synthetic points and does not run object detection. Use <b>Draw on point cloud → Load layout</b> in the local reader. Verify the mount and all boundaries before selecting <b>Apply &amp; restart</b>.</p></section>
+<p>Choose a template, draw, then select <b>Export layout</b>. The JSON contains geometry only. The demo shows precomputed synthetic examples. The local reader runs the rules on your ROS 2 cloud. Use <b>Draw on point cloud → Load layout</b> in the local reader. Verify the mount and all boundaries before selecting <b>Apply &amp; restart</b>.</p></section>
 <section><h2>Try a known height and tilt</h2>
 <p>Use Ubuntu 24.04 with ROS 2 Jazzy, NumPy and the standard message packages. Unzip the download, open a Bash terminal in the <code>live-ros2</code> folder and make sure domain 71 is unused.</p>
 <pre>source /opt/ros/jazzy/setup.bash
@@ -44,5 +45,5 @@ python3 dashboard.py --topic /demo/points --frame demo</pre>
 <p>Keep the sensor stationary over a known level floor. A table can resemble a floor. Review height and tilt before applying them. Set yaw manually. Moving mode disables floor suggestions.</p>
 <ul><li>Check input and output Hz, processing p95, stale data and recovery.</li><li>Inspect six geometric examples for gate, bay, obstacle, span, lane and proximity checks. They count returns or measure geometry. They do not classify objects. A zero count can mean points fell outside the example height band. Check your mounting height.</li><li>Use a single PointCloud2 publisher with increasing stamps, XYZ in meters or millimeters and a rate of 5 Hz or higher. No TF conversion is applied.</li></ul>
 <p>Tested with live SR18 data and a ROS 2 replay of Velodyne scans. Other hardware needs its own validation. No third-party recording or vendor SDK is included.</p>
-<p>ZIP SHA-256<br><code>38147e8eaadff3ec19d0f7d5f5c8337b825680909e57cd145cf9821c39c33a69</code></p></section>
+<p>ZIP SHA-256<br><code>98483c6d5edac8ba8b877553e6b3cfb192fbff1753998912fc5dcd541ccb7627</code></p></section>
 <footer>Independent hobby project · MIT · Research only · No safety or control use · <a href="../replay/">Have a recording instead?</a></footer></main></body></html>
