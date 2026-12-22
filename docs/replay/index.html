@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiDAR sequence replay · PCD and ROS 2 MCAP workflow | SR18 Studio</title>
+<meta name="description" content="Replay timestamped PCD sequences from SR18 or Velodyne locally. Inspect gaps, zone dwell and six application views. Convert ROS 2 MCAP with Python.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/replay/"><link rel="stylesheet" href="replay.css">
+<nav><a id="home" href="https://makephysical-netizen.github.io/sr18-studio/start.html">SR18 Studio</a><a href="#help">Use my scans</a><a id="kit" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/sequence-v0.1.0/sequence.zip">Offline ZIP + Python ↓</a></nav>
+<header><div><small>APPLICATION LAB　/　SEQUENCE REPLAY</small><h1>Follow a scan over time</h1></div><div><button id="demo">Example</button> <button id="open">Open sequence</button><input type="file" id="files" multiple hidden accept=".pcd,.csv"></div></header>
+<section><label><input type="checkbox" id="confirm"> My files use sensor-local meters, +X forward, +Y left, +Z up</label> <select id="mode" aria-label="Mount"><option value="mobile">Moving or unknown mount</option><option value="fixed">Fixed mount</option></select>
+<label id="local" hidden><input type="checkbox" id="engines"> Run Studio models locally · XYZ sent to this Studio only · default indoor settings, 0.85 m mapper height</label></section>
+<p id="error" role="alert" hidden></p><main>
+<article><div class="top"><b id="source">Synthetic example</b><span id="clock"></span></div>
+<input id="seek" type="range" value="0" min="0" max="39" aria-label="Frame">
+<div class="controls"><button id="play">Play</button><button id="prev">−1</button><button id="next">+1</button><select id="speed" aria-label="Speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>× <label><input type="checkbox" id="loop"> Loop</label><button id="reset">Top view</button></div>
+<canvas id="plot" width="960" height="660" aria-label="Sensor view. Drag to rotate and scroll to zoom."></canvas>
+<p>Drag to rotate · Wheel to zoom · Orange points are inside the test zone. Rendering may slow playback. Measurements use recorded time.</p></article>
+<aside><small>CHOOSE AN APPLICATION</small><div id="apps"></div><strong id="value"></strong><p id="why"></p><p id="detail"></p><p id="model"></p><button id="run">Analyze all frames</button> <button id="save" disabled>Save JSON</button><select id="events" hidden aria-label="Jump to event"></select><p id="summary" aria-live="polite"></p></aside></main>
+<section id="help"><h2>Replay your own recording</h2><ol>
+<li>Select the correct mount and confirm the axes. Open <b>frames.csv and all referenced PCDs together</b>. Use separate runs for different sensors. No account or upload needed on the public page.</li>
+<li>Start the CSV with <code>file,time_s</code>. Example rows are <code>000.pcd,0.000</code> and <code>001.pcd,0.100</code>. Use increasing acquisition seconds on one clock, up to nine decimals. Optional frame_id must stay constant. No quoted names or commas. Keep clocks and original files. No TF lookup or world alignment.</li>
+<li>Use scalar XYZ float32/64 PCD 0.7 ASCII or uncompressed little-endian binary, 2–3,000 frames, ≤500,000 points and 64 MiB each. A missing frame file, invalid stamp or changing frame ID stops import. Gaps over 350 ms reset continuity. Never assign synthetic times to unrelated scans.</li>
+<li>Run all frames for a report. Use the event menu to review each signal transition. The orange zone is X 2–3 m, Y ±0.4 m, Z −1 to 1.5 m. A fixed-mount threshold of 10 returns measures signal transitions and uninterrupted time above threshold. Empty space is unknown. Moving sensors disable entry and dwell. No people or vehicle labels are inferred by these browser checks.</li>
+<li>For ROS 2 PointCloud2 in MCAP, use the offline Python guide. <a href="https://makephysical-netizen.github.io/sr18-studio/scan-check/">Check one PCD first</a>. Keep sensitive filenames out of shared reports. <a href="guide.html">Python instructions</a> · Independent hobby preview. No safety decisions.</li></ol></section>
+<script src="scan-core.js"></script><script src="sequence.js"></script><script src="replay.js"></script></html>

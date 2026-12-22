@@ -2,6 +2,10 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
+## [Replay timestamped LiDAR scans](https://makephysical-netizen.github.io/sr18-studio/replay/)
+
+[Try six local checks](https://makephysical-netizen.github.io/sr18-studio/replay/) · [Open a ROS 2 MCAP or PCD sequence](https://makephysical-netizen.github.io/sr18-studio/replay/guide.html) · [Get the offline ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/sequence-v0.1.0/sequence.zip). Step through a recording, spot gaps and export zone transitions. Start with the built-in example.
+
 ## [Find gaps and measure a region in your own LiDAR PCD](https://makephysical-netizen.github.io/sr18-studio/scan-check/)
 
 [Open Scan Check](https://makephysical-netizen.github.io/sr18-studio/scan-check/) · [Watch 24 seconds](https://makephysical-netizen.github.io/sr18-studio/scan-check/scan.mp4) · [Download offline HTML + Python](https://github.com/makephysical-netizen/sr18-studio/releases/download/scan-check-v0.1.0/scan-check.zip). Try a real Velodyne VLP-16 example or open an SR18 scan. Files stay on your device. Export a report and replay the measurement.
