@@ -2,6 +2,10 @@
 
 I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
 
+## [Trace a LiDAR drive from PCD files](https://makephysical-netizen.github.io/sr18-studio/vehicle-path/)
+
+[Try a synthetic loop](https://makephysical-netizen.github.io/sr18-studio/vehicle-path/) · [Download the Python kit](https://github.com/makephysical-netizen/sr18-studio/releases/download/vehicle-path-v0.1.0/vehicle-path.zip) · [Check the format and limits](vehicle-path/). Compare raw and corrected relative paths, then export CSV, SVG and a planar PLY overlay.
+
 ## [Replay timestamped LiDAR scans](https://makephysical-netizen.github.io/sr18-studio/replay/)
 
 [Try six local checks](https://makephysical-netizen.github.io/sr18-studio/replay/) · [Open a ROS 2 MCAP or PCD sequence](https://makephysical-netizen.github.io/sr18-studio/replay/guide.html) · [Get the offline ZIP](https://github.com/makephysical-netizen/sr18-studio/releases/download/sequence-v0.1.0/sequence.zip). Step through a recording, spot gaps and export zone transitions. Start with the built-in example.

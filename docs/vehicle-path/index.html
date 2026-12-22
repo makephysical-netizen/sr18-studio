@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiDAR loop closure from PCD files | Vehicle Path · SR18 Studio</title>
+<meta name="description" content="Trace a level drive from LiDAR PCD scans with Python. Try a synthetic loop and export relative XY, yaw, an SVG map and a flat PLY overlay.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/vehicle-path/">
+<style>*{box-sizing:border-box}body{max-width:1080px;margin:4vh auto;padding:0 5%;color:#122f3b;font:17px/1.55 system-ui}section{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}h1{font-size:clamp(32px,4vw,55px);line-height:1.05;letter-spacing:-.04em}a{color:#026454}b,small{color:#056859}figure{margin:0}canvas,input{width:100%;accent-color:#007163}canvas,pre,.btn{border-radius:12px}.btn{display:inline-block;color:white;background:#006257;text-decoration:none;padding:11px 16px;font-weight:600}pre{background:#092333;color:#b6f8eb;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #bbc;margin:32px 0;padding:18px 0;font-size:14px}@media(max-width:740px){section{grid-template-columns:1fr}section>*{min-width:0}}</style>
+<a href="../start.html">← SR18 Studio</a><section><div><h1>Did the vehicle come back?</h1>
+<p>Trace a drive from LiDAR scans. When two matches confirm a return near the start, compare the original and corrected tracks in a CSV.</p>
+<a class="btn" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/vehicle-path-v0.1.0/vehicle-path.zip">Download Python kit ↓</a>
+<p>0.1.0 preview · MIT · Runs locally with NumPy.</p></div>
+<figure><canvas id="route" width="620" height="510" aria-label="Synthetic circular drive"></canvas>
+<label for="frame">Explore the synthetic drive</label><input type="range" id="frame" min="1" max="121" value="121">
+<output id="caption" for="frame"></output></figure></section>
+<h2>Run the same loop without a sensor</h2><p>Extract the ZIP. In a Python 3.10–3.12 virtual environment, open the folder and run</p>
+<pre>python -m pip install "numpy&gt;=1.24,&lt;3"
+python pathmap.py --demo --out example</pre>
+<p>Open <b>example/map.svg</b>. Expect a 50 m loop. The CSV includes both tracks. The PLY projects sampled returns onto a flat plane.</p>
+<h2>Use a recording</h2><p>Choose level, overlapping scans with stable landmarks. Use sensor-local meters, X forward, Y left and Z up. Put binary PCD files and a frames.csv with file,time_s,frame_id in a folder named scans.</p>
+<pre>python pathmap.py --level-xyz-meters scans --out drive</pre>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/vehicle-path">Read input rules, tests and KITTI results</a> · <a href="../replay/guide.html">Convert ROS 2 MCAP</a></p>
+<p>Look for drift along the entire route. Repeated structures can create false matches. One loop correction per run. This preview does not estimate safe routes, global coordinates or 3D terrain.</p>
+<footer>Independent hobby project by makephysical-netizen · No recording leaves your computer when you use the Python kit.</footer>
+<script>
+const path=[[0.0, 0.0], [0.418, 0.011], [0.836, 0.044], [1.251, 0.098], [1.663, 0.175], [2.07, 0.273], [2.472, 0.392], [2.866, 0.532], [3.253, 0.692], [3.631, 0.872], [3.999, 1.072], [4.356, 1.291], [4.701, 1.529], [5.034, 1.784], [5.352, 2.056], [5.656, 2.344], [5.945, 2.648], [6.217, 2.967], [6.472, 3.3], [6.708, 3.645], [6.927, 4.002], [7.127, 4.371], [7.307, 4.748], [7.467, 5.135], [7.607, 5.531], [7.726, 5.932], [7.824, 6.339], [7.9, 6.751], [7.955, 7.167], [7.987, 7.584], [7.998, 8.003], [7.987, 8.422], [7.954, 8.839], [7.899, 9.255], [7.822, 9.666], [7.725, 10.074], [7.606, 10.475], [7.466, 10.87], [7.306, 11.257], [7.125, 11.635], [6.926, 12.003], [6.707, 12.36], [6.469, 12.705], [6.214, 13.038], [5.942, 13.356], [5.654, 13.66], [5.35, 13.948], [5.032, 14.22], [4.699, 14.475], [4.354, 14.712], [3.997, 14.931], [3.629, 15.131], [3.25, 15.311], [2.863, 15.471], [2.469, 15.611], [2.067, 15.729], [1.66, 15.827], [1.248, 15.903], [0.833, 15.958], [0.416, 15.99], [-0.002, 16.001], [-0.421, 15.99], [-0.838, 15.957], [-1.254, 15.903], [-1.665, 15.826], [-2.073, 15.728], [-2.474, 15.609], [-2.869, 15.469], [-3.256, 15.309], [-3.634, 15.128], [-4.002, 14.928], [-4.359, 14.709], [-4.704, 14.472], [-5.036, 14.217], [-5.354, 13.945], [-5.657, 13.657], [-5.946, 13.353], [-6.218, 13.034], [-6.473, 12.702], [-6.711, 12.357], [-6.929, 12.0], [-7.129, 11.632], [-7.309, 11.253], [-7.47, 10.866], [-7.61, 10.472], [-7.728, 10.07], [-7.826, 9.663], [-7.902, 9.251], [-7.957, 8.836], [-7.99, 8.419], [-8.001, 8.0], [-7.99, 7.582], [-7.957, 7.164], [-7.902, 6.749], [-7.826, 6.337], [-7.728, 5.929], [-7.609, 5.528], [-7.469, 5.133], [-7.308, 4.746], [-7.128, 4.368], [-6.928, 3.999], [-6.709, 3.642], [-6.472, 3.297], [-6.217, 2.965], [-5.945, 2.646], [-5.657, 2.343], [-5.353, 2.054], [-5.034, 1.783], [-4.702, 1.528], [-4.357, 1.291], [-4.0, 1.072], [-3.631, 0.872], [-3.253, 0.692], [-2.866, 0.532], [-2.471, 0.392], [-2.07, 0.273], [-1.663, 0.175], [-1.251, 0.099], [-0.836, 0.044], [-0.418, 0.012], [0.0, 0.001]],slider=document.getElementById("frame"),ctx=document.getElementById("route").getContext("2d");
+function draw(){
+const n=Number(slider.value);ctx.fillStyle="#092333";ctx.fillRect(0,0,620,510);
+ctx.lineWidth=1;ctx.strokeStyle="#224051";ctx.beginPath();
+for(let i=0;i<620;i+=48){ctx.moveTo(i,0);ctx.lineTo(i,510);ctx.moveTo(0,i);ctx.lineTo(620,i)}ctx.stroke();
+ctx.lineWidth=5;ctx.strokeStyle="#5ee4c1";ctx.beginPath();
+const xy=([x,y])=>[310+x*24,450-y*24];
+for(const p of path.slice(0,n))ctx.lineTo(...xy(p));ctx.stroke();
+ctx.fillStyle="white";ctx.font="20px system-ui";ctx.fillText("START",277,490);ctx.fillText("SYNTHETIC  /  XY",22,35);
+ctx.fillStyle="#ffc05e";ctx.beginPath();ctx.arc(...xy(path[n-1]),10,0,Math.PI*2);ctx.fill();
+document.getElementById("caption").textContent="Frame "+n+" / 121 · "+(n>=101?"Revisit confirmed at frame 101":"No confirmed revisit yet");
+}slider.oninput=draw;draw();
+</script></html>

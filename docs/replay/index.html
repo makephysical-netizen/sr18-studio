@@ -2,7 +2,7 @@
 <title>LiDAR sequence replay · PCD and ROS 2 MCAP workflow | SR18 Studio</title>
 <meta name="description" content="Replay timestamped PCD sequences from SR18 or Velodyne locally. Inspect gaps, zone dwell and six application views. Convert ROS 2 MCAP with Python.">
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/replay/"><link rel="stylesheet" href="replay.css">
-<nav><a id="home" href="https://makephysical-netizen.github.io/sr18-studio/start.html">SR18 Studio</a><a href="#help">Use my scans</a><a id="kit" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/sequence-v0.1.0/sequence.zip">Offline ZIP + Python ↓</a></nav>
+<nav><a id="home" href="https://makephysical-netizen.github.io/sr18-studio/start.html">SR18 Studio</a><a href="../vehicle-path/">Vehicle path</a><a href="#help">Use my scans</a><a id="kit" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/sequence-v0.1.0/sequence.zip">Offline ZIP + Python ↓</a></nav>
 <header><div><small>APPLICATION LAB　/　SEQUENCE REPLAY</small><h1>Follow a scan over time</h1></div><div><button id="demo">Example</button> <button id="open">Open sequence</button><input type="file" id="files" multiple hidden accept=".pcd,.csv"></div></header>
 <section><label><input type="checkbox" id="confirm"> My files use sensor-local meters, +X forward, +Y left, +Z up</label> <select id="mode" aria-label="Mount"><option value="mobile">Moving or unknown mount</option><option value="fixed">Fixed mount</option></select>
 <label id="local" hidden><input type="checkbox" id="engines"> Run Studio models locally · XYZ sent to this Studio only · default indoor settings, 0.85 m mapper height</label></section>
