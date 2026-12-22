@@ -31,6 +31,11 @@ def main():
         action="store_true",
         help="Pause for two seconds after each ten seconds of data",
     )
+    p.add_argument(
+        "--floor",
+        action="store_true",
+        help="Add a floor at 1.2 m and tilt the demo by 6 degrees",
+    )
     args = p.parse_args()
     if (
         os.environ.get("ROS_DOMAIN_ID") != "71"
@@ -53,6 +58,14 @@ def main():
             break
         if not args.pause or t % 12 < 10:
             a = box(t)
+            if args.floor:
+                from site_setup import rotation
+
+                x, y = np.meshgrid(
+                    np.linspace(-2.3, 2.3, 50), np.linspace(-2.8, 2.8, 60)
+                )
+                floor = np.column_stack([x.ravel(), y.ravel(), np.full(x.size, -1.2)])
+                a = (np.vstack([a, floor]) @ rotation(6, 0, 0)).astype("<f4")
             m = PointCloud2(
                 height=1, width=len(a), point_step=12, row_step=a.nbytes, is_dense=True
             )

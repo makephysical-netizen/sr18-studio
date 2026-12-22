@@ -20,7 +20,7 @@ def check_topic(topic):
     return topic
 
 
-def decode(m):
+def decode(m, scale=1.0):
     w, h, stride, row = m.width, m.height, m.point_step, m.row_step
     if w == 0 or h == 0:
         raise ValueError("Empty cloud")
@@ -55,6 +55,8 @@ def decode(m):
             ).ravel()
         )
     points = np.column_stack(cols)
+    if scale != 1.0:
+        points = points * scale
     good = (
         np.isfinite(points).all(axis=1)
         & (np.abs(points) < 10000).all(axis=1)
@@ -185,7 +187,7 @@ class Stream:
             return
         epoch, ns, arrival, m = job
         try:
-            a = decode(m)
+            a = decode(m, getattr(self, "scale", 1.0))
             if self.worker_epoch != epoch or ns - self.processed_ns > 350000000:
                 self.processor = self.make()
                 self.origin = ns

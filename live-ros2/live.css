@@ -27,3 +27,8 @@ canvas{width:100%;display:block}
 pre{white-space:pre-wrap}
 footer{margin:24px 0}
 @media(max-width:800px){form,section{grid-template-columns:minmax(0,1fr)}#metrics{grid-template-columns:1fr 1fr}article,#metrics>div{padding:10px}main{margin:16px auto}}
+#sources{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#sources button,#remember,#restore,#defaults{background:#243a52;color:#e8f4ff;max-width:100%;overflow-wrap:anywhere;font-size:14px}
+#bounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+form p{margin:0}
+@media(max-width:640px){#bounds{grid-template-columns:1fr 1fr}}

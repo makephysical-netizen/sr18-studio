@@ -5,15 +5,32 @@
 <body><main>
 <header><div><small id="engine">POINTCLOUD2</small><h1>Live ROS 2</h1></div><strong id="status" role="status">Connecting…</strong></header>
 <p id="source">Waiting for the local reader</p>
-<details id="setup"><summary>Choose a source</summary>
+<details id="setup"><summary>Choose a source · Mount &amp; zones</summary>
+<div id="sources"></div>
+<p>Discovered ROS 2 publishers on this domain. A topic may be replayed or derived. Check the driver and mount before starting.</p>
 <form id="form">
 <label>Topic<input id="topic" required list="topics" placeholder="/demo/points" maxlength="200"></label><datalist id="topics"></datalist>
 <label>Expected frame ID<input id="frame" required placeholder="demo" maxlength="128"></label>
 <label>Mount<select id="mode"><option value="fixed">Fixed</option><option value="vehicle">Moving</option></select></label>
-<label class="full"><input id="reliable" type="checkbox"> Request reliable delivery for a reliable publisher (e.g. recorded data). Leave off for sensor streams.</label>
-<label class="full"><input type="checkbox" id="axes" required> I verified meters, X forward, Y left, Z up and the mount. No TF conversion.</label>
+<label class="full"><input id="reliable" type="checkbox"> Request reliable delivery for a reliable publisher (e.g. recorded data). Match the offered QoS.</label>
+<label>Input axes<select id="basis"><option>FLU</option><option>FRD</option><option>RDF</option><option>RFU</option></select></label>
+<label>Input units<select id="units"><option>m</option><option>mm</option></select></label>
+<label>Mount height (m)<input id="height" type="number" min=".3" max="3" step="any" required></label>
+<label>Roll (°)<input id="roll" type="number" min="-180" max="180" step="any" required></label>
+<label>Pitch (°)<input id="pitch" type="number" min="-180" max="180" step="any" required></label>
+<label>Yaw (°)<input id="yaw" type="number" min="-180" max="180" step="any" required></label>
+<p class="full">Letters describe positive X, Y and Z in order. F forward, L left, U up, R right, D down. Convert to FLU, then rotate about X, Y and Z in order. Height refers to the sensor origin above the floor. No TF applied.</p>
+<div class="full"><strong id="cal"></strong> <button type="button" id="suggest" disabled>Use estimate</button>
+<p>Check the floor against a known reference. Flat platforms can look like floors. The estimate only fills this form. Set yaw manually.</p></div>
+<label class="full">Edit region<select id="zone"></select></label><div id="bounds" class="full"></div>
+<p class="full" id="hint"></p>
+<label>Band minimum above floor (m)<input id="lo" type="number" step="any" required></label>
+<label>Band maximum above floor (m)<input id="hi" type="number" step="any" required></label>
+<p class="full">The band applies to measurement and standalone checks. The other Studio models have their own filters. The amber preview uses the active coordinate system. Restart to apply mount changes.</p>
+<div class="full"><button type="button" id="remember">Save setup locally</button> <button type="button" id="restore">Load setup</button> <button type="button" id="defaults">Defaults</button></div>
+<label class="full"><input type="checkbox" id="axes" required> I verified the axes, units and mount for this source.</label>
 <div class="full"><button>Start / restart</button> <button type="button" id="stop">Stop reader</button></div>
-</form><p>One shared reader. A restart clears analysis history for all tabs. Use a single publisher with increasing timestamps at 5 Hz or faster. For fixed scenes, start with an empty background. Verify zones and sensor height before interpreting results. The amber measurement box is X 2–3 m, Y ±0.4 m, Z −1 to 1.5 m.</p>
+</form><p>One shared reader. A restart clears analysis history for all tabs. Use a single publisher with increasing timestamps at 5 Hz or faster. For fixed scenes, start with an empty background. Verify zones and sensor height before interpreting results. Saved setups stay in this browser and are keyed by topic and frame.</p>
 <p id="error" role="alert"></p></details>
 <div id="metrics"></div>
 <section><div class="plot"><canvas width="800" height="800" aria-label="Top view of sampled returns"></canvas>

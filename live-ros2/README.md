@@ -1,4 +1,4 @@
-# Inspect a live ROS 2 point cloud
+# Set up a LiDAR and inspect ROS 2 point clouds
 
 Use this local dashboard when you can see a LiDAR topic but need to check whether its points, frame, timing and recovery make sense. It reads **sensor_msgs/msg/PointCloud2** from an existing ROS 2 driver. No vendor SDK is bundled. This is my independent hobby project.
 
@@ -11,12 +11,12 @@ In the extracted folder, run these commands in a Bash terminal with ROS 2 Jazzy 
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-python3 -m unittest test_stream
-python3 simulate.py --pause --seconds 120 &
+python3 -m unittest test_stream test_site
+python3 simulate.py --floor --pause --seconds 120 &
 python3 dashboard.py --topic /demo/points --frame demo
 ```
 
-Open [the local reader](http://127.0.0.1:17620/). Expect **4,800** synthetic returns at about 5 Hz. A box wall moves. Every ten seconds the example pauses for two seconds. The plot should clear, then reappear in a new segment. The generator exits automatically. Ctrl+C stops the reader. Only the example generator publishes a test cloud. Use a separate shell for your regular driver.
+Open [the local reader](http://127.0.0.1:17620/). Expect **7,800** synthetic returns at about 5 Hz. A box wall moves. Open **Choose a source · Mount & zones**. After several scans you should see a candidate near 1.20 m with a +6° roll and 0° pitch. Click **Use estimate**, confirm the axes and click **Start / restart**. Without `--floor`, the 4,800-point box has no reference floor. Every ten seconds the example pauses for two seconds. The plot should clear, then reappear in a new segment. The generator exits automatically. Ctrl+C stops the reader. Only the example generator publishes a test cloud. Use a separate shell for your regular driver.
 
 ## Connect your own sensor
 
@@ -28,11 +28,21 @@ Open [the local reader](http://127.0.0.1:17620/). Expect **4,800** synthetic ret
    ros2 topic echo /sr18/points --field header --once --qos-reliability best_effort
    python3 dashboard.py
    ```
-2. Open the local reader and select **Choose a source**. Type your own topic and exact frame ID. The topic list includes available PointCloud2 names. For example, an SR18 setup may use `/sr18/points` and `sr18`. Velodyne, Ouster and other ROS drivers use their own topic names and frames. Check both before connecting.
-3. Confirm meters and sensor-local X forward, Y left, Z up. Arrange any needed TF transform upstream. Choose **Moving** on a vehicle. Choose **Fixed** only for a stationary mount. Click **Start / restart**.
+2. Open the local reader and select **Choose a source**. Click a discovered source to fill in the topic, frame ID and offered reliability, or type your own. The reader briefly subscribes to up to four additional PointCloud2 topics at a time to inspect headers. Source observations can be cached for up to 20 seconds. Discovery continues while analysis is stopped. Exit the program to stop all subscriptions. A publisher may be a recorder or another processor. A topic name cannot verify hardware identity. The topic list includes available PointCloud2 names. For example, an SR18 setup may use `/sr18/points` and `sr18`. Velodyne, Ouster and other ROS drivers use their own topic names and frames. Check both before connecting.
+3. Select the source units and axis order. Enter your mount angles and sensor height. Verify the result in the local plot. Choose **Moving** on a vehicle. Choose **Fixed** only for a stationary mount. Click **Start / restart**.
 4. Check the plot, input/output Hz, processed count, segment number and stream health. **Save current JSON** includes a sampled XY preview and local topic names. Review it before sharing. This is a diagnostic snapshot, not a recording.
 
 For a terminal-only check, run `python3 cloud_stream.py --topic /sr18/points --frame sr18 --seconds 60`. The terminal emits JSON lines with status and discontinuities. The browser additionally checks the ROS graph, SR18 driver diagnostics when available and direct parent TF receipts. No TF is applied. No device commands are sent.
+
+### Geometry and calibration
+
+The pipeline converts metres or millimetres to metres, remaps the positive input X/Y/Z directions, then rotates about fixed X, Y and Z in order (roll, pitch, yaw in degrees, right-hand rule). FLU means forward/left/up, FRD forward/right/down, RDF right/down/forward and RFU right/forward/up. Coordinates remain relative to the sensor. Floor height for the zone filter is rotated Z plus the sensor height (0.30–3 m). This does not perform global registration, deskewing, sensor fusion or TF lookup. Configure those upstream.
+
+On a stationary mount with a clear, level, sufficiently wide floor, the reader fits planes in the remapped input before manual rotation or cropping. It uses spatial sampling, outlier rejection and a least-squares refinement. A suggestion requires at least four agreeing fits among the last five attempts, including the latest attempt. Height spread must be below 45 mm and roll and pitch spreads below 0.8°. The displayed support is the share of sampled spatial cells consistent with the plane. Residual is the fit error, not proof of installation accuracy.
+
+The estimate covers height, roll and pitch only, for an approximately upright sensor within about 20° after axis remapping. A platform, sloped surface or moving scene can give a misleading plane. Check a known height before accepting. A floor cannot determine yaw. Set heading from a known reference. Moving mode disables suggestions. If the estimate is unavailable, use measured values. No result changes the hardware.
+
+**Edit region** uses min X, min Y, max X, max Y in metres. The shared crop is applied first. Select each tile’s own region from the menu. The top view clips to ±10 m. While editing, its amber rectangle previews the draft in the current frame. **Save setup locally** stores the draft in this browser for the topic, frame and mount. **Load setup** restores it. Use **Start / restart** to validate and activate settings. Changing a source starts a new analysis segment. Review the geometry again when replacing a device.
 
 ### QoS and timestamps
 
@@ -48,14 +58,14 @@ These are geometric examples for testing the signal. The separate Studio applica
 
 | Tile | Example metric in sensor coordinates |
 | --- | --- |
-| People | Returns in a gate at 1 ≤ X < 2 m and absolute Y ≤ 0.4 m |
-| Warehouse | Returns inside the amber bay at 2 ≤ X ≤ 3 m and absolute Y ≤ 0.4 m |
+| People | Gate region, X 1–3 m and absolute Y ≤ 1.5 m |
+| Warehouse | First bay, X −1.35 to −0.55 m and Y −3.2 to −2.45 m |
 | Robotics | Occupied 20 cm XY cells within 10 m, excluding the central 5 cm |
-| Measurement | X span in the bay if at least 10 points land there |
-| Traffic | Returns within absolute X ≤ 1 m and 2 ≤ Y ≤ 6 m |
-| Safety | Nearest horizontal return outside the central 5 cm |
+| Measurement | X span if at least 10 returns land in X 2–3 m and absolute Y ≤ 0.4 m |
+| Traffic | Returns within absolute X ≤ 16 m and 3 ≤ Y ≤ 10 m |
+| Safety | Nearest horizontal return in X 0.6–2.4 m and Y 1.1–2.7 m, excluding the central 5 cm |
 
-All example checks use −1 ≤ Z ≤ 1.5 m. A zero count does not establish that a space is clear. In the last frame of one vehicle recording, 28,486 returns were within 10 m horizontally and none were inside this height band. Check your mounting height and adjust the example geometry in `Checks` before interpreting a zero. Moving mode disables the four fixed-scene examples. The plot samples up to 700 points and clips to ±10 m. Use the numbers for diagnostics only. Never use these checks to control a vehicle or protect people.
+Default height band is −0.15 to 2.35 m above the floor (sensor-relative Z −1 to 1.5 m at the example mount of 0.85 m). A zero count does not establish that a space is clear. In the last frame of one vehicle recording, 28,486 returns were within 10 m horizontally and none were inside this height band. Check your mounting height and adjust the geometry under **Edit region** before interpreting a zero. Moving mode disables the four fixed-scene examples. The plot samples up to 700 points and clips to ±10 m. Use the numbers for diagnostics only. Never use these checks to control a vehicle or protect people.
 
 ### Format and troubleshooting
 

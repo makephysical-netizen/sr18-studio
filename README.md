@@ -4,7 +4,7 @@ I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work w
 
 ## [Inspect live ROS 2 PointCloud2 data](https://makephysical-netizen.github.io/sr18-studio/live-ros2/)
 
-[Download the local reader](https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.1.0/live-ros2.zip) · [Run the no-hardware example](live-ros2/). Check LiDAR frame IDs, timing, QoS and automatic recovery on ROS 2 Jazzy. View six geometric checks in your browser.
+[Download the local reader](https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.2.0/live-ros2.zip) · [Run the no-hardware example](live-ros2/). Discover LiDAR publishers, set the mount, convert axes and units, estimate floor height and edit regions on ROS 2 Jazzy. View six geometric checks in your browser.
 
 ## [Trace a LiDAR drive from PCD files](https://makephysical-netizen.github.io/sr18-studio/vehicle-path/)
 

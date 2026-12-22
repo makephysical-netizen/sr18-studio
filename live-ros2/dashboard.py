@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 import numpy as np
 
 from cloud_stream import Stream, subscribe
+from site_setup import DEFAULT, Setup, inside, validate
 
 ASSETS = {"/": "index.html", "/live.js": "live.js", "/live.css": "live.css"}
 TYPE = "sensor_msgs/msg/PointCloud2"
@@ -21,18 +22,24 @@ TYPE = "sensor_msgs/msg/PointCloud2"
 class Checks:
     """Small, descriptive examples. A return is not an object detection."""
 
-    def __init__(self, mode):
+    def __init__(self, mode, profile=DEFAULT):
+        self.profile = profile
         self.mode = mode
 
     def __call__(self, xyz, t):
         x, y, z = xyz.T
-        usable = (z >= -1) & (z <= 1.5)
-        bay = (x >= 2) & (x <= 3) & (abs(y) <= 0.4) & usable
-        gate = (x >= 1) & (x < 2) & (abs(y) <= 0.4) & usable
-        lane = (abs(x) <= 1) & (y >= 2) & (y <= 6) & usable
+        v = self.profile
+        lo, hi = v["z"]
+        usable = (z + v["height"] >= lo) & (z + v["height"] <= hi)
+        bay = inside(xyz, v["measurement"]) & usable
+        gate = inside(xyz, v["people"]) & usable
+        lane = inside(xyz, v["traffic"]) & usable
+        rack = inside(xyz, v["warehouse"]) & usable
         d = np.hypot(x, y)
-        roi = usable & (d > 0.05)
-        cells = np.floor(xyz[roi & (d < 10), :2] * 5).astype(np.int32)
+        roi = usable & inside(xyz, v["safety"]) & (d > 0.05)
+        cells = np.floor(
+            xyz[usable & inside(xyz, v["robotics"]) & (d > 0.05) & (d < 10), :2] * 5
+        ).astype(np.int32)
         count = len(np.unique(cells[:, 0] * 128 + cells[:, 1]))
         n = int(bay.sum())
         apps = dict(
@@ -44,7 +51,7 @@ class Checks:
                 if roi.any()
                 else "No usable return"
             ),
-            warehouse=f"{n} bay returns",
+            warehouse=f"{rack.sum()} bay returns",
             people=f"{gate.sum()} gate returns",
             traffic=f"{lane.sum()} lane returns",
         )
@@ -60,6 +67,11 @@ class Manager:
     def __init__(self, node, engine):
         self.node = node
         self.engine = engine
+        self.profile = DEFAULT
+        self.sources = []
+        self.probes = {}
+        self.observed = {}
+        self.probe_after = {}
         self.lock = threading.RLock()
         self.queue = queue.Queue(maxsize=4)
         self.topics = []
@@ -167,9 +179,14 @@ class Manager:
             if not isinstance(q, dict) or q.get("mode") not in ("fixed", "vehicle"):
                 raise ValueError("Choose a mount")
             if q.get("axes") is not True:
-                raise ValueError("Confirm meters and sensor-local XYZ axes")
+                raise ValueError("Confirm the input units, axes and mount")
             mode = q["mode"]
-            s = Stream(q.get("topic"), q.get("frame"), lambda: self.engine(mode))
+            v = validate(q.get("profile", {}))
+            factory = lambda: Setup(mode, v, self.engine)
+            s = Stream(q.get("topic"), q.get("frame"), factory)
+            s.scale = 0.001 if v["units"] == "mm" else 1.0
+            factory()  # Validate native zones before touching the active source.
+
             if not isinstance(q.get("reliable", False), bool):
                 raise ValueError("Invalid QoS")
             s.reliable = q.get("reliable", False)
@@ -180,6 +197,7 @@ class Manager:
             self.serial += 1
             if q is not None:
                 self.sub = subscribe(self.node, s)
+                self.profile = v
                 self.active = s
                 self.mode = mode
                 self.thread = threading.Thread(target=s.work, daemon=True)
@@ -218,12 +236,89 @@ class Manager:
             finally:
                 task["done"].set()
 
+    def discover(self):
+        from rclpy.qos import QoSProfile, ReliabilityPolicy
+        from sensor_msgs.msg import PointCloud2
+
+        now = time.monotonic()
+        found = []
+        for name in self.topics:
+            endpoints = self.node.get_publishers_info_by_topic(name)
+            if not endpoints:
+                continue
+            entry = dict(
+                topic=name,
+                count=len(endpoints),
+                derived=any(
+                    k in name.lower()
+                    for k in ("obstacle", "replay", "/map", "filtered")
+                ),
+            )
+            found.append(entry)
+            if len(endpoints) != 1 or endpoints[0].topic_type != TYPE:
+                continue
+            e = endpoints[0]
+            key = (name, bytes(e.endpoint_gid))
+            entry.update(
+                node=e.node_name,
+                reliable=e.qos_profile.reliability == ReliabilityPolicy.RELIABLE,
+            )
+            seen = self.observed.get(key)
+            if seen and now - seen[0] < 20:
+                entry.update(frame=seen[1], fields=seen[2], age=round(now - seen[0], 1))
+            active = self.active and self.active.topic == name
+            if active:
+                snap = self.active.snapshot()
+                if snap["sample"]:
+                    entry.update(
+                        frame=self.active.frame,
+                        fields=snap["sample"]["fields"],
+                        age=snap["age_ms"] / 1000,
+                    )
+            if (
+                not entry.get("frame")
+                and now >= self.probe_after.get(key, 0)
+                and key not in self.probes
+                and len(self.probes) < 4
+            ):
+
+                def observe(m, k=key):
+                    self.observed[k] = (
+                        time.monotonic(),
+                        m.header.frame_id[:128],
+                        [f.name[:40] for f in m.fields[:32]],
+                    )
+
+                def callback(k):
+                    def read(msg):
+                        observe(msg, k)
+
+                    return read
+
+                qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
+                self.probes[key] = (
+                    now,
+                    self.node.create_subscription(
+                        PointCloud2, name, callback(key), qos
+                    ),
+                )
+        for key, (started, sub) in list(self.probes.items()):
+            if now - started > 3 or self.observed.get(key, (0,))[0] >= started:
+                self.node.destroy_subscription(sub)
+                self.probe_after[key] = now + 5
+                del self.probes[key]
+        self.observed = {k: v for k, v in self.observed.items() if now - v[0] < 30}
+        self.probe_after = {k: v for k, v in self.probe_after.items() if v > now}
+        self.sources = found
+
     def scan(self):
         topics = sorted(
             t for t, types in self.node.get_topic_names_and_types() if types == [TYPE]
         )
         with self.lock:
             self.topics = topics[:128]
+            if hasattr(self.node, "get_publishers_info_by_topic") and self.ros_subs:
+                self.discover()
             if self.active:
                 s = self.active
                 s.snapshot()
@@ -267,6 +362,9 @@ class Manager:
                 session=self.serial,
                 mode=self.mode,
                 topics=self.topics,
+                profile=self.profile,
+                sources=self.sources,
+                defaults=DEFAULT,
                 engine="Studio" if self.engine != Checks else "Signal checks",
                 stream=sample,
             )
@@ -326,7 +424,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({}, 403)
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if not 1 <= size <= 1024:
+            if not 1 <= size <= 4096:
                 raise ValueError()
             q = json.loads(self.rfile.read(size))
             task = dict(q=q, done=threading.Event(), lock=threading.Lock())
