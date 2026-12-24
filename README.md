@@ -1,6 +1,38 @@
 # SR18 Studio
 
-I build these tools as a hobby to make Benewake SR18 LiDAR data easier to work with. The recording and PCD tools run independently of the macOS preview.
+**Explore a LiDAR scan, check a recording or connect a ROS 2 point cloud.** Start in your browser with a synthetic scene. No sensor or account needed for the examples.
+
+[**I have a Benewake SR18**](https://makephysical-netizen.github.io/sr18-studio/connect/) · [**Try a PCD file**](https://makephysical-netizen.github.io/sr18-studio/scan-check/) · [**Browse all tasks**](https://makephysical-netizen.github.io/sr18-studio/start.html)
+
+| What you have | Recommended first step | What to look for |
+| --- | --- | --- |
+| SR18 and USB to RS-485 | [Check the adapter and data path](https://makephysical-netizen.github.io/sr18-studio/connect/) | A port alone does not confirm a live scan. |
+| ROS 2 PointCloud2 topic | [Run the local reader](https://makephysical-netizen.github.io/sr18-studio/live-ros2/) | Verify frame, rate and mounting, then preview a zone. |
+| PCD files | [Replay a timestamped sequence](https://makephysical-netizen.github.io/sr18-studio/replay/) | Compare scan order and timing. |
+| RAW or ROS 2 MCAP | [Check for frame and IMU gaps](https://makephysical-netizen.github.io/sr18-studio/quality.html) · [Convert to PCD or CSV](https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html) | Check which fields survive a round trip. |
+| No hardware | [Try a doorway crossing](https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html?app=people) | Click **Load synthetic evidence**, then **Preview doorway layout**. |
+
+This is a personal project. It is not an official release from the manufacturer.
+
+## Six examples you can run
+
+Each example uses synthetic data. Start with the interactive result, then open the Python walkthrough to see how it was calculated.
+
+| Task | Browser demo | Python and CSV |
+| --- | --- | --- |
+| People counting | [Check how a return trip changes entry and exit counts.](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/people.csv) |
+| Warehouse occupancy | [Measure how long a pallet bay stays occupied.](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse.csv) |
+| Robot mapping | [Find heading errors that a closed loop can hide.](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/robotics.csv) |
+| Stockpile volume | [See how a missing surface affects a volume estimate.](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/measurement.csv) |
+| Vehicle counting | [Count vehicles in two lanes without double counting.](https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/traffic.csv) |
+| Zone dwell time | [Check how long a target stays inside a defined zone.](https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/safety.csv) |
+
+[Download all six demos for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs.zip) · [Use a real Velodyne scan](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · [Report a problem](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose)
+
+**Limits.** The live reader needs a running ROS 2 driver. Scene labels are experimental. Moving carts and stacks of boxes can resemble a person. A gap under a lintel can be missed. Do not use these examples for safety or vehicle control.
+
+<details>
+<summary>More tools, installation notes, sample licenses and older previews</summary>
 
 ## [Find doorway, aisle, rack, person and vehicle candidates in LiDAR point clouds](https://makephysical-netizen.github.io/sr18-studio/live-ros2/)
 
@@ -175,6 +207,8 @@ Expect 572 returns and 1.62268 m. The ZIP includes an optional offline wheel, ex
 
 ## SR18 Studio Developer Kit 0.1.0
 
+> Legacy developer sample. Use its offline Python and MCAP examples. Do not start here for a direct USB connection or expect the bundled node to build with public SDK 2.1.7.
+
 [Download the Developer Kit (ZIP)](https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-kit-v0.1.0/SR18_Studio_Developer_Kit_0.1.0.zip) · [Release notes and checksum](https://github.com/makephysical-netizen/sr18-studio/releases/tag/developer-kit-v0.1.0)
 
 Try the Python CLI and ROS 2 Jazzy (ROS2) playback with the included synthetic MCAP recording. The ZIP includes a local wheel, Python and ROS 2 examples, and the Web App source. Open `Quick-Start.html` inside the extracted ZIP. Live USB capture requires a separately obtained compatible SDK. Kit code uses MIT and the synthetic data uses CC BY 4.0.
@@ -232,3 +266,5 @@ Two-way RAW and PCD exchange was verified with Studio 1.6.2 and SR18_LIDAR_VIEW 
 [Share a result or a difficult step](https://makephysical-netizen.github.io/sr18-studio/start.html#feedback). A short description of what worked with your own input, approximate time and host tool helps me choose the next example. Use public sample steps and omit private files.
 
 If you run into a problem or want support for a specific setup, [open an issue](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose). Include the browser or Studio version, OS, input type, and the steps you tried. Remove local paths, device identifiers, and private capture details before sharing diagnostics.
+
+</details>

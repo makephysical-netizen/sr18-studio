@@ -3,12 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore SR18 point clouds, try zone counts and ROS 2 Jazzy exercises, test LiDAR placement, convert MCAP to PCD and CSV or inspect RAW and IMU timing.">
-<title>SR18 Studio · 3D LiDAR demo, MCAP to PCD and CSV, capture checks</title>
+<title>SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds</title>
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/">
 <meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/">
-<meta property="og:title" content="SR18 Studio · 3D LiDAR demo, MCAP to PCD and CSV, capture checks">
+<meta property="og:title" content="SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds">
 <meta property="og:description" content="Test LiDAR mounting height and blind spots, try a seven-frame SR18 sample, convert MCAP to PCD and CSV, measure a PCD region, or check RAW and ROS 2 MCAP files locally for IMU gaps and missing angles.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/live-ros2/demo.png">
 <style>
   :root { color-scheme:dark; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0b1419; color:#e8f3f5; }
   * { box-sizing:border-box; }
@@ -33,9 +34,22 @@
   output { color:#8ce9d5; font-variant-numeric:tabular-nums; white-space:nowrap; }
   :focus-visible { outline:2px solid #e1faf4; outline-offset:3px; }
   footer { margin-top:24px; font-size:.9rem; }
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(213px,100%),1fr));gap:10px;margin-bottom:14px}
+.routes a{display:block;border:1px solid #35545e;border-radius:14px;padding:15px;background:#10232b;font-weight:650;text-decoration:none}
+.routes a:hover{border-color:#8ce9d5}.routes span{display:block;font-size:14px;font-weight:400;color:#bccdd4;margin-top:6px}
+details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
 </style>
 <main>
-  <header><div><h1>SR18 Studio</h1><p>Explore a seven-frame synthetic LiDAR sequence.</p></div>
+  <header><div><h1>SR18 Studio</h1><p>Try a synthetic 3D scan or bring your own LiDAR data.</p></div>
+    <a href="start.html">Search all tasks →</a>
+  </header>
+  <nav class="routes" aria-label="Start here">
+    <a href="connect/">Connect an SR18<span>USB to RS-485, port checks and driver options</span></a>
+    <a href="scan-check/">Open a PCD file<span>Inspect coverage and measure a region</span></a>
+    <a href="live-ros2/">View a ROS 2 topic<span>Check PointCloud2 and preview a gate</span></a>
+    <a href="apps/">Try six applications<span>People, pallets, mapping, volume, traffic and dwell</span></a>
+  </nav>
+  <details><summary>Recording checks, downloads and more tools</summary><nav class="routes">
     <a href="apps/index.html" style="font-weight:700">Six application demos</a>
     <a href="live-ros2/">LiDAR scene evidence · ROS 2</a>
     <a href="vehicle-path/">Trace a vehicle path</a>
@@ -51,7 +65,8 @@
     <a href="mount-planner.html">Mounting &amp; blind spots</a>
     <a href="point-cloud-roundtrip.html">MCAP to PCD and CSV</a> <a href="quality.html">Check a recording</a>
     <a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
-  </header>
+  </nav></details>
+
   <figure>
     <canvas id="cloud" tabindex="0" aria-label="3D point cloud. Drag or use arrow keys to orbit."></canvas>
     <figcaption>Drag or use the arrow keys to orbit. Each frame has 10,800 points from the sample generator.</figcaption>

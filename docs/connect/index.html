@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to connect a Benewake SR18 LiDAR | USB to RS-485 and ROS 2</title>
+<meta name="description" content="Check a 3,125,000 bit/s adapter, diagnose a missing point cloud and use a ROS 2 PointCloud2 topic with SR18 Studio.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/connect/"><meta property="og:title" content="Connect an SR18 LiDAR and check the first scan"><meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/live-ros2/demo.png">
+<style>*{box-sizing:border-box}body{background:#0b1419;color:#e8f3f5;font:17px/1.6 system-ui;margin:0}main{width:min(940px,91%);margin:28px auto}nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:clamp(32px,6vw,58px);line-height:1.08;letter-spacing:-.04em}a{color:#8ce9d5}section,figure{padding:clamp(14px,3vw,26px);border:1px solid #36535e;border-radius:16px;background:#10232b;margin:18px 0}h2{margin-top:0;line-height:1.25}img{width:100%}p,li,figcaption{color:#c1d4da}code{overflow-wrap:anywhere;color:#97f3db}li{margin:10px 0}small{color:#8ce9d5}.cta{display:inline-block;padding:10px 14px;color:#09201d;background:#8ce9d5;font-weight:bold;text-decoration:none;border-radius:9px}</style></head><body><main>
+<nav><a href="../">SR18 Studio</a><a href="../start.html">Search all tasks</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a></nav>
+<h1>Connect a Benewake SR18 and check the first scan</h1>
+<p>First identify what you already have. A USB port, a point cloud topic and a recording each need a different starting point.</p>
+<section><small>01 / SENSOR AND CABLE</small><h2>Can the adapter keep up?</h2>
+<p>The data path is <strong>SR18 → RS-485 data pair → USB adapter → receiver</strong>. The adapter and its operating system driver must support <strong>3,125,000 bit/s</strong> (8N1). A maximum of 3,000,000 is too slow. Check the wiring and power requirements in the manual for your hardware revision.</p>
+<p>Check for a new port in Device Manager on Windows, <code>/dev/cu.*</code> on macOS or <code>/dev/ttyUSB*</code> on Linux. Use only one receiver at a time. A user-space USB reader can claim the interface and hide the serial port.</p>
+<p>Use a compatible receiver for your sensor revision. The ROS 2 viewer below subscribes to an existing topic. It cannot open a serial port. The older Developer Kit 0.1.0 is useful for offline exercises. Its node requires interfaces absent from public SDK 2.1.7.</p>
+<a href="https://github.com/BenewakeTechnology/SR18">Manufacturer’s SR18 repository →</a></section>
+<section><small>02 / EXISTING DRIVER</small><h2>Can ROS 2 see the cloud?</h2>
+<p>In the terminal where the driver is available, run <code>ros2 topic list -t</code>. Look for <code>sensor_msgs/msg/PointCloud2</code>. If you have a matching topic, use the local reader to inspect its frame, rate and timestamps.</p>
+<a class="cta" href="../live-ros2/">Open the ROS 2 quick start →</a>
+<p>With the reader dependencies installed, run <code>python3 dashboard.py</code> from the extracted <code>live-ros2</code> folder. Choose the topic and verify the axes and mount before starting. Look for a changing timestamp and a nonzero point count.</p></section>
+<section><small>03 / TROUBLESHOOTING</small><h2>Why is there no point cloud?</h2><ul>
+<li><strong>No port</strong> — Check the adapter, driver and whether another receiver already owns it.</li>
+<li><strong>Port but no data</strong> — Check the requested speed and the device status in the receiver. Standby can explain telemetry without scans.</li>
+<li><strong>Topic but no frames</strong> — Check the ROS domain, publisher count, QoS and whether the timestamps advance.</li>
+<li><strong>Frames but no detections</strong> — Check the mount, background and region. A missing label does not prove the path is clear.</li></ul></section>
+<figure><img src="../live-ros2/demo.png" alt="Synthetic LiDAR returns with an editable counting line"><figcaption>Synthetic example. Try the <a href="../live-ros2/draw.html?app=people">doorway editor</a> without a sensor. Select Load synthetic evidence and preview the line.</figcaption></figure>
+<p>Already have a file? <a href="../scan-check/">Inspect a PCD</a> · <a href="../quality.html">Check RAW and MCAP data quality</a> · <a href="../apps/">Try six examples</a></p>
+<footer>This is a personal project. It is not an official release from the manufacturer. Research use only.</footer></main></body></html>

@@ -9,7 +9,7 @@
 <meta name="description" content="Choose a LiDAR task and check the expected result. Inspect RAW scan gaps, replay ROS 2 MCAP, measure a PCD region, export LAS, or try Gazebo, Nav2, QGIS and CVAT.">
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/start.html">
 <meta property="og:title" content="What do you want to do with a point cloud?">
-<meta property="og:description" content="Start with a file or just a browser. Try a small LiDAR task and check your answer.">
+<meta property="og:description" content="Start with an SR18, a ROS 2 topic, a file or just a browser. Try a small LiDAR task and check your answer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/start.html">
 <style>
@@ -35,7 +35,7 @@ article:target{border-color:var(--accent);background:#122e36}article p{font-size
 <main>
 <header>
 <h1>What do you want to do with a point cloud?</h1>
-<p>Start with a file or just a browser. Each task has a small example and a result to check before you try your own data. The examples use synthetic inputs.</p>
+<p>Start with an SR18, a ROS 2 topic, a file or just a browser. Each task has a small example and a result to check before you try your own data. The examples use synthetic inputs.</p>
 </header>
 <div id="choices" hidden>
 <label for="query"><strong>Find a task, file type or tool</strong></label>
@@ -43,6 +43,9 @@ article:target{border-color:var(--accent);background:#122e36}article p{font-size
 <div class="filter" role="group" aria-label="Filter tasks"><button type="button" data-mode="all" aria-pressed="true">All</button><button type="button" data-mode="browser" aria-pressed="false">In a browser</button><button type="button" data-mode="pcd" aria-pressed="false">PCD</button><button type="button" data-mode="raw" aria-pressed="false">RAW &amp; IMU</button><button type="button" data-mode="ros" aria-pressed="false">MCAP &amp; ROS 2</button><button type="button" data-mode="maps" aria-pressed="false">Maps &amp; 3D</button><button type="button" data-mode="learn" aria-pressed="false">Teaching &amp; labels</button></div>
 <p id="count" role="status"></p></div>
 <section aria-label="Tasks" id="tasks">
+<article id="connect" data-group="learn ros" data-words="Benewake SR18 sensor setup USB RS485 RS-485 serial adapter 3125000 baud no data port ttyUSB PL2303GC troubleshooting">
+<div class="top"><span>Hardware · Read first</span><a href="#connect">Task link</a></div>
+<h2>How do I connect a Benewake SR18?</h2><p>Check the adapter speed, choose a compatible receiver and tell a missing scan from a missing port.</p><div class="go"><a href="connect/">Check the connection →</a></div></article>
 <article id="live-ros2" data-group="browser ros learn maps" data-words="Live LiDAR sensor_msgs PointCloud2 ROS 2 Jazzy topic QoS TF reconnect sensor driver SR18 Velodyne Python mount setup height axes XYZ floor calibration detection ROI zones polygon fence counting line gate doorway car traffic warehouse pallet robotics corridors bulk volume machine perimeter loading dock">
 <div class="top"><span>ROS 2 · Python</span><a href="#live-ros2">Task link</a></div>
 <h2>Draw a LiDAR layout</h2><p>Preview doorway, aisle, rack and motion candidates. Edit a gate or zone. Try 12 templates without a sensor.</p><div class="go"><a href="live-ros2/draw.html">Draw now →</a> <a href="live-ros2/">ROS 2 setup</a> <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/live-ros2-v0.5.0/live-ros2.zip">Download ZIP</a></div></article>
@@ -58,27 +61,27 @@ article:target{border-color:var(--accent);background:#122e36}article p{font-size
 <article id="real-scans" data-group="browser learn" data-words="real scans indoor lidar dataset kucl velodyne vlp-16 pcd azimuth gap blind spot height">
 <div class="top"><span>Real PCD · KUCL VLP-16</span><a href="#real-scans">Task link</a></div>
 <h2>Inspect five real indoor scans</h2><p>Look for gaps introduced by a height filter.</p><p><span>Check </span>Scan 04 changes from 66 to zero returns in one sector.</p><div class="go"><a href="real-scans/">Explore data →</a></div></article>
-<article id="lidar-people-counting" data-group="browser learn" data-words="retail visitor doorway foot traffic entry exit footfall entries exit visitor anonymous tracks">
+<article id="lidar-people-counting" data-group="browser learn" data-words="People counting retail footfall retail visitor doorway foot traffic entry exit footfall entries exit visitor anonymous tracks">
 <div class="top"><span>Browser · Synthetic CSV</span><a href="#lidar-people-counting">Task link</a></div>
 <h2>Count doorway crossings</h2><p>Adjust one setting in the browser or follow the video and export the timeline.</p>
 <p><span>Check </span>One entry and one exit.</p><div class="go"><a href="apps/lidar-people-counting.html">Open exercise →</a><a href="cases/retail-footfall.html">Industry case</a><a href="apps/six-lidar-labs.zip">Offline ZIP</a></div></article>
-<article id="warehouse-bay-occupancy" data-group="browser learn" data-words="logistics pallet rack staging forklift dwell warehouse inventory storage bay dwell time">
+<article id="warehouse-bay-occupancy" data-group="browser learn" data-words="Warehouse occupancy pallet bay dwell logistics pallet rack staging forklift dwell warehouse inventory storage bay dwell time">
 <div class="top"><span>Browser · Synthetic CSV</span><a href="#warehouse-bay-occupancy">Task link</a></div>
 <h2>Check pallet occupancy</h2><p>Adjust one setting in the browser or follow the video and export the timeline.</p>
 <p><span>Check </span>Only bay A qualifies at 5 s.</p><div class="go"><a href="apps/warehouse-bay-occupancy.html">Open exercise →</a><a href="cases/pallet-bay-dwell.html">Industry case</a><a href="apps/six-lidar-labs.zip">Offline ZIP</a></div></article>
-<article id="robot-loop-closure" data-group="browser learn" data-words="slam odometry localization heading drift amr agv robot mapping SLAM heading orientation error">
+<article id="robot-loop-closure" data-group="browser learn" data-words="Robot mapping slam heading error slam odometry localization heading drift amr agv robot mapping SLAM heading orientation error">
 <div class="top"><span>Browser · Synthetic CSV</span><a href="#robot-loop-closure">Task link</a></div>
 <h2>Check robot loop closure</h2><p>Adjust one setting in the browser or follow the video and export the timeline.</p>
 <p><span>Check </span>Zero endpoint error with 0.49 m peak error.</p><div class="go"><a href="apps/robot-loop-closure.html">Open exercise →</a><a href="cases/slam-heading-error.html">Industry case</a><a href="apps/six-lidar-labs.zip">Offline ZIP</a></div></article>
-<article id="stockpile-volume" data-group="browser learn" data-words="quarry aggregate inventory bulk earthwork cut fill pile volume cone cubic metres material">
+<article id="stockpile-volume" data-group="browser learn" data-words="Stockpile volume aggregate stockpile volume quarry aggregate inventory bulk earthwork cut fill pile volume cone cubic metres material">
 <div class="top"><span>Browser · Synthetic CSV</span><a href="#stockpile-volume">Task link</a></div>
 <h2>Measure stockpile change</h2><p>Adjust one setting in the browser or follow the video and export the timeline.</p>
 <p><span>Check </span>A gain of 1.02 m³.</p><div class="go"><a href="apps/stockpile-volume.html">Open exercise →</a><a href="cases/aggregate-stockpile-volume.html">Industry case</a><a href="apps/six-lidar-labs.zip">Offline ZIP</a></div></article>
-<article id="traffic-counting" data-group="browser learn" data-words="transport roadside vehicle speed lane flow traffic car speed lanes gate km/h">
+<article id="traffic-counting" data-group="browser learn" data-words="Vehicle counting two lane vehicle counts transport roadside vehicle speed lane flow traffic car speed lanes gate km/h">
 <div class="top"><span>Browser · Synthetic CSV</span><a href="#traffic-counting">Task link</a></div>
 <h2>Count vehicles in two lanes</h2><p>Adjust one setting in the browser or follow the video and export the timeline.</p>
 <p><span>Check </span>Three crossings in lane 1 and one in lane 2.</p><div class="go"><a href="apps/traffic-counting.html">Open exercise →</a><a href="cases/two-lane-vehicle-counts.html">Industry case</a><a href="apps/six-lidar-labs.zip">Offline ZIP</a></div></article>
-<article id="zone-dwell-time" data-group="browser learn" data-words="facilities perimeter zone monitoring dwell alert zone perimeter dwell time intrusion monitoring">
+<article id="zone-dwell-time" data-group="browser learn" data-words="Zone dwell time zone dwell events facilities perimeter zone monitoring dwell alert zone perimeter dwell time intrusion monitoring">
 <div class="top"><span>Browser · Synthetic CSV</span><a href="#zone-dwell-time">Task link</a></div>
 <h2>Review a zone dwell event</h2><p>Adjust one setting in the browser or follow the video and export the timeline.</p>
 <p><span>Check </span>A dwell event at 5 s.</p><div class="go"><a href="apps/zone-dwell-time.html">Open exercise →</a><a href="cases/zone-dwell-events.html">Industry case</a><a href="apps/six-lidar-labs.zip">Offline ZIP</a></div></article>
