@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Draw LiDAR zones, counting lines and polygon fences | Interactive demo</title>
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html">
+
 <meta name="description" content="Draw detection zones and export a local JSON layout with 12 examples for foot traffic, pallets, robotics, measurement, traffic lanes and security.">
 <style>*{box-sizing:border-box}
 body{margin:0;background:#0b121c;color:#eef6ff;font:16px/1.5 system-ui,sans-serif}
@@ -40,7 +42,7 @@ form p{margin:0}
 .launch span{font-size:14px;color:#afc6dd}
 dialog{background:#0d1826;color:#ecf7ff;border:1px solid #41536a;border-radius:18px;width:min(1160px,96vw);padding:20px;max-height:94vh}
 dialog::backdrop{background:#030910df}
-dialog h2{margin:0;letter-spacing:-.03em}
+dialog h1{font-size:1.5em;line-height:1.5;margin:0;letter-spacing:-.03em}
 .workbench{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);gap:20px}
 aside{padding:14px 18px;background:#142333;border-radius:14px;min-width:0}
 aside label{display:block;margin:9px 0}
@@ -72,7 +74,7 @@ dialog{position:relative;margin:14px auto;max-height:none;max-width:96vw;width:m
 body{padding-bottom:18px}
 </style></head><body><button hidden id="draw"></button><input hidden id="zone" value="people">
 <dialog id="editor" aria-labelledby="titleDraw">
-<header><div><small>SYNTHETIC POINTS · METRES</small><h2 id="titleDraw">Draw a LiDAR layout</h2></div><button class="minor" id="cancelDraw">Reset demo</button></header>
+<header><div><small>SYNTHETIC POINTS · METRES</small><h1 id="titleDraw">Draw a LiDAR layout</h1></div><button class="minor" id="cancelDraw">Reset demo</button></header>
 <div class="workbench">
 <div class="mapPane">
 <div class="actions"><button class="minor" id="freeze">Freeze view</button><label>Range <select id="range"><option>5</option><option selected>10</option><option>20</option><option>40</option></select></label>
