@@ -1,6 +1,6 @@
 # SR18 Studio
 
-[**Filter LiDAR glass reflections before tracking, mapping and measurement**](docs/reflection/backend/) · [Download Python examples](https://makephysical-netizen.github.io/sr18-studio/reflection/reflection-python.zip)
+[**Find a glass reflection plane and filter LiDAR ghosts before tracking and mapping**](docs/reflection/backend/) · [Download Python examples](https://makephysical-netizen.github.io/sr18-studio/reflection/reflection-python.zip)
 
 [**Compare Indoor clipping and Smart reflection filtering**](https://makephysical-netizen.github.io/sr18-studio/reflection/) · [Download the offline JavaScript lab](https://makephysical-netizen.github.io/sr18-studio/reflection/reflection-lab.zip). Test synthetic glass reflections at different heights and export PCD files. Experimental, for visual inspection only.
 

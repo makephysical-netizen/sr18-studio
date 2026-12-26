@@ -3,8 +3,8 @@
 <style>body{background:#071620;color:#def1fb;font:16px/1.5 system-ui;margin:3vw auto;width:min(1120px,94vw)}a{color:#75dcc0}h1{margin:0}#reflection-demo{margin-top:22px}</style>
 <h1>LiDAR reflection lab</h1>
 
-<p><a href="reflection-python.zip" download>Download Python filter and tests</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/reflection/backend">Use in live applications</a></p>
+<p><a href="reflection-python.zip" download>Download automatic reflection-plane detection for Python</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/reflection/backend">Use in live applications</a></p>
 <p>One simulated room, one glass partition. Indoor clips the far side. Smart compares reflected positions over time. The independent object beyond the partition should remain in Smart. Compare both with Raw, pause and save a PCD.</p>
-<div id="reflection-demo"></div>
+<p>To find a likely reflection boundary in your own scans, run <code>python suggest.py room.npz</code> in the Python kit. The browser demo below uses a fixed plane.</p><div id="reflection-demo"></div>
 <p><a href="reflection-lab.zip" download>Download offline lab and JavaScript filter</a> · <a href="SHA256SUMS.txt">SHA-256</a></p><p>All data here is synthetic. For fixed, sensor-centred XYZI frames see <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/reflection">integration notes</a>. Not for safety decisions.</p>
 <script src="filter.js"></script><script src="example.js"></script><script src="panel.js"></script></html>

@@ -6,7 +6,7 @@ def cells(x, width):
     a,b,c = np.floor(x/width).astype(np.int64).T
     return (a*16384+b)*16384+c
 
-def matches(q, reference):
+def matches(q, reference, radius=.085, compete=False):
     # Exact sphere query. Bound work for degenerate scans.
     # Encode adjacent Y strips in disjoint X intervals.
     key = np.floor(reference[:,1]/.17)*2048+reference[:,0]
@@ -21,7 +21,14 @@ def matches(q, reference):
     i = np.repeat(np.arange(len(n))//3,n)
     j = np.arange(len(i))+np.repeat(b-n.cumsum(),n)
     delta = q[i]-reference[order[j]]
-    ok = np.einsum('ij,ij->i',delta,delta)<=.085**2
+    distance2 = np.einsum('ij,ij->i',delta,delta)
+    ok = distance2<=radius**2
+    if compete:
+        # Preserve a weaker candidate when a much closer echo already
+        # explains the same reference point. A different match can still win.
+        best = np.full(len(reference),np.inf)
+        np.minimum.at(best,j,distance2)
+        ok &= (best[j]>.025**2) | (distance2<=.045**2)
     return np.bincount(i[ok],minlength=len(q))>0
 
 class Filter:
@@ -72,13 +79,14 @@ class Filter:
         if self.mode=='indoor':
             keep = d<=.09
         else:
+            hit = matches(f-2*d[far,None]*self.n,xyz[d<-.32],compete=True)
             _,idx,size = np.unique(cells(f,.30),return_inverse=True,return_counts=True)
             group = np.bincount(idx,weights=hit)
             candidate = hit & (group[idx]>=.65*size[idx])
-            token = cells(f[candidate],.14)
+            token = f[candidate]
             votes = np.zeros(len(token),np.int8)
             for past in self.history:
-                votes += np.isin(token,past)
+                votes += matches(token,past,.035)
             # Moving clusters cross fine cells. Require a dense, almost
             # entirely matched neighbourhood and support in the prior scan.
             dense = np.zeros(len(f),bool)
@@ -92,7 +100,7 @@ class Filter:
                 for shift in (0.,.43):
                     dynamic[dense] |= np.isin(cells(f[dense]+shift,.86),cells(self.previous+shift,.86))
             self.previous = f[dense].copy()
-            self.history.append(np.unique(token))
+            self.history.append(token.copy())
             if len(self.history)<3:
                 return data,offsets,dict(info,reason='Learning')
             keep[far[candidate][votes>=2]] = False

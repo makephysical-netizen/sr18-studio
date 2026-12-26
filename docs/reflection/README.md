@@ -1,6 +1,6 @@
 # Indoor clipping and LiDAR reflection review
 
-[Python backend and live integration](backend/) · [Download the Python kit](reflection-python.zip)
+[Automatic plane detection and Python integration](backend/) · [Download the Python kit](reflection-python.zip)
 
 Try the [browser demo](https://makephysical-netizen.github.io/sr18-studio/reflection/) or open `index.html` locally. The scene is synthetic. No account, sensor, ROS, camera or build step is needed. Pause before comparing modes. **Save PCD** exports the selected full frame in binary XYZI format, even though the top-down view spans a 9 m radius.
 

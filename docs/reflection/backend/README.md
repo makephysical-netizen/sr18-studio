@@ -1,50 +1,58 @@
-# LiDAR reflection filtering for Python pipelines
+# Find a likely glass reflection plane in LiDAR scans
 
-Use a stationary scanner near a measured glass partition. Try the synthetic targets first. This is a personal experiment. It does not detect glass automatically.
+A stationary LiDAR can see a second copy of an object behind glass. This Python example suggests one near-vertical mirror plane from XYZ geometry. It needs no camera, ROS, vendor SDK or manually entered boundary. A reflective metal surface or a symmetric layout can look similar. This is a personal experiment.
 
-## Run in a clean environment
+## Try the synthetic room
+
+Unzip the [Python kit](../reflection-python.zip) and enter the reflection-python directory. With Python 3.9 or newer, run
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install numpy
-python test_filter.py
+python suggest.py
+python -m unittest test_filter test_auto
 python exercise.py
 ```
 
-The exercise moves a synthetic target, its exact mirror and an independent far-side target at six speeds from 0.25 to 1.6 m/s. It reports remaining mirror points after warm-up and checks both real targets. Exact simulated reflections are easier than real glass.
+On Windows activate with `.venv\\Scripts\\activate`. The synthetic example should report **review** and an offset near 0.8 m. No points are deleted by the suggestion tool.
 
-## Feed one ordered stream
+## Try a fixed sensor
+
+Collect 15 fresh scans without moving the sensor. Use sensor-centred coordinates in metres, Z up. Save the arrays in chronological order with `numpy.savez("room.npz", *frames)`, one N by 3 or N by 4 numeric array per scan. Run `python suggest.py room.npz`. Only load recordings you trust. Do not stack or duplicate one frame. The example accepts 700 to 60,000 points per frame and is tuned for dense, stationary scans.
+
+- **keep_raw** means there is insufficient evidence. Check that the plane is visible and that both sides have enough measured returns.
+- **review** means inspect the proposed boundary. The plane satisfies normal dot XYZ = offset. The sensor side contains the origin. Offset is perpendicular distance in metres. Agreement measures the fraction of far-side returns with a geometric counterpart. It is not a probability of glass.
+- Fit candidates from near and wider regions. Compare mirrored points with real points and with two deliberately shifted planes. Require spatial spread, fresh validation frames and agreement between two separate windows. A failed window can be retried. The tool does not segment multiple panes or infer their physical edges.
+
+## Use the result after review
 
 ```python
-import numpy as np
+from auto_plane import recommend
 from reflection import Filter
-from test_filter import scene
+from test_auto import sample
 
-# Synthetic plane y = 1 metre. Replace with your own calibration.
-engine = Filter([0, 1, 0], 1.0, mode="smart", tilt=0)
-for i in range(5):
-    points = scene()
-    offsets = np.arange(len(points)) * 1e-5
-    raw = points.astype("<f4").tobytes()
-    data, times, info = engine.apply(raw, i * 0.2, offsets)
-    if info.get("reason") == "Learning":
-        continue
-    cloud = np.frombuffer(data, "<f4").reshape(-1, 4)
-    assert len(times) == len(cloud)
-    print(info)
+frames = sample(angle=35, h=.8)
+plane = recommend(frames)
+if plane:
+    engine = Filter(plane["normal"], plane["offset"], mode="smart", tilt=0)
+    for i, points in enumerate(frames):
+        raw = points.astype("<f4").tobytes()
+        data, times, info = engine.apply(raw, i * 0.2)
+        if info.get("reason") != "Learning":
+            print(info)
 ```
 
-Input is little-endian float32 XYZI in metres. Use increasing timestamps in seconds and the same point order for offsets. The plane equation is normal dot XYZ = positive offset. Tilt is the slope used for the height check (z minus tilt times x). Set it for your sensor. The default slope in this experimental adapter is 0.11. Never reuse a plane after moving the scanner.
+The filter accepts ordered little-endian float32 XYZI bytes. Keep one engine per stream and supply increasing timestamps in seconds. Optional per-point offsets must follow the original order. For level scans set tilt to zero. Keep the original frames.
 
-- Raw preserves every input byte. Indoor clips beyond a 9 cm plane margin at every height, including genuine far-side objects.
-- Smart requires geometric reflection evidence. The Python backend adds dense moving clusters to the browser demo's repeated-cell test. It checks two shifted 60 cm grids, at least nine points and 96% agreement, then requires nearby dense support in the previous frame. It can miss weak reflections and suppress symmetric real targets.
-- Check active mode for every frame. A scene mismatch yields raw data. Smart needs two warm-up frames and restarts after a time discontinuity. Archive the original stream. Never use a filtered absence to clear a hazardous area.
+- **Indoor** removes all points more than 9 cm beyond the plane, including real objects. Use only for a room bounded by that plane.
+- **Smart** checks mirror matches across heights, local agreement and recent 3D support within 3.5 cm. Dense moving groups have a separate previous-frame check. A strong match can prevent a competing, less accurate match from erasing a nearby object. Weak reflections may remain. Perfectly symmetric real objects are still ambiguous.
+- **Raw** preserves the scan. Choose it for moving map acquisition and whenever the boundary is uncertain. A failed scene check falls back to Raw. Never use filtered absence as proof that a room is empty or that an area is safe.
 
-## Studio integration reference
+## Studio integration
 
-The standalone Python module works without ROS or Studio. The patch documents the changes to the development build of Studio. It requires a matching source tree with the runtime, server and optional room monitor. It is not a complete Studio distribution. Check compatibility first with `git apply --check studio.patch` from the webapp root. The adapter reads a locally measured plane8.json next to runtime.py with keys normal and offset, and optional tilt. No real calibration or recordings are included. Keep it disabled until calibrated. The companion panel8.js replaces the previous panel in the live build, after filter.js and window.studioReflectionPlane are initialized with the same local calibration. Use the parent directory's filter.css.
+The independent Python example runs without Studio. The reference patch targets the pre-filter development tree. It is not a complete Studio distribution. Check with `git apply --check studio.patch` at the webapp root. Place auto_plane.py, reflection.py and live_plane.py in sr18_web. Load the parent filter.js and filter.css with panel9.js replacing any earlier live panel. Keep the live display hook. The browser-only demo illustrates the earlier fixed-plane method.
 
-Filter once upstream of analytics. Keep XYZI, per-point acquisition times and frame IDs aligned. People and warehouse consume the same recent frames. Traffic and robotics read the live stream. Safety joins filtered tracks by timestamp. Measurement reads the live binary endpoint. Live mapping uses the same filtered points and time offsets. The original and filtered frames are available together for inspection. Applying a mode resets tracking and the current robot map. Stop recording, playback and active mapping before switching. Raw recordings and offline files are unchanged. For moving mapping sessions choose Raw.
+The first scan proposes a boundary. In Filter, review the cyan line, select Indoor or Smart and choose **Use suggested plane**. Rescan after moving the scanner. No accepted boundary means Raw. A new suggestion does not replace a saved boundary until confirmed. Applying resets tracks, traffic state and the live robot map. Stop live mapping, recording and playback before changing modes. People, warehouse, traffic, safety, robotics and measurement use the filtered live stream. Frame timestamps and per-point time offsets stay aligned. Original recordings remain unchanged.
 
-These tests cover processing behavior, not personnel safety or occupancy accuracy. Unlabelled office scans cannot establish a false-positive or false-negative rate.
+Tests cover synthetic rotations, noise, ordinary walls, unsupported geometry, competing echoes and moving targets. Unlabelled office scans were used for integration checks. No private frames, plane coordinates or device settings are included.

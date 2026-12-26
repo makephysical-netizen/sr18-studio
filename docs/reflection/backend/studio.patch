@@ -52,14 +52,17 @@
 +            return {"reflection":channel.frame_metrics.get("reflection"),"sample":self.sample,"generation":self.generation,"frame_sequence": channel.sequence, "points": channel.points,
                      "frames": channel.frames, "imu_count": channel.imu_count,
                      "frame_id": channel.frame_id, "stamp": channel.stamp,
-@@ -426,4 +444,9 @@
+@@ -426,4 +444,12 @@
                  self.mount.set(mount)
          bridge.mount = self.mount
 +        plane = Path(__file__).with_name("plane8.json")
-+        if not sample and receiver and plane.is_file():
-+            from .reflection import Filter
++        if not sample and receiver and (plane.is_file() or plane.with_name("auto_plane.py").exists()):
++            from .live_plane import Survey
 +            pref = self.library/".reflection-mode"
-+            bridge.filter8 = Filter(**json.loads(plane.read_text()),mode=pref.read_text().strip() if pref.exists() else 'indoor')
++            saved = self.library/".accepted-plane.json"
++            source = saved if saved.exists() else plane
++            bridge.filter8 = Survey(json.loads(source.read_text()) if source.exists() else None,
++                                    pref.read_text().strip() if pref.exists() else 'indoor')
          self.layout_dir=self.layout_for(self.mount)
          self.busy = threading.Lock()
 --- a/sr18_web/server.py
@@ -71,7 +74,7 @@
 +                value=dict(value,source='sample' if self.runtime.sample else 'live',live_filter=self.runtime.bridge.snapshot('live').get('reflection'))
          self._send("application/json", json.dumps(value, separators=(",", ":"), allow_nan=False).encode(), code)
 
-@@ -120,4 +120,53 @@
+@@ -120,4 +120,79 @@
                  robot.reason='Waiting for fresh scan'
                  return dict(runtime.mount.values)
 +
@@ -83,6 +86,10 @@
 +        rt=self.runtime
 +        b=rt.bridge
 +        mode=body.get('mode')
++        if b.filter8 and body=={'action':'scan'}:
++            with b.lock:
++                b.filter8.scan()
++                return {'phase':'Scanning'}
 +        if not b.filter8 or mode not in ('raw','indoor','smart'):
 +            raise ValueError('No calibration or invalid mode.')
 +        with rt.busy,mapping._slot:
@@ -90,7 +97,22 @@
 +                raise ValueError('Stop mapping, recording and replay first.')
 +            p,v,s,r=self.server.monitor,self.server.traffic,self.server.safety,self.server.robotics
 +            with p.lock,v.lock,s.lock,r.lock,b.lock:
-+                if b.filter8.mode!=mode:
++                use=body.get('useSuggestion') is True
++                if use:
++                    proposal=b.filter8.proposal
++                    if not proposal or body.get('offset')!=proposal['offset'] or mode=='raw':
++                        raise ValueError('Scan the current scene again.')
++                    from .auto_plane import evidence,valid_xyz
++                    import numpy as np
++                    live=b.channels['live']
++                    if not b.original or __import__('time').monotonic()-live.last_frame>1:
++                        raise ValueError('Wait for fresh points.')
++                    xyz=valid_xyz(np.frombuffer(b.original[2],'<f4').reshape(-1,4))
++                    if xyz is None or not evidence(xyz,np.array(proposal['normal']),proposal['offset'],True):
++                        raise ValueError('Scene changed. Scan again.')
++                if not use and not b.filter8.accepted and mode!='raw':
++                    raise ValueError('Review and apply a suggested plane first.')
++                if b.filter8.mode!=mode or use:
 +                    if mode!='raw' and any(rt.mount.values.values()):
 +                        raise ValueError('Recalibrate the sensor mount.')
 +                    dest=rt.library/'.reflection-mode'
@@ -98,6 +120,13 @@
 +                    with tempfile.NamedTemporaryFile(dir=rt.library,mode='w',delete=False) as f:
 +                        f.write(mode)
 +                    __import__('os').replace(f.name,dest)
++                    if use:
++                        plane_default=bool(b.filter8.accepted and 'tilt' not in b.filter8.accepted)
++                        chosen=dict(normal=proposal['normal'],offset=proposal['offset'],tilt=(b.filter8.accepted or {}).get('tilt',.11 if plane_default else 0.))
++                        with tempfile.NamedTemporaryFile(dir=rt.library,mode='w',delete=False) as f:
++                            json.dump(chosen,f)
++                        __import__('os').replace(f.name,rt.library/'.accepted-plane.json')
++                        b.filter8.choose(chosen)
 +                    b.filter8.mode=mode
 +                    b.filter8.reset()
 +                    b.generation+=1
@@ -125,7 +154,7 @@
 +                return dict(mode=mode,generation=b.generation)
 
      def do_GET(self):
-@@ -221,4 +270,8 @@
+@@ -221,4 +296,8 @@
              elif path == "/api/recordings":
                  self._json(self.runtime.archives())
 +            elif path == "/api/reflection/pair":
@@ -134,7 +163,7 @@
 +                self._frame(False,True,True)
              elif path == "/api/measurement.bin":
                  if not decision(self.runtime.bridge.snapshot("live"), self.runtime.playback["state"])["analytics"]:
-@@ -242,6 +295,6 @@
+@@ -242,6 +321,6 @@
              pass
 
 -    def _frame(self, pcd, live_only=False):
@@ -143,7 +172,7 @@
 +        sequence, count, points, metadata = self.runtime.bridge.frame("live",original) if live_only else self.runtime.frame()
          if not points:
              self._send("application/octet-stream", b"", 204)
-@@ -290,5 +343,9 @@
+@@ -290,5 +369,9 @@
                  raise ValueError("Expected a JSON object.")
              path = urlsplit(self.path).path
 -            if path == "/api/mapping":
