@@ -101,10 +101,11 @@ const start=()=>{
  const warning=document.createElement('strong');
  if($('sf'))$('sf').querySelector('.tools')?.append(warning);
  let initialized=false,err='';
- function update(info){
+ function update(info,paired=false){
+    if(paused||(box.open&&result&&!paired&&!err))return;
     backend=info?labels[info.active]:'Unavailable';
     if(info&&!initialized){initialized=true;select(info.mode)}
-    status.textContent=err||(info?'Live apps · '+backend+'   /   '+info.raw+' → '+(info.raw-info.removed)+' points · '+info.high+' high returns removed '+(info.reason||''):'Waiting for calibrated live sensor');
+    status.textContent=err||(info?'App input · '+backend+'   /   '+info.raw+' → '+(info.raw-info.removed)+' points · '+info.high+' high returns removed '+(info.reason||''):'Waiting for calibrated live sensor');
     warning.textContent=info?.removed?'Review raw · '+info.removed+' excluded. Filtered alerts can miss objects.':'';
     document.querySelectorAll('.rfOpen').forEach(b=>b.textContent='Filter · '+backend);
  }
@@ -120,6 +121,7 @@ const start=()=>{
  };
  window.reflectionDisplay=(frame,meta,state)=>{update(meta.reflection);return frame};
  const preview=(frame,meta,state)=>{
+   if(paused||!box.open)return;
    if(!meta||!state||state.source!=='device'||state.playback?.state!=='live'||state.live?.sample||meta.time_source!=='host_synced'||Math.abs(Date.now()/1000-Number(meta.stamp))>1.35)return frame;
    const info=meta.reflection;if(!info)return frame;
    const raw=new Float32Array(frame,0,info.raw*4),filtered=new Float32Array(frame,info.raw*16);
@@ -130,7 +132,7 @@ const start=()=>{
       if(info.active==='smart'){r.ready=true;r.removed=info.removed;r.upper=info.high}
       if(info.active==='indoor')r.crop=info.removed;
    }
-   update(info);render();
+   update(info,true);render();
    return r.valid?r.output(mode).buffer:frame
  };
  if(location.hash==='#reflection')open();
