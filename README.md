@@ -1,5 +1,7 @@
 # SR18 Studio
 
+[**Compare Indoor clipping and Smart reflection filtering**](https://makephysical-netizen.github.io/sr18-studio/reflection/) · [Download the offline JavaScript lab](https://makephysical-netizen.github.io/sr18-studio/reflection/reflection-lab.zip). Test synthetic glass reflections at different heights and export PCD files. Experimental, for visual inspection only.
+
 **Explore a LiDAR scan, check a recording or connect a ROS 2 point cloud.** Start in your browser with a synthetic scene. No sensor or account needed for the examples.
 
 [**I have a Benewake SR18**](https://makephysical-netizen.github.io/sr18-studio/connect/) · [**Try a PCD file**](https://makephysical-netizen.github.io/sr18-studio/scan-check/) · [**Browse all tasks**](https://makephysical-netizen.github.io/sr18-studio/start.html)

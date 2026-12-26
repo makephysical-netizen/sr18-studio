@@ -1,0 +1,13 @@
+#reflectPanel{box-sizing:border-box;color:#e7f5fc;background:#0b1b26;border:1px solid #335063;border-radius:18px;padding:18px;width:min(1120px,96vw);max-height:96vh;overflow:auto;font:15px/1.45 system-ui;margin:auto}
+#reflectPanel::backdrop{background:#030f18c9}
+#reflectPanel .rfHead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+#reflectPanel strong{font-size:22px;color:#f2fafc}
+#rfClock{color:#77e1c9;margin-right:auto}
+#reflectPanel button,.rfOpen{border:1px solid #456077;border-radius:9px;padding:8px 14px;background:#172f40;color:#eee;cursor:pointer;font:600 14px system-ui}
+#reflectPanel button[aria-pressed=true]{background:#87e2cd;color:#102532}
+#reflectPanel button:disabled{opacity:.5}
+#rfPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+#rfPair canvas{display:block;width:100%;height:auto;min-width:0;border-radius:12px;border:1px solid #264154}
+#rfFoot{color:#99e6d6;font-weight:bold}
+#rfHelp{color:#adc0cc}
+@media(max-width:660px){#rfPair{grid-template-columns:1fr}#reflectPanel{padding:10px}}
