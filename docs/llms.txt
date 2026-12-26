@@ -122,3 +122,5 @@ Compressed chunks may require zstandard or lz4. See the guide for limits and com
 Only share sanitized reproduction steps, versions and issue codes. Keep recordings, identifiers and timestamps private.
 The Capture Quality code and guide are MIT. Its original synthetic data and expected results are CC BY 4.0, credited to makephysical-netizen.
 The macOS app is a local preview. The public downloads include no manufacturer SDK.
+
+- [Interactive LiDAR field notes](https://makephysical-netizen.github.io/sr18-studio/notes/): nine short videos, interactive scenes and offline ZIP files.

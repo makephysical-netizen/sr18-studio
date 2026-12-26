@@ -1,5 +1,9 @@
 # SR18 Studio
 
+[**Nine 18-second LiDAR experiments**](https://makephysical-netizen.github.io/sr18-studio/notes/) · [Download all nine](https://github.com/makephysical-netizen/sr18-studio/releases/download/field-notes-v1.0/SR18-Field-Notes-02-10.zip)
+
+Glass reflections, mapping, sensor placement, people, volume, warehouse bays, traffic, camera color and cross-brand PCD. Eight simulations and one KUCL scan with a transformed copy.
+
 Explore LiDAR scans in your browser. Open a PCD, replay a sequence or try six interactive examples without a sensor.
 
 [![Watch the 24-second scan demo. A height filter hides all 66 returns in a selected sector.](docs/tour/sector.jpg)](https://makephysical-netizen.github.io/sr18-studio/)
