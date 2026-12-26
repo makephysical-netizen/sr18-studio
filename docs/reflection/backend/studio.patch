@@ -1,0 +1,179 @@
+--- a/sr18_web/runtime.py
++++ b/sr18_web/runtime.py
+@@ -208,4 +208,6 @@
+         self.channels = {"live": Channel(), "replay": Channel()}
+         self.generation = 0
++        self.filter8 = None
++        self.original = None
+         self.sample = False
+         self.sequence = 0
+@@ -256,9 +258,21 @@
+                 channel.last_frame = now
+                 self.sequence += 1
++                offsets = offsets_for_mapping(message,stamp_ns)
++                if mode=='live' and self.filter8 is not None:
++                    original = (self.sequence,count,data)
++                    enabled = (not self.sample and self.mount is not None and not any(self.mount.values.values())
++                               and channel.diagnostic.get('time_source')=='host_synced')
++                    data,offsets,info = self.filter8.apply(data,stamp_ns/1e9,offsets,enabled)
++                    if info.get('reason')=='Learning':
++                        # Do not initialize maps or trackers with unfiltered ghosts.
++                        return
++                    self.original = original
++                    count = len(data)//16
++                    metrics['reflection'] = info
+                 channel.sequence = self.sequence
+                 channel.points = count
+                 channel.frames += 1
+                 channel.frame = data
+-                channel.mapping_offsets = offsets_for_mapping(message,stamp_ns)
++                channel.mapping_offsets = offsets
+                 channel.frame_id = message.header.frame_id
+                 channel.stamp = device_stamp(message)
+@@ -304,9 +318,13 @@
+             return q[-1][1:]
+
+-    def frame(self, mode):
++    def frame(self, mode, original=False):
+         with self.lock:
+             channel = self.channels[mode]
+             metadata = {"generation":self.generation, "stamp": channel.stamp, "frame_id": channel.frame_id,
+                         "time_source": channel.diagnostic.get("time_source"), **channel.frame_metrics}
++            if original and self.original and self.original[0]==channel.sequence and mode=='live':
++                if original=='pair':
++                    return channel.sequence, self.original[1], self.original[2]+channel.frame, metadata
++                return (*self.original,metadata)
+             return channel.sequence, channel.points, channel.frame, metadata
+
+@@ -315,5 +333,5 @@
+             channel = self.channels[mode]
+             now = time.monotonic()
+-            return {"sample":self.sample,"generation":self.generation,"frame_sequence": channel.sequence, "points": channel.points,
++            return {"reflection":channel.frame_metrics.get("reflection"),"sample":self.sample,"generation":self.generation,"frame_sequence": channel.sequence, "points": channel.points,
+                     "frames": channel.frames, "imu_count": channel.imu_count,
+                     "frame_id": channel.frame_id, "stamp": channel.stamp,
+@@ -426,4 +444,9 @@
+                 self.mount.set(mount)
+         bridge.mount = self.mount
++        plane = Path(__file__).with_name("plane8.json")
++        if not sample and receiver and plane.is_file():
++            from .reflection import Filter
++            pref = self.library/".reflection-mode"
++            bridge.filter8 = Filter(**json.loads(plane.read_text()),mode=pref.read_text().strip() if pref.exists() else 'indoor')
+         self.layout_dir=self.layout_for(self.mount)
+         self.busy = threading.Lock()
+--- a/sr18_web/server.py
++++ b/sr18_web/server.py
+@@ -69,5 +69,5 @@
+         if isinstance(value,dict) and self.path.split('?')[0] in ('/api/traffic','/api/safety','/api/warehouse','/api/people','/api/perception','/api/robotics') and code==200:
+             if not value.get('demo') and value.get('source','live')=='live':
+-                value=dict(value,source='sample' if self.runtime.sample else 'live')
++                value=dict(value,source='sample' if self.runtime.sample else 'live',live_filter=self.runtime.bridge.snapshot('live').get('reflection'))
+         self._send("application/json", json.dumps(value, separators=(",", ":"), allow_nan=False).encode(), code)
+
+@@ -120,4 +120,53 @@
+                 robot.reason='Waiting for fresh scan'
+                 return dict(runtime.mount.values)
++
++    def change_filter(self,body):
++        from . import mapping
++        from .perception import Tracker
++        from .robotics import Mapper
++        from .traffic import Traffic
++        rt=self.runtime
++        b=rt.bridge
++        mode=body.get('mode')
++        if not b.filter8 or mode not in ('raw','indoor','smart'):
++            raise ValueError('No calibration or invalid mode.')
++        with rt.busy,mapping._slot:
++            if rt.recording or rt.playback['state']!='live' or (mapping._active and not mapping._active.done):
++                raise ValueError('Stop mapping, recording and replay first.')
++            p,v,s,r=self.server.monitor,self.server.traffic,self.server.safety,self.server.robotics
++            with p.lock,v.lock,s.lock,r.lock,b.lock:
++                if b.filter8.mode!=mode:
++                    if mode!='raw' and any(rt.mount.values.values()):
++                        raise ValueError('Recalibrate the sensor mount.')
++                    dest=rt.library/'.reflection-mode'
++                    import tempfile
++                    with tempfile.NamedTemporaryFile(dir=rt.library,mode='w',delete=False) as f:
++                        f.write(mode)
++                    __import__('os').replace(f.name,dest)
++                    b.filter8.mode=mode
++                    b.filter8.reset()
++                    b.generation+=1
++                    ch=b.channels['live']
++                    ch.recent.clear()
++                    ch.frame=b''
++                    ch.frame_metrics={}
++                    ch.mapping_offsets=None
++                    ch.points=0
++                    b.original=None
++                    p.tracker=Tracker()
++                    p.scene=None
++                    p.message='Learning filtered scene'
++                    p.analytics.states.clear()
++                    p.analytics.last=None
++                    p.analytics.people=[]
++                    p.analytics.frames.clear()
++                    p.warehouse.reset(p.warehouse.config)
++                    v.model=Traffic(v.model.c)
++                    v.reason='Waiting for fresh scan'
++                    s.flush()
++                    s.reason='Waiting for fresh scan'
++                    r.live=Mapper(r.live.height)
++                    r.reason='Waiting for fresh scan'
++                return dict(mode=mode,generation=b.generation)
+
+     def do_GET(self):
+@@ -221,4 +270,8 @@
+             elif path == "/api/recordings":
+                 self._json(self.runtime.archives())
++            elif path == "/api/reflection/pair":
++                self._frame(False,True,'pair')
++            elif path == "/api/reflection/raw":
++                self._frame(False,True,True)
+             elif path == "/api/measurement.bin":
+                 if not decision(self.runtime.bridge.snapshot("live"), self.runtime.playback["state"])["analytics"]:
+@@ -242,6 +295,6 @@
+             pass
+
+-    def _frame(self, pcd, live_only=False):
+-        sequence, count, points, metadata = self.runtime.bridge.frame("live") if live_only else self.runtime.frame()
++    def _frame(self, pcd, live_only=False, original=False):
++        sequence, count, points, metadata = self.runtime.bridge.frame("live",original) if live_only else self.runtime.frame()
+         if not points:
+             self._send("application/octet-stream", b"", 204)
+@@ -290,5 +343,9 @@
+                 raise ValueError("Expected a JSON object.")
+             path = urlsplit(self.path).path
+-            if path == "/api/mapping":
++            if path == "/api/reflection":
++                if not self.headers.get("Origin"):
++                    raise ValueError("Use Studio.")
++                result=self.change_filter(body)
++            elif path == "/api/mapping":
+                 if not self.headers.get("Origin"):
+                     raise ValueError("Use Studio.")
+--- a/deploy/x51-room/room.py
++++ b/deploy/x51-room/room.py
+@@ -69,4 +69,7 @@
+     t=float(meta['stamp'])
+     if meta['time_source']!='host_synced' or not 0<=time.time()-t<1.25:raise ValueError('Check time')
++    if getattr(s,'generation',None)!=meta.get('generation'):
++        s.__init__()
++        s.generation=meta.get('generation')
+     if s.last==t:return None
+     v=get('perception')
+@@ -77,10 +80,10 @@
+     rows=s.room.step(t,p,base,line)
+     info,hit=inspect(p)
+-    if line is None:classify(p,rows,info,hit)
++    if not meta.get("reflection") and line is None:classify(p,rows,info,hit)
+     else:info['valid']=False;hit[:]=False
+     suspect=np.unique(np.rint(p[hit,:2]/.08).astype(int),axis=0)
+     xy=p[(~hit)&np.isfinite(p).all(1)&(np.linalg.norm(p[:,:2],axis=1)<10),:2]
+     xy=np.unique(np.rint(xy/.08).astype(int),axis=0)
+-    return dict(t=t,model="seat-v5",glass=info,suspect=suspect.tolist(),background_ready=bool(len(bg.ref)),visible=sum(r["tag"] in ("tracked","still","seated estimate") for r in rows),source="lidar-only",rows=rows,xy=xy.tolist(),plane=line)
++    return dict(t=t,reflection=meta.get('reflection'),model="seat-v5",glass=info,suspect=suspect.tolist(),background_ready=bool(len(bg.ref)),visible=sum(r["tag"] in ("tracked","still","seated estimate") for r in rows),source="lidar-only",rows=rows,xy=xy.tolist(),plane=line)
+ plane=None;frame={}
+ def loop():
