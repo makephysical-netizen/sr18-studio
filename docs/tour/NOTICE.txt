@@ -1,0 +1,11 @@
+Where did 66 returns go? • SR18 Studio • makephysical-netizen
+sector.mp4 and sector.jpg are new projections of scan0004.pcd.
+Source: KUCL, Korea University Camera-LIDAR Dataset v1.0 (2019),
+Jaehyeon Kang and Nakju Lett Doh, Korea University, Velodyne VLP-16.
+https://doi.org/10.5281/zenodo.2640062
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: reprojected XYZ, added height colors, selected the 220–230 degree
+sector, applied a central height band and animated the virtual viewpoint.
+This is one static scan. Counts include points outside the viewport.
+The video is silent. No SR18 device recording or camera photos are used.
+Source PCD and original notices: ../real-scans/NOTICE.txt

@@ -1,5 +1,23 @@
 # SR18 Studio
 
+Explore LiDAR scans in your browser. Open a PCD, replay a sequence or try six interactive examples without a sensor.
+
+[![Watch the 24-second scan demo. A height filter hides all 66 returns in a selected sector.](docs/tour/sector.jpg)](https://makephysical-netizen.github.io/sr18-studio/)
+
+[**Watch the video**](https://makephysical-netizen.github.io/sr18-studio/) · [**Try the 66 → 0 test**](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · [**Download the offline ZIP**](https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip) · [**Ask a question**](https://github.com/makephysical-netizen/sr18-studio/discussions/6)
+
+**Try it in 30 seconds.** Open the [real scan](https://makephysical-netizen.github.io/sr18-studio/real-scans/). Choose **|z| ≤ 0.5**. The gold sector drops from 66 returns to zero. Choose **All heights** to bring them back. The sensor never moved.
+
+*One Velodyne VLP-16 scan from KUCL by Kang & Doh. [Source, CC BY 4.0 and changes](docs/tour/NOTICE.txt).*
+
+**Offline:** Extract the ZIP and double-click `START.html`. Includes five real PCDs, a scan inspector, sequence replay and six synthetic labs. The native Mac installer, private X51 camera setup, hardware driver and vendor SDK are not included.
+
+| [Count people](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) | [Measure volume](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | [Check a robot loop](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) |
+|---|---|---|
+| [![Gate crossing](docs/apps/people.png)](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) | [![Stockpile](docs/apps/measurement.png)](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | [![Loop](docs/apps/robotics.png)](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) |
+
+[Browse all six synthetic demos and videos](https://makephysical-netizen.github.io/sr18-studio/apps/) · [Credits](docs/apps/NOTICE.txt)
+
 [**Find a glass reflection plane and filter LiDAR ghosts before tracking and mapping**](docs/reflection/backend/) · [Download Python examples](https://makephysical-netizen.github.io/sr18-studio/reflection/reflection-python.zip)
 
 [**Compare Indoor clipping and Smart reflection filtering**](https://makephysical-netizen.github.io/sr18-studio/reflection/) · [Download the offline JavaScript lab](https://makephysical-netizen.github.io/sr18-studio/reflection/reflection-lab.zip). Test synthetic glass reflections at different heights and export PCD files. Experimental, for visual inspection only.
