@@ -63,7 +63,7 @@ pre{background:#10283b;color:#effbf7;padding:18px;font-size:.92rem;border-radius
 </head>
 <body><nav><a href="index.html">SR18 Studio / Industry cases</a><a href="../checks/">Check a CSV</a><a href="../apps/index.html">All demos</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a></nav>
 <main><header><small>Transport analytics · Synthetic case 05</small><h1>Four crossings. Which lane carried more traffic?</h1><p>A transport analyst wants a count by lane and one speed per crossing. A speed that stays on screen for several seconds still belongs to a single event.</p>
-<div class="actions"><a href="#experiment" class="btn primary">Compare the samples</a><a href="../checks/lane-counts.html">Open my CSV</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.0/SR18-Cases-1.1.zip">Download all six cases</a></div></header>
+<div class="actions"><a href="#experiment" class="btn primary">Compare the samples</a><a href="../checks/lane-counts.html">Open my CSV</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Cases-1.1.1.zip">Download all six cases</a></div><details class="download-mirror"><summary>Download not starting?</summary><p class="small">Try a direct copy from this site. <a href="../downloads/SR18-Cases-1.1.1.zip" download>All six cases and videos · 4.3 MiB</a></p></details></header>
 <section class="case-lab" id="experiment" aria-labelledby="lab-title">
 <small>Norfair · Synthetic test · No installation</small>
 <h2 id="lab-title">Should a predicted position count as a passing vehicle?</h2>
@@ -133,13 +133,13 @@ python norfair_lanes.py &gt; norfair_lanes.csv</code></pre>
 <p>Each potential match needs the same lane, positive travel direction and a time inside the observation interval. The left endpoint is excluded and the right endpoint included. Each reference mark can be used only once. A match leaves the review flag intact.</p></details>
 <details><summary>What the five runs test and how to reproduce them</summary>
 <p>This teaching example replays fixed results from Norfair, with synthetic positions and a gate at 0 m. Only a fresh detection updates the last observed position. A prediction stays pending. A fresh position across the gate from the same track in the same lane can create one candidate across a gap of up to six 100 ms intervals. This limit belongs to this example. A recycled ID or an unseen turn can still mislead a tracker.</p>
-<p>The frame log describes lane 2 and the running totals for both lanes. It cannot be reconstructed from cumulative counts. The two original counter CSVs and ten regression tests are in the companion ZIP. The six-case 1.1 ZIP is unchanged.</p>
+<p>The frame log describes lane 2 and the running totals for both lanes. It cannot be reconstructed from cumulative counts. The two original counter CSVs and ten regression tests are in the companion ZIP. The full 1.1.1 package includes both extra exercises.</p>
 <p>To reproduce, extract the companion ZIP. In that folder, use an isolated Python 3.12 environment. The example itself runs in a browser without installation.</p>
 <pre class="ev-cmd">python -m pip install numpy==1.26.4 norfair==2.3.0
 python norfair_gap_audit.py
 python test_gap_audit.py</pre>
 <p>Each simulation covers 101 time points. These examples cannot establish detection accuracy or guide vehicle control.</p></details>
-<div class="ev-links"><a href="recipes/SR18-Traffic-Gaps-1.0.zip" download class="ev-save">Download five runs and code</a><a href="figures/traffic-evidence.png" >Compare both outcomes</a><a href="recipes/norfair_gap_audit.py" download>Python example</a><a href="recipes/track_evidence.csv" download>Frame log CSV</a></div>
+<div class="ev-links"><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Traffic-Gaps-1.0.zip" rel="noreferrer" class="ev-save">Download five runs and code</a><a href="figures/traffic-evidence.png" >Compare both outcomes</a><a href="recipes/SR18-Traffic-Gaps-1.0.zip" download>Direct ZIP mirror</a><a href="recipes/norfair_gap_audit.py" download>Python example</a><a href="recipes/track_evidence.csv" download>Frame log CSV</a></div>
 <p class="ev-fine">Open the frame log in a spreadsheet to see track IDs and predictions. For Quick Checks, use the <a href="recipes/csv/norfair_lanes-gap.csv" download>two-lane count CSV</a>.</p>
 <p class="ev-fine">Inspired by <a href="https://github.com/tryolabs/norfair/discussions/342#discussioncomment-20866748" rel="noreferrer">Norfair community feedback</a>. Would your tally mark unresolved intervals differently? Please share only made-up examples. <a href="recipes/NOTICE.txt" >Credits and terms</a>.</p>
 </section>

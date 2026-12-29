@@ -18,7 +18,7 @@ pre{background:#10283b;color:#effbf7;padding:18px;font-size:.92rem;border-radius
 </head>
 <body><nav><a href="index.html">SR18 Studio / Industry cases</a><a href="../checks/">Check a CSV</a><a href="../apps/index.html">All demos</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a></nav>
 <main><header><small>Warehouse operations · Synthetic case 02</small><h1>Did a pallet stay, or just pass through?</h1><p>A dispatch dashboard should show a pallet left in a staging bay. A brief pass through the neighboring bay can otherwise make both spaces look occupied.</p>
-<div class="actions"><a href="#experiment" class="btn primary">Compare the samples</a><a href="../checks/pallet-bays.html">Open my CSV</a><a href="#bay-telemetry">What to show during a gap</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.0/SR18-Cases-1.1.zip">Download all six cases</a></div></header>
+<div class="actions"><a href="#experiment" class="btn primary">Compare the samples</a><a href="../checks/pallet-bays.html">Open my CSV</a><a href="#bay-telemetry">What to show during a gap</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Cases-1.1.1.zip">Download all six cases</a></div><details class="download-mirror"><summary>Download not starting?</summary><p class="small">Try a direct copy from this site. <a href="../downloads/SR18-Cases-1.1.1.zip" download>All six cases and videos · 4.3 MiB</a></p></details></header>
 <section class="case-lab" id="experiment" aria-labelledby="lab-title">
 <small>SQLite · Synthetic test · No installation</small>
 <h2 id="lab-title">Did a short pass look like a stored pallet?</h2>
@@ -58,7 +58,7 @@ pre{background:#10283b;color:#effbf7;padding:18px;font-size:.92rem;border-radius
 <p>At 5.0 s both bays show a return. Five readings are missing between 4.2 and 4.8 s, so both timers have run for only 0.2 s. The display should say <strong>waiting</strong>. A zero alone could send someone to the wrong bay.</p>
 <p><a href="#experiment">Try the original comparison above</a> with <b>Add a 600 ms gap</b>. The guide below always shows a 0.5 s rule.</p>
 <a href="figures/bay-states.png"><img loading="lazy" src="figures/bay-states.png" width="1320" height="756" alt="Bay A qualifies first. Five observations are missing. A and B restart at 4.8 seconds and qualify together at 5.3 seconds."></a>
-<div class="actions"><a class="btn primary" download href="recipes/SR18-Bay-States-1.0.zip">Download offline guide, CSV and JSON</a><a href="recipes/bay-telemetry.json" download>Get 101 JSON updates</a><a href="recipes/bay_telemetry.py" download>Get Python file</a></div>
+<div class="actions"><a class="btn primary" rel="noreferrer" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Bay-States-1.0.zip">Download offline guide, CSV and JSON</a><a href="recipes/bay-telemetry.json" download>Get 101 JSON updates</a><a href="recipes/SR18-Bay-States-1.0.zip" download>Direct ZIP mirror</a><a href="recipes/bay_telemetry.py" download>Get Python file</a></div>
 <h3>Choose a time to see the message</h3>
 <p>Each row shows how many bays meet the 0.5 s rule. Open a row to compare with uninterrupted input. All dates are illustrative, starting on 1 January 2026 at 00:00 UTC.</p>
 <details data-sample="42"><summary><span class="bay-time">4.2 s</span> <b class="bay-wait">1 / 2</b> A has qualified. B has just arrived.</summary>

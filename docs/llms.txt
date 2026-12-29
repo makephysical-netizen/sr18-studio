@@ -25,7 +25,7 @@ These tools read events or observations locally. The included examples are simul
 
 ## [Industry cases with Python checks](https://makephysical-netizen.github.io/sr18-studio/cases/)
 
-[Download all six cases](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.0/SR18-Cases-1.1.zip). Extract and open START.html. The six simulations include 14 comparison files and 18 browser tests. The Python code is optional.
+[Download all six cases](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Cases-1.1.1.zip). Extract and open START.html. The six simulations include 14 comparison files, 18 browser tests and two exercises on missing observations. The Python code is optional.
 
 
 - [LiDAR people counting at a store entrance](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · 1 entry · 1 exit · supervision
@@ -140,3 +140,8 @@ The Capture Quality code and guide are MIT. Its original synthetic data and expe
 The macOS app is a local preview. The public downloads include no manufacturer SDK.
 
 - [Interactive LiDAR field notes](https://makephysical-netizen.github.io/sr18-studio/notes/): nine short videos, interactive scenes and offline ZIP files.
+
+## Missing observations
+
+- [Norfair crossing review](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html#crossing-evidence) compares a turnback, a track change, a lost track and two controls.
+- [ThingsBoard warehouse telemetry](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html#bay-telemetry) separates missing readings, timers still running and completed stays.
