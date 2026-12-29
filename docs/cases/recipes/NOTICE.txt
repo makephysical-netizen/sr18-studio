@@ -26,3 +26,14 @@ by a public suggestion in the Norfair discussion. No comment text,
 contributor code or external recordings are included.
 https://github.com/tryolabs/norfair/discussions/342#discussioncomment-20866748
 https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html#crossing-evidence
+
+The offline time-series guide, example code, tests and original
+explanations in this supplement are MIT licensed. The synthetic
+warehouse CSVs, simulated events and chart are CC BY 4.0. The half-
+second dwell timer and missing samples extend the two-bay example.
+No field records, credentials or third-party libraries are included.
+The timestamps are invented for a local reproducibility exercise.
+The ThingsBoard name identifies the telemetry format. There is no
+affiliation, certification, live dashboard or server deployment.
+https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html#bay-telemetry
+https://thingsboard.io/docs/reference/http-api/telemetry/

@@ -1,0 +1,911 @@
+[
+  {
+    "ts": 1767225600000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225600900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225601000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225601100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225601200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225601300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225601400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225601500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225601600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225601700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225601800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225601900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225602900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225603900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225604000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225604100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225604200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225604300,
+    "values": {
+      "sim_observed": false,
+      "sim_bay_a": "UNKNOWN",
+      "sim_bay_b": "UNKNOWN",
+      "sim_count_label": "Unknown"
+    }
+  },
+  {
+    "ts": 1767225604400,
+    "values": {
+      "sim_observed": false,
+      "sim_bay_a": "UNKNOWN",
+      "sim_bay_b": "UNKNOWN",
+      "sim_count_label": "Unknown"
+    }
+  },
+  {
+    "ts": 1767225604500,
+    "values": {
+      "sim_observed": false,
+      "sim_bay_a": "UNKNOWN",
+      "sim_bay_b": "UNKNOWN",
+      "sim_count_label": "Unknown"
+    }
+  },
+  {
+    "ts": 1767225604600,
+    "values": {
+      "sim_observed": false,
+      "sim_bay_a": "UNKNOWN",
+      "sim_bay_b": "UNKNOWN",
+      "sim_count_label": "Unknown"
+    }
+  },
+  {
+    "ts": 1767225604700,
+    "values": {
+      "sim_observed": false,
+      "sim_bay_a": "UNKNOWN",
+      "sim_bay_b": "UNKNOWN",
+      "sim_count_label": "Unknown"
+    }
+  },
+  {
+    "ts": 1767225604800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225604900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225605000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225605100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225605200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "WAITING",
+      "sim_bay_b": "WAITING",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225605300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "QUALIFIED",
+      "sim_count_label": "2 / 2"
+    }
+  },
+  {
+    "ts": 1767225605400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "QUALIFIED",
+      "sim_count_label": "2 / 2"
+    }
+  },
+  {
+    "ts": 1767225605500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225605600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225605700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225605800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225605900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225606900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225607900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "QUALIFIED",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "1 / 2"
+    }
+  },
+  {
+    "ts": 1767225608000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225608900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609100,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609200,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609300,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609400,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609500,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609600,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609700,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609800,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225609900,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  },
+  {
+    "ts": 1767225610000,
+    "values": {
+      "sim_observed": true,
+      "sim_bay_a": "NO_RETURN",
+      "sim_bay_b": "NO_RETURN",
+      "sim_count_label": "0 / 2"
+    }
+  }
+]
