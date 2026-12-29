@@ -10,6 +10,19 @@ Independent hobby project by makephysical-netizen. These tools work locally. No 
 - [Five real KUCL VLP-16 scans and an azimuth check](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · CC BY 4.0 · independent captures, no SR18 data
 - [Six stationary PCD checks with Python and demo data](https://makephysical-netizen.github.io/sr18-studio/field/)
 
+## [Find a check from your CSV](https://makephysical-netizen.github.io/sr18-studio/checks/)
+
+[Single offline HTML](https://makephysical-netizen.github.io/sr18-studio/checks/SR18-Checks.html) · [ZIP with examples and expected output](https://makephysical-netizen.github.io/sr18-studio/checks/SR18-Quick-Checks.zip)
+
+These tools read events or observations locally. The included examples are simulations. Raw point clouds must be processed first.
+
+- [Did one visitor count twice?](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html) · Check door counts · [Offline ZIP](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.zip)
+- [Was that pallet left in the bay?](https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html) · Check storage bays · [Offline ZIP](https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.zip)
+- [The robot came back. Was the map right?](https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html) · Check a robot route · [Offline ZIP](https://makephysical-netizen.github.io/sr18-studio/checks/route-error.zip)
+- [How much material actually arrived?](https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html) · Compare pile volumes · [Offline ZIP](https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.zip)
+- [Which lane carried more traffic?](https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html) · Count by lane · [Offline ZIP](https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.zip)
+- [When did the visit become a dwell event?](https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html) · Review zone events · [Offline ZIP](https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.zip)
+
 ## [Industry cases with Python checks](https://makephysical-netizen.github.io/sr18-studio/cases/)
 
 - [LiDAR people counting at a store entrance](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · 1 entry · 1 exit

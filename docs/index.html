@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore SR18 point clouds, try zone counts and ROS 2 Jazzy exercises, test LiDAR placement, convert MCAP to PCD and CSV or inspect RAW and IMU timing.">
+<meta name="description" content="Open a PCD or CSV in your browser. Try six LiDAR checks for doorway counts, warehouse bays, robot drift, stockpile volume, traffic and dwell time. Includes ROS 2 tools.">
 <title>SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds</title>
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/">
 <meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/">
@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:alt" content="One real KUCL point cloud with 66 returns in a gold sector.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Where did 66 LiDAR returns go?", "description": "A height filter removes all 66 returns in a sector of one KUCL Velodyne scan. Switch it off to see the points again.", "thumbnailUrl": "https://makephysical-netizen.github.io/sr18-studio/tour/sector.jpg", "contentUrl": "https://makephysical-netizen.github.io/sr18-studio/tour/sector.mp4", "duration": "PT24S", "uploadDate": "2026-12-26T22:32:00+08:00", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Six LiDAR CSV checks","itemListElement":[{"@type":"ListItem","position":1,"name":"Count people entering and leaving a doorway","url":"https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html"},{"@type":"ListItem","position":2,"name":"Check occupied pallet bays and ignore brief passes","url":"https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html"},{"@type":"ListItem","position":3,"name":"Measure robot trajectory error beyond loop closure","url":"https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html"},{"@type":"ListItem","position":4,"name":"Measure stockpile volume and change after delivery","url":"https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html"},{"@type":"ListItem","position":5,"name":"Count vehicles by lane in a chosen time window","url":"https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html"},{"@type":"ListItem","position":6,"name":"Check dwell time and review zone entry events","url":"https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"}]}</script>
 <style>
   :root { color-scheme:dark; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0b1419; color:#e8f3f5; }
   * { box-sizing:border-box; }
@@ -62,8 +63,15 @@ details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
 </style>
 <main>
   <header><div><h1>SR18 Studio</h1><p>Independent LiDAR tools · No account or sensor required.</p></div>
-    <a href="start.html">All tasks →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip" style="font-weight:700">Download offline ZIP ↓</a>
-  </header><p><a href="notes/"><b>Nine interactive LiDAR experiments →</b></a> Watch an 18-second clip, try a setting or download the scene.</p>
+    <a href="start.html">All tasks →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip" style="font-weight:700">Original Studio offline kit ↓</a>
+  </header>
+  <section aria-label="Check a CSV" style="border:1px solid #48777c;border-radius:14px;padding:1rem;margin:1rem auto">
+  <h2 style="margin:0">Check your LiDAR CSV in a browser</h2>
+  <p>Try a simulated example or open your own track, event or measurement table. No installation or upload. For the ZIP, extract it and open <strong>START.html</strong>.</p>
+  <p><a href="checks/"><strong>Open my CSV or choose a task →</strong></a> · <a href="checks/SR18-Checks.html" download>Save all six as one HTML file · 210 KiB</a> · <a href="checks/SR18-Quick-Checks.zip" download>ZIP with samples · 239 KiB</a></p>
+  <p><a href="checks/doorway-counts.html">Check door counts</a> · <a href="checks/pallet-bays.html">Check storage bays</a> · <a href="checks/route-error.html">Check a robot route</a> · <a href="checks/volume-change.html">Compare pile volumes</a> · <a href="checks/lane-counts.html">Count by lane</a> · <a href="checks/zone-events.html">Review zone events</a></p>
+  </section>
+<p><a href="notes/"><b>Nine interactive LiDAR experiments →</b></a> Watch an 18-second clip, try a setting or download the scene.</p>
 <section class="showcase" aria-label="LiDAR examples"><div class="lead"><div>
  <div class="eyebrow">REAL SCAN　/　24 SECOND DEMO</div>
  <h2>Is that gap really there?</h2>

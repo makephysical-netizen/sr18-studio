@@ -1,5 +1,24 @@
 # SR18 Studio
 
+## Six LiDAR checks you can run in a browser
+
+**[Try a sample or open a CSV](https://makephysical-netizen.github.io/sr18-studio/checks/)** · [Download one HTML file · 210 KiB](https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Checks.html) · [Get the ZIP with samples and expected results · 239 KiB](https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Quick-Checks.zip)
+
+**Try this first.** [Open the shop doorway](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html). One simulated shopper walks in and turns back. You should see **1 entry and 1 exit**. Select **Move line to 2 m**. Both fall to zero because the shopper turns at 1.5 m. Select **Reset** to try another line.
+
+| What do you need to know? | Open the check | What to look for |
+| --- | --- | --- |
+| Did someone cross the door twice? | [People counting](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html) | Entries and exits count movements. One person can produce both. |
+| Was a pallet left in the bay? | [Warehouse occupancy](https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html) | Compare peak occupancy with the final reading. |
+| Can a robot come home and still drift? | [Trajectory error](https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html) | The sample ends at zero error but misses a corner by 49 cm. |
+| How much material arrived? | [Stockpile volume change](https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html) | Check the change against a shared base and survey area. |
+| How many vehicles passed? | [Traffic by lane](https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html) | Subtract the starting counter from the last reading. |
+| Did a stay exceed the time limit? | [Zone dwell events](https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html) | Check the threshold and watch for gaps in each anonymous track. |
+
+For the ZIP, extract it and open **START.html**. Compare **Export result CSV** with the corresponding file in `samples/`. You can use a [doorway CSV](https://makephysical-netizen.github.io/sr18-studio/apps/people.csv) or your own observation, event or track table. The [release notes](https://github.com/makephysical-netizen/sr18-studio/releases/tag/quick-checks-v1.0.0) include checksums. [Share a reproducible example](https://github.com/makephysical-netizen/sr18-studio/discussions/6) using made-up rows and no private site data.
+
+Open the HTML file in your browser. No account, sensor or installation is needed. Choose a simulated example or drop in an observation or event CSV. If your headers or units differ, use **Match your columns** and check three sample rows before applying. The file stays on your device. [Have a PCD scan?](https://makephysical-netizen.github.io/sr18-studio/scan-check/) · [Connect an SR18](https://makephysical-netizen.github.io/sr18-studio/connect/) · [All tasks](https://makephysical-netizen.github.io/sr18-studio/start.html)
+
 [**Nine 18-second LiDAR experiments**](https://makephysical-netizen.github.io/sr18-studio/notes/) · [Download all nine](https://github.com/makephysical-netizen/sr18-studio/releases/download/field-notes-v1.0/SR18-Field-Notes-02-10.zip)
 
 Glass reflections, mapping, sensor placement, people, volume, warehouse bays, traffic, camera color and cross-brand PCD. Eight simulations and one KUCL scan with a transformed copy.
