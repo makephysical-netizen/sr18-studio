@@ -1,0 +1,17 @@
+SR18 Studio / Six reproducible checks
+Personal project by makephysical-netizen. The maintainer works at Benewake.
+These examples are independent of the vendor and the named open-source projects.
+AI assisted with the examples, explanations and validation.
+
+Code and original guide text in this folder are under MIT. See LICENSE.txt.
+All CSVs and figures here are simulations under CC BY 4.0. They adapt or
+extend Six LiDAR labs by makephysical-netizen with controlled input changes,
+library cross-checks and alternative results. No field recordings are included.
+Originals https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/apps
+Examples https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/cases/recipes
+License https://creativecommons.org/licenses/by/4.0/
+Credit the original and this adaptation, link to the license and indicate changes.
+
+No external dependencies are bundled. Each remains under its own license.
+For education and offline analysis only. Do not use these examples for
+protective functions, access decisions, vehicle control or billing.

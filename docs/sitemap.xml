@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality-zh.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html</loc></url>
@@ -21,13 +21,13 @@
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/field/</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/real-scans/</loc></url>
 <url><loc>https://makephysical-netizen.github.io/sr18-studio/scan-check/</loc></url>
@@ -48,11 +48,11 @@
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/traffic.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/color.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/brands.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

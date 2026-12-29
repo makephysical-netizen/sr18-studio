@@ -1,0 +1,50 @@
+name: Case or CSV checker feedback
+description: Tell us where a sample or a CSV check was hard to use, or where the numbers differed.
+title: "[Case] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying a case. A short description and a value are enough.
+        This report will be public. Please leave out recordings, real tracks, sites, faces, account details and customer data.
+        To share a successful run, [join the discussion](https://github.com/makephysical-netizen/sr18-studio/discussions/6).
+  - type: dropdown
+    id: task
+    attributes:
+      label: Which check did you try?
+      options:
+        - Doorway counts
+        - Pallet bay occupancy
+        - Robot trajectory error
+        - Stockpile volume
+        - Vehicle counts by lane
+        - Zone dwell
+        - Finding or downloading the tools
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Searching for a case or finding the download
+        - Extracting the ZIP or opening START.html
+        - Trying an example online
+        - Opening or matching CSV columns
+        - Understanding or exporting a result
+        - Reproducing it in Python
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What did you try and what happened?
+      description: Use Copy sample details on the public example, or describe a short sequence and the actual result. If helpful, include the browser or package version.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+      description: A value, a clearer explanation or a missing step all help. Please use invented rows only.

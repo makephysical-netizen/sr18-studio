@@ -25,12 +25,15 @@ These tools read events or observations locally. The included examples are simul
 
 ## [Industry cases with Python checks](https://makephysical-netizen.github.io/sr18-studio/cases/)
 
-- [LiDAR people counting at a store entrance](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · 1 entry · 1 exit
-- [Pallet occupancy with a LiDAR dwell filter](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html) · 1 occupied bay at 5 s
-- [LiDAR SLAM loop closure and heading error](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html) · 0.49 m peak error
-- [Stockpile volume change from two LiDAR scans](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) · +1.02 m³
-- [Two-lane vehicle counts and speed from LiDAR tracks](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) · 3 in lane 1 · 1 in lane 2
-- [LiDAR zone monitoring with a dwell threshold](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) · 1 event at 5 s
+[Download all six cases](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.0/SR18-Cases-1.1.zip). Extract and open START.html. The six simulations include 14 comparison files and 18 browser tests. The Python code is optional.
+
+
+- [LiDAR people counting at a store entrance](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · 1 entry · 1 exit · supervision
+- [Pallet occupancy with a LiDAR dwell filter](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html) · 1 occupied bay at 5 s · SQLite
+- [LiDAR SLAM loop closure and heading error](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html) · 0.49 m peak error · Open3D
+- [Stockpile volume change from two LiDAR scans](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) · +1.02 m³ · PyVista
+- [Two-lane vehicle counts and speed from LiDAR tracks](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) · 3 in lane 1 · 1 in lane 2 · Norfair
+- [LiDAR zone monitoring with a dwell threshold](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) · 1 event at 5 s · GeoPandas
 
 ## Six application exercises with synthetic CSV files and videos
 
