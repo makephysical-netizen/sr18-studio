@@ -116,6 +116,8 @@ Each example uses synthetic data. Start with the interactive result, then open t
 | [Transport analytics](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) | Four crossings. Which lane carried more traffic? | 3 in lane 1 · 1 in lane 2 |
 | [Facilities monitoring](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) | When should a visit become a dwell event? | 1 event at 5 s |
 
+**What if a vehicle turns back during a data gap?** [Compare five Norfair runs](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html#crossing-evidence). One prediction crosses the line in two very different situations. See why three counted passes stay at three. [Offline comparison, CSV and Python tests](https://makephysical-netizen.github.io/sr18-studio/cases/recipes/SR18-Traffic-Gaps-1.0.zip). This supplement uses synthetic tracks.
+
 **[Try six LiDAR applications](https://makephysical-netizen.github.io/sr18-studio/apps/)** · [Download all six for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs.zip) · [Checksums](https://makephysical-netizen.github.io/sr18-studio/apps/SHA256SUMS.txt)
 
 Run an interactive exercise in a browser, watch the short video or change one parameter and export a CSV. These simplified examples use synthetic tracks and shapes. They require no sensor or installation.

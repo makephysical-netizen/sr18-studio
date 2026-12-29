@@ -15,3 +15,14 @@ Credit the original and this adaptation, link to the license and indicate change
 No external dependencies are bundled. Each remains under its own license.
 For education and offline analysis only. Do not use these examples for
 protective functions, access decisions, vehicle control or billing.
+
+This companion adds independent Norfair simulations, an event audit,
+an interactive comparison and tests. Code, tests and original guide
+text are MIT licensed. Generated examples, tables and charts are
+CC BY 4.0, adapted from the traffic example credited above.
+
+The review interval, turnback control and tally checks were prompted
+by a public suggestion in the Norfair discussion. No comment text,
+contributor code or external recordings are included.
+https://github.com/tryolabs/norfair/discussions/342#discussioncomment-20866748
+https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html#crossing-evidence
