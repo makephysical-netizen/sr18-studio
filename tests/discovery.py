@@ -24,6 +24,8 @@ class Page(HTMLParser):
         super().__init__()
         self.meta, self.canonical, self.links = {}, [], set()
         self.has_h1 = False
+        self.preview_labels = {}
+        self.description_count = 0
         self.url = url
         self.feed(local(url).read_text(encoding="utf-8"))
         self.close()
@@ -35,6 +37,13 @@ class Page(HTMLParser):
             self.canonical.append(href)
         if tag == "meta":
             self.meta[props.get("name") or props.get("property")] = props.get("content", "")
+            if props.get("name") == "description":
+                self.description_count += 1
+        if tag == "img":
+            assert "alt" in props, (self.url, props.get("src"))
+            src = props.get("src", "")
+            if self.url == BASE and src.startswith("apps/") and src.endswith(".png"):
+                self.preview_labels[src] = (props["alt"] or "").strip()
         if tag == "h1":
             self.has_h1 = True
         if tag == "a" and href:
@@ -50,9 +59,19 @@ def main():
     urls = [n.text for n in ET.parse(ROOT / "sitemap.xml").iter() if n.tag.endswith("}loc")]
     assert len(urls) == len(set(urls)) and BASE in urls
     pages = {url: Page(url) for url in urls}
+    labels = pages[BASE].preview_labels
+    assert set(labels) == {f"apps/{key}.png" for key in
+                           ("people", "warehouse", "robotics", "measurement", "traffic", "safety")}
+    assert all(labels.values()) and len(set(labels.values())) == 6
+    descriptions = set()
     for url, page in pages.items():
         assert page.canonical == [url], (url, page.canonical)
-        assert page.has_h1 and page.meta.get("description", "").strip(), url
+        assert page.has_h1 and page.description_count == 1, url
+        text = page.meta["description"].strip()
+        # Keep search summaries within Bing Webmaster Tools' suggested range.
+        assert 25 <= len(text) <= 160, (url, len(text))
+        assert text not in descriptions, ("repeated description", url)
+        descriptions.add(text)
         for key in ("robots", "googlebot", "bingbot"):
             assert "noindex" not in page.meta.get(key, "").lower(), url
     depths, queue = {BASE: 0}, deque([BASE])

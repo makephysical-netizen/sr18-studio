@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality-zh.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality-report-en.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/quality-report-zh.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/ros2-mcap.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/ros2-mcap-zh.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/mount-planner.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/offline-lab.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/mount-planner.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/offline-lab.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/offline-lab-guide.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/start.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/start.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/scan-gaps.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/room-map.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/apps/</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html</loc></url>
@@ -33,21 +33,21 @@
 <url><loc>https://makephysical-netizen.github.io/sr18-studio/scan-check/</loc></url>
 <url><loc>https://makephysical-netizen.github.io/sr18-studio/replay/</loc></url>
 <url><loc>https://makephysical-netizen.github.io/sr18-studio/replay/guide.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/live-ros2/</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/live-ros2/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/vehicle-path/</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/live-ros2/draw.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/connect/</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/reflection/</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/glass.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/room.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/placement.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/glass.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/room.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/placement.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/people.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/volume.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/volume.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/warehouse.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/traffic.html</loc></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/color.html</loc></url>
-  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/brands.html</loc></url>
+  <url><loc>https://makephysical-netizen.github.io/sr18-studio/notes/brands.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html</loc><lastmod>2026-12-29</lastmod></url>
