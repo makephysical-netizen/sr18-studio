@@ -1,10 +1,22 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Indoor and Smart | LiDAR reflection lab</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LiDAR glass reflections and ghost points | SR18 Studio</title>
+<meta name="description" content="Compare a glass reflection with a real object behind the glass. Try Indoor and Smart filters on a simulated LiDAR scan, pause the view and export a PCD.">
+<link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/reflection/">
+<meta property="og:title" content="Which LiDAR points are glass reflections?">
+<meta property="og:description" content="Pause a simulated scan and see which returns disappear when you clip the far side or check for mirror matches.">
+<meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/reflection/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/notes/02.jpg">
+<meta property="og:image:alt" content="A simulated track, a possible mirror image across a glass panel and a separate object beyond it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="filter.css">
-<style>body{background:#071620;color:#def1fb;font:16px/1.5 system-ui;margin:3vw auto;width:min(1120px,94vw)}a{color:#75dcc0}h1{margin:0}#reflection-demo{margin-top:22px}</style>
-<h1>LiDAR reflection lab</h1>
+<style>body{background:#071620;color:#def1fb;font:16px/1.5 system-ui;margin:3vw auto;width:min(1120px,94vw)}h1{margin:0}a{color:#75dcc0}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}#reflection-demo{margin-top:22px}</style></head><body>
+<nav aria-label="More LiDAR tools"><a href="../">SR18 Studio</a> · <a href="../notes/glass.html">Watch the glass example</a></nav>
+<h1>Which LiDAR points are glass reflections?</h1>
 
 <p><a href="reflection-python.zip" download>Download automatic reflection-plane detection for Python</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/reflection/backend">Use in live applications</a></p>
 <p>One simulated room, one glass partition. Indoor clips the far side. Smart compares reflected positions over time. The independent object beyond the partition should remain in Smart. Compare both with Raw, pause and save a PCD.</p>
 <p>To find a likely reflection boundary in your own scans, run <code>python suggest.py room.npz</code> in the Python kit. The browser demo below uses a fixed plane.</p><div id="reflection-demo"></div>
 <p><a href="reflection-lab.zip" download>Download offline lab and JavaScript filter</a> · <a href="SHA256SUMS.txt">SHA-256</a></p><p>All data here is synthetic. For fixed, sensor-centred XYZI frames see <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/reflection">integration notes</a>. Not for safety decisions.</p>
-<script src="filter.js"></script><script src="example.js"></script><script src="panel.js"></script></html>
+<h2>Could a second track change your count?</h2>
+<p>Compare the same scene before and after filtering. Check that the real object behind the glass still has a track. If you already have a table of tracked positions or visits, <a href="../checks/doorway-counts.html">check doorway crossings</a> or <a href="../checks/zone-events.html">inspect time in a zone</a>. These separate CSV exercises start with their own simulated tracks. They do not read the PCD from this page.</p>
+<script src="filter.js"></script><script src="example.js"></script><script src="panel.js"></script></body></html>
