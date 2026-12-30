@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiDAR loop closure from PCD files | Vehicle Path · SR18 Studio</title>
 <meta name="description" content="Trace a level drive from LiDAR PCD scans with Python. Try a synthetic loop and export relative XY, yaw, an SVG map and a flat PLY overlay.">
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/vehicle-path/">
 <style>*{box-sizing:border-box}body{max-width:1080px;margin:4vh auto;padding:0 5%;color:#122f3b;font:17px/1.55 system-ui}section{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}h1{font-size:clamp(32px,4vw,55px);line-height:1.05;letter-spacing:-.04em}a{color:#026454}b,small{color:#056859}figure{margin:0}canvas,input{width:100%;accent-color:#007163}canvas,pre,.btn{border-radius:12px}.btn{display:inline-block;color:white;background:#006257;text-decoration:none;padding:11px 16px;font-weight:600}pre{background:#092333;color:#b6f8eb;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #bbc;margin:32px 0;padding:18px 0;font-size:14px}@media(max-width:740px){section{grid-template-columns:1fr}section>*{min-width:0}}</style>
-<a href="../start.html">← SR18 Studio</a><section><div><h1>Did the vehicle come back?</h1>
+</head><body><a href="../start.html">← SR18 Studio</a><section><div><h1>Did the vehicle come back?</h1>
 <p>Trace a drive from LiDAR scans. When two matches confirm a return near the start, compare the original and corrected tracks in a CSV.</p>
 <a class="btn" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/vehicle-path-v0.1.0/vehicle-path.zip">Download Python kit ↓</a>
 <p>0.1.0 preview · MIT · Runs locally with NumPy.</p></div>
@@ -32,4 +32,4 @@ ctx.fillStyle="white";ctx.font="20px system-ui";ctx.fillText("START",277,490);ct
 ctx.fillStyle="#ffc05e";ctx.beginPath();ctx.arc(...xy(path[n-1]),10,0,Math.PI*2);ctx.fill();
 document.getElementById("caption").textContent="Frame "+n+" / 121 · "+(n>=101?"Revisit confirmed at frame 101":"No confirmed revisit yet");
 }slider.oninput=draw;draw();
-</script></html>
+</script></body></html>

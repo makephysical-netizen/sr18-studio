@@ -6,6 +6,8 @@
 
 **Try this first.** [Open the shop doorway](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html). One simulated shopper walks in and turns back. You should see **1 entry and 1 exit**. Select **Move line to 2 m**. Both fall to zero because the shopper turns at 1.5 m. Select **Reset** to try another line.
 
+[![Six simulated LiDAR checks. One shopper enters and exits, the robot misses a corner by 49 cm, and four vehicles cross two lanes.](docs/apps/six-checks.png)](https://makephysical-netizen.github.io/sr18-studio/checks/)
+
 | What do you need to know? | Open the check | What to look for |
 | --- | --- | --- |
 | Did someone cross the door twice? | [People counting](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html) | Entries and exits count movements. One person can produce both. |
