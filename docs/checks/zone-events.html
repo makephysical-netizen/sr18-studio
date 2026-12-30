@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
-<title>Check dwell time and review zone entry events | SR18 Studio</title><meta name="description" content="Check zone dwell time in a local CSV. Try a three-second threshold and see how missing readings or a brief visit change event counts."><link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"><meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"><meta property="og:type" content="website"><meta property="og:title" content="Check dwell time and review zone entry events | SR18 Studio"><meta property="og:description" content="Check zone dwell time in a local CSV. Try a three-second threshold and see how missing readings or a brief visit change event counts."><meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/apps/safety.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta property="og:image:alt" content="At five seconds, an anonymous simulated track has been inside the zone for three seconds."><meta name="twitter:card" content="summary_large_image">
+<title>LiDAR geofence dwell time from a zone CSV | SR18 Studio</title><meta name="description" content="Review entry and dwell events in a LiDAR zone CSV. Change the time threshold and see when a continuous visit qualifies. For offline review only."><link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"><meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"><meta property="og:type" content="website"><meta property="og:title" content="LiDAR geofence dwell time from a zone CSV | SR18 Studio"><meta property="og:description" content="Review entry and dwell events in a LiDAR zone CSV. Change the time threshold and see when a continuous visit qualifies. For offline review only."><meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/apps/safety.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta property="og:image:alt" content="At five seconds, an anonymous simulated track has been inside the zone for three seconds."><meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light;--bg:#f4f6f3;--ink:#142f37;--muted:#475f67;--green:#006753;--hair:#d5e1dc;--mint:#dcf5e9;--navy:#102c36;--paper:#fff;--amber:#965006;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -142,11 +142,23 @@ footer{margin-top:5px;border-top:1px solid #ccdad4;padding:20px 0 28px;justify-c
 .handoffs li[data-suggested]::before{content:'Suggested · ';color:var(--green);font-weight:700}
 .handoffs span{display:block;color:var(--muted);font-size:.87rem;margin-top:4px}
 @media print{.handoffs{display:none!important}}
+.csv-intro{margin-bottom:10px;gap:4px 16px}
+.csv-intro .over{margin:0}
+.csv-intro a{font-size:.92rem;font-weight:650;padding:5px 0}
+#first-csv,#bar{scroll-margin-top:14px}
+#first-csv h2{max-width:34ch}
+#first-csv pre{margin:.55rem 0 .7rem;padding:12px 14px;max-width:100%;overflow-x:auto;background:var(--navy);color:#e8fcf4;border-radius:9px;font: .85rem/1.65 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+#first-csv .expected{border-left:3px solid var(--green);padding:4px 0 4px 12px;margin-top:13px;color:var(--ink)}
+#first-csv .small{font-size:.86rem}
+#first-csv .controls{gap:8px}
+#run-starter{background:var(--green);color:white;border-color:var(--green)}
+#run-starter:hover{background:var(--navy)}
+@media print{#first-csv,.csv-intro a{display:none!important}}
 </style></head><body>
 <a class="skip" href="#input">Skip to file formats</a>
 <nav aria-label="Tools"><a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#006753"/><path d="M7 23 A12 12 0 1 1 29 23 M11 21 A8 8 0 1 1 25 21" stroke="#c2f6db" fill="none" stroke-width="1.7"/><path d="M18 20L26 9" stroke="#fff" stroke-width="2"/><circle cx="18" cy="20" r="2.8" fill="white"/><path d="M13 28h10" stroke="#fff" stroke-width="1.8"/></svg> SR18 Studio</a><a href="index.html">All six checks</a><a href="#input">CSV formats</a><a class="btn" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/zone-events.zip" rel="noreferrer">Download this tool ↓</a></nav>
 <main>
-<header><span class="over">06 / 06　/　Zone monitoring</span><h1 id="intro">When did the visit become a dwell event?</h1><p id="context">Compare stepping inside with staying long enough to log an event. Watch what a longer time threshold changes.</p></header>
+<header><div class="between csv-intro"><span class="over">06 / 06　/　LiDAR geofence dwell time</span><a href="#first-csv">Try a 5-row CSV ↓</a></div><h1 id="intro">When did the visit become a dwell event?</h1><p id="context">Compare stepping inside with staying long enough to log an event. Watch what a longer time threshold changes.</p></header>
 <section id="boot" class="panel"><h2>Check the example</h2><p>1 event at 5 s. The visit lasts six seconds. A seven-second threshold produces no dwell event. Expected result · 0 events.</p><p>For an interactive chart, open this HTML file in a current web browser with JavaScript enabled.</p></section>
 <div id="bar" class="toolbar" hidden><label class="file main">Open my CSV<input id="file" type="file" accept=".csv,text/csv" aria-label="Open my CSV on this device"></label><button id="template" type="button">Download sample CSV</button><button type="button" id="restore">Restore example</button><a class="small" href="#input">Which file can I use?</a></div>
 <div id="match-tool"></div><details class="handoffs" id="alternate-tool"><summary>Have a scan, recording or sensor instead?</summary><p class="small">These optional online tools open in another tab. Choose your file again there. This page never sends it.</p><ul><li data-handoff="pcd"><a target="_blank" rel="noopener noreferrer" href="https://makephysical-netizen.github.io/sr18-studio/scan-check/">One PCD or XYZ CSV ↗</a><span>Open Scan Check and draw a box around a region.</span></li><li data-handoff="pcds"><a target="_blank" rel="noopener noreferrer" href="https://makephysical-netizen.github.io/sr18-studio/replay/">Multiple PCD scans ↗</a><span>Play the sequence and check gaps between frames.</span></li><li data-handoff="tracks"><a target="_blank" rel="noopener noreferrer" href="https://makephysical-netizen.github.io/sr18-studio/offline-lab.html">Offline Lab tracks.csv ↗</a><span>Choose Open tracks CSV to inspect visits and missing observations.</span></li><li data-handoff="mcap"><a target="_blank" rel="noopener noreferrer" href="https://makephysical-netizen.github.io/sr18-studio/point-cloud-roundtrip.html">ROS 2 MCAP ↗</a><span>Follow the conversion guide for ring and timestamp checks.</span></li><li data-handoff="raw"><a target="_blank" rel="noopener noreferrer" href="https://makephysical-netizen.github.io/sr18-studio/quality.html">SR18 RAW or MCAP quality ↗</a><span>Run the local packet and timing checks using Python.</span></li><li data-handoff="connect"><a target="_blank" rel="noopener noreferrer" href="https://makephysical-netizen.github.io/sr18-studio/connect/">A sensor on my desk ↗</a><span>Check the connection, adapter and first point cloud.</span></li></ul></details>
@@ -178,6 +190,28 @@ footer{margin-top:5px;border-top:1px solid #ccdad4;padding:20px 0 28px;justify-c
 <details id="tableBox"><summary>Inspect result rows</summary><p id="size" class="small"></p><div class="dataframe" tabindex="0" aria-label="Scroll through calculated results"><table><thead id="heading"></thead><tbody id="rows"></tbody></table></div></details>
 </div></section>
 <p class="status" id="state" role="status"></p>
+<section class="panel guide split" id="first-csv" tabindex="-1" aria-labelledby="starter-heading">
+<div>
+<span class="over">From LiDAR to CSV</span>
+<h2 id="starter-heading">A brief visit near the time threshold</h2>
+<p>Export one inside or outside flag per tracked target at each observation. Use 1 inside the zone and 0 outside. Add an anonymous track ID for multiple targets. Use this for offline review only.</p>
+<p class="expected"><strong>What to expect</strong><br>The visit starts at 0.2 s. The first dwell event occurs at 0.6 s. Raise the threshold to 0.7 s and the visit ends before it qualifies.</p>
+</div>
+<div>
+<h3 id="starter-title">Synthetic example · 5 rows</h3>
+<pre id="starter-rows" tabindex="0" aria-labelledby="starter-title">time_s,inside,threshold_s,source
+0,0,0.4,synthetic
+0.2,1,0.4,synthetic
+0.4,1,0.4,synthetic
+0.6,1,0.4,synthetic
+0.8,0,0.4,synthetic</pre>
+<div class="controls" id="starter-actions" hidden>
+<button type="button" class="main" id="run-starter" aria-controls="results">Run these rows</button>
+<button type="button" id="save-starter">Download these rows</button>
+</div>
+<p class="small">This example replaces the chart. To try your data, remove the <b>source</b> column, replace the sample values and keep time in seconds. Choose <a href="#bar">Open my CSV</a>. Files stay on your device. <a href="#input">All supported formats</a></p>
+</div>
+</section>
 <section class="panel guide" id="input"><span class="over">Use your own data</span><h2>Which CSV should I open?</h2>
 <p>The timer starts at the first observed inside sample. A time gap restarts observation. Record missed observations separately from ordinary exits.</p><div class="split"><div><h3>Simple CSV</h3><code>time_s,inside</code><p>Use 1 inside the zone and 0 outside. Add track_id if needed. Optional threshold_s sets the dwell time. Multiple visits by one track can produce separate events.</p></div>
 <div><h3>Safety &amp; Security Studio · event CSV</h3><code>event_id,sensor_s,event,person</code><p>Provide one event per row. Use anonymous person IDs. Multiple events may refer to the same track. The activity log cannot recreate time spent outside the observed period.</p></div></div>
@@ -883,7 +917,7 @@ function mountCheck(DATA,start=null,route=null){
  const on=(id,event,fn)=>listen(get(id),event,fn);
  const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=String(text);return node};
  const task=DATA.task;
- let mapping='';
+ let mapping='',starterActive=false;
  const match=matchColumns(get('match-tool'),route?null:task,entry=>{
   seq++;working=false;
   if(route)return route(entry);
@@ -948,11 +982,11 @@ function mountCheck(DATA,start=null,route=null){
    for(let j=0;j<3;j++){put('l'+j,run.stats[j][0]);put('v'+j,run.stats[j][1])}
    put('reason',run.reason);
    const source=file.source||'';
-   put('badge',custom?(source==='synthetic'||source==='example'||source==='demo'?'Imported example':'Imported CSV'):'Simulated example');
+   put('badge',starterActive?'Synthetic CSV':custom?(source==='synthetic'||source==='example'||source==='demo'?'Imported example':'Imported CSV'):'Simulated example');
    get('badge').dataset.state=changed?'change':'base';
    put('sample',name+' · '+file.rows.length.toLocaleString('en-US')+' rows');
    put('caption',(file.knob?file.knob.label+' = '+round(v):'Recorded events and observations')+(file.gapAware?' · Break after '+gap+' s':''));
-   put('intro',custom?Quick.names[task]:DATA.hero);put('context',custom?'Check the detected layout, units and result. Your file stays on this device.':DATA.sub);put('eyebrow',custom?'Your data':'Try it');
+   put('intro',custom?Quick.names[task]:DATA.hero);put('context',starterActive?'This short example uses synthetic data. Change a setting to compare results.':custom?'Check the detected layout, units and result. Your file stays on this device.':DATA.sub);put('eyebrow',starterActive?'Short example':custom?'Your data':'Try it');
    put('panelTitle',custom?'Check your result':DATA.demo);
    put('hint',custom?DATA.tips[file.kind]:DATA.hint);
    put('audit','Input '+name+' · '+file.rows.length+' rows. '+get('caption').textContent+(file.kind==='line'?' · Deadband ±'+margin+' m':''));
@@ -960,11 +994,12 @@ function mountCheck(DATA,start=null,route=null){
    hide('signals',!run.notes.length);get('signals').replaceChildren(...run.notes.map(z=>el('p',z)));
    get('reset').disabled=!changed;
    hide('reset',!file.knob&&!file.gapAware);
-   put('state',custom?'Your file stays in this tab. Open another CSV or restore the example.':'Try the supplied example or load your own CSV. Nothing you open is sent to a server.');
+   put('state',starterActive?'Showing the short CSV. Choose Restore example to go back to the original chart.':custom?'Your file stays in this tab. Open another CSV or restore the example.':'Try the supplied example or load your own CSV. Nothing you open is sent to a server.');
    hide('results',false);draw();table();
   }catch(e){error(e)}
  }
- function load(text,filename,user,note=''){
+ function load(text,filename,user,note='',starter=false){
+  starterActive=starter;
   mapping=note;InputGuide.show('tool');
   hide('inline',true);file=Quick.parse(task,text);custom=user;name=filename;problems=false;
   get('gap').value='0.35';get('margin').value='0';get('advanced').open=false;
@@ -1009,10 +1044,28 @@ function mountCheck(DATA,start=null,route=null){
   }else hide('inline',true);
   update();
  });
+ // Both actions use the exact rows shown in the guide. No network request.
+ const starterText=()=>get('starter-rows').textContent.trimEnd()+'\n';
+ const starterName=DATA.task+'-starter.csv';
+ on('save-starter','click',()=>download(starterText(),starterName));
+ on('run-starter','click',()=>{
+  seq++;
+  working=false;
+  match.reset();
+  get('file').value='';
+  try{
+   load(starterText(),starterName,true,'Synthetic CSV from the short example below.',true);
+   const target=get(problems?'error':'results');
+   target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   (problems?target:get('bar')).scrollIntoView?.({block:'start'});
+  }catch(e){error(e)}
+ });
+ hide('starter-actions',false);
  on('file','change',ev=>handle(ev.target.files));
  on('restore','click',example);on('startover','click',example);
- for(const button of ['template','template2'])on(button,'click',()=>download(DATA.text,DATA.task+'-example.csv'));
- on('export','click',()=>{if(run&&!problems&&!working)download(arrayCSV([run.head,...run.body]),DATA.task+(custom?'-import':'-example')+'-results.csv')});
+ for(const button of ['template','template2'])on(button,'click',()=>starterActive?download(starterText(),starterName):download(DATA.text,DATA.task+'-example.csv'));
+ on('export','click',()=>{if(run&&!problems&&!working)download(arrayCSV([run.head,...run.body]),DATA.task+(starterActive?'-starter':custom?'-import':'-example')+'-results.csv')});
  on('tableBox','toggle',table);on('print','click',()=>{if(run&&!working&&!problems)window.print()});
  for(const e of ['dragenter','dragover','dragleave','drop'])listen(window,e,event=>{
   if(!event.dataTransfer||!Array.from(event.dataTransfer.types).includes('Files'))return;

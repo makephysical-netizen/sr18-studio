@@ -8,14 +8,16 @@
 
 [![Six simulated LiDAR checks. One shopper enters and exits, the robot misses a corner by 49 cm, and four vehicles cross two lanes.](docs/apps/six-checks.png)](https://makephysical-netizen.github.io/sr18-studio/checks/)
 
-| What do you need to know? | Open the check | What to look for |
-| --- | --- | --- |
-| Did someone cross the door twice? | [People counting](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html) | Entries and exits count movements. One person can produce both. |
-| Was a pallet left in the bay? | [Warehouse occupancy](https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html) | Compare peak occupancy with the final reading. |
-| Can a robot come home and still drift? | [Trajectory error](https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html) | The sample ends at zero error but misses a corner by 49 cm. |
-| How much material arrived? | [Stockpile volume change](https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html) | Check the change against a shared base and survey area. |
-| How many vehicles passed? | [Traffic by lane](https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html) | Subtract the starting counter from the last reading. |
-| Did a stay exceed the time limit? | [Zone dwell events](https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html) | Check the threshold and watch for gaps in each anonymous track. |
+**What does a LiDAR export look like?** Pick a short CSV in the last column. **Run these rows** updates the chart with the values shown. **Download these rows** saves the same synthetic example. For your own data, export tracks, counters or survey measurements first. [Open a raw PCD scan here](https://makephysical-netizen.github.io/sr18-studio/scan-check/).
+
+| What do you need to know? | Open the check | What to look for | Short CSV |
+| --- | --- | --- | --- |
+| Did someone cross the door twice? | [People counting](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html) | Entries and exits count movements. One person can produce both. | [3 rows](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html#first-csv) |
+| Was a pallet left in the bay? | [Warehouse occupancy](https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html) | Compare peak occupancy with the final reading. | [4 rows](https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html#first-csv) |
+| Can a robot come home and still drift? | [Trajectory error](https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html) | The full example misses a corner by 49 cm. The short CSV shows a 5 cm offset. | [3 rows](https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html#first-csv) |
+| How much material arrived? | [Stockpile volume change](https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html) | Check the change against a shared base and survey area. | [3 rows](https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html#first-csv) |
+| How many vehicles passed? | [Traffic by lane](https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html) | Subtract the starting counter from the last reading. | [3 rows](https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html#first-csv) |
+| Did a stay exceed the time limit? | [Zone dwell events](https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html) | Check the threshold and watch for gaps in each anonymous track. | [5 rows](https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html#first-csv) |
 
 **[Get all six cases and videos](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Cases-1.1.1.zip)** · **[Try 18 comparisons in your browser](https://makephysical-netizen.github.io/sr18-studio/cases/)** · [supervision](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html#experiment) · [SQLite](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html#experiment) · [Open3D](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html#experiment) · [PyVista](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html#experiment) · [Norfair](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html#experiment) · [GeoPandas](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html#experiment)
 
