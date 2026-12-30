@@ -69,6 +69,12 @@ This is a personal project. It is not an official release from the manufacturer.
 
 ## Six examples you can run
 
+[Open the pallet bays at 5 seconds](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html#t=5.0&p=2). Two pallets are visible, but only one bay counts as occupied. Change **Minimum time** to 0.5 seconds. Both now count.
+
+To let someone check a result, open **Share this moment** below the chart. **Copy replay link** saves the time and slider setting for this synthetic demo. **Copy with results** also includes the displayed values and the matching data row. For example, 5 seconds corresponds to data row 51, excluding the header. The link opens the public demo and works without a GitHub account.
+
+[What surprised you?](https://github.com/makephysical-netizen/sr18-studio/discussions/6) If you choose to comment, paste a public example and tell me what you expected. GitHub replies are public and require sign-in. Keep private files and site information out of the thread.
+
 Each example uses synthetic data. Start with the interactive result, then open the Python walkthrough to see how it was calculated.
 
 | Task | Browser demo | Python and CSV |
@@ -76,11 +82,11 @@ Each example uses synthetic data. Start with the interactive result, then open t
 | People counting | [Check how a return trip changes entry and exit counts.](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/people.csv) |
 | Warehouse occupancy | [Measure how long a pallet bay stays occupied.](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse.csv) |
 | Robot mapping | [Find heading errors that a closed loop can hide.](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/robotics.csv) |
-| Stockpile volume | [See how a missing surface affects a volume estimate.](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/measurement.csv) |
+| Stockpile volume | [Compare stockpile volume as the peak rises or falls.](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/measurement.csv) |
 | Vehicle counting | [Count vehicles in two lanes without double counting.](https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/traffic.csv) |
 | Zone dwell time | [Check how long a target stays inside a defined zone.](https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html) | [Walkthrough](https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html) · [CSV](https://makephysical-netizen.github.io/sr18-studio/apps/safety.csv) |
 
-[Download all six demos for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs.zip) · [Use a real Velodyne scan](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · [Report a problem](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose)
+[Download all six demos for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs-1.1.zip) · [Use a real Velodyne scan](https://makephysical-netizen.github.io/sr18-studio/real-scans/) · [Report a problem](https://github.com/makephysical-netizen/sr18-studio/issues/new/choose)
 
 **Limits.** The live reader needs a running ROS 2 driver. Scene labels are experimental. Moving carts and stacks of boxes can resemble a person. A gap under a lintel can be missed. Do not use these examples for safety or vehicle control.
 
@@ -126,18 +132,18 @@ Each example uses synthetic data. Start with the interactive result, then open t
 
 **What if a vehicle turns back during a data gap?** [Compare five Norfair runs](https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html#crossing-evidence). One prediction crosses the line in two very different situations. See why three counted passes stay at three. [Offline comparison, CSV and Python tests](https://github.com/makephysical-netizen/sr18-studio/releases/download/industry-cases-v1.1.1/SR18-Traffic-Gaps-1.0.zip). This supplement uses synthetic tracks.
 
-**[Try six LiDAR applications](https://makephysical-netizen.github.io/sr18-studio/apps/)** · [Download all six for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs.zip) · [Checksums](https://makephysical-netizen.github.io/sr18-studio/apps/SHA256SUMS.txt)
+**[Try six LiDAR applications](https://makephysical-netizen.github.io/sr18-studio/apps/)** · [Download all six for offline use](https://makephysical-netizen.github.io/sr18-studio/apps/six-lidar-labs-1.1.zip) · [Checksums](https://makephysical-netizen.github.io/sr18-studio/apps/SHA256SUMS.txt)
 
 Run an interactive exercise in a browser, watch the short video or change one parameter and export a CSV. These simplified examples use synthetic tracks and shapes. They require no sensor or installation.
 
-| Task | Default result |
+| Replay a specific moment | Result at that moment |
 | --- | --- |
-| [Count doorway crossings](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html) | One entry and one exit |
-| [Check pallet occupancy](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html) | Only bay A qualifies at 5 s |
-| [Check robot loop closure](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html) | Zero endpoint error with 0.49 m peak error |
-| [Measure stockpile change](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html) | A gain of 1.02 m³ |
-| [Count vehicles in two lanes](https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html) | Three crossings in lane 1 and one in lane 2 |
-| [Review a zone dwell event](https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html) | A dwell event at 5 s |
+| [Count doorway crossings](https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html#t=10.0&p=0) | One entry and one exit |
+| [Check pallet occupancy](https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html#t=5.0&p=2) | Only bay A qualifies at 5 s |
+| [Check robot loop closure](https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html#t=5.0&p=5) | The far corner misses by 0.49 m. Select **Show result** to see the endpoint match. |
+| [Measure stockpile change](https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html#t=10.0&p=1.3) | A gain of 1.02 m³ |
+| [Count vehicles in two lanes](https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html#t=2.0&p=0) | One crossing in lane 1 at 14.4 km/h. Select **Show result** to see all four crossings. |
+| [Review a zone dwell event](https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html#t=5.0&p=3) | A dwell event at 5 s |
 
 **[Choose a task by file or tool](https://makephysical-netizen.github.io/sr18-studio/start.html)** · [Rotate a 3D sample](https://makephysical-netizen.github.io/sr18-studio/#cloud) · [Get the developer kit](#sr18-studio-developer-kit-010)
 

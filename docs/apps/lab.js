@@ -33,7 +33,33 @@ function sample(id,t,p){
  return [t,p,+(t>=2&&t<8),Math.max(0,Math.min(6,t-2)),+(p<=6&&t>=2+p)];
 }
 const cars=[[2,1,4],[4,2,-3],[6,1,5],[8,1,4]];
-if(typeof module!=='undefined')module.exports={sample,config};
+// A replay contains two public slider values. Accept exactly the steps shown in this lab.
+const replayPages = {
+ people: 'lidar-people-counting', warehouse: 'warehouse-bay-occupancy',
+ robotics: 'robot-loop-closure', measurement: 'stockpile-volume',
+ traffic: 'traffic-counting', safety: 'zone-dwell-time'
+};
+function replayFrame(id, hash) {
+ if (!Object.hasOwn(replayPages, id) || typeof hash !== 'string' || hash.length > 26) return null;
+ const match = /^#t=(10(?:\.0)?|[0-9](?:\.[0-9])?)&p=(-?(?:0|[1-9][0-9]?)(?:\.[0-9]{1,2})?)$/.exec(hash);
+ if (!match) return null;
+ const t = Number(match[1]), p = Number(match[2]), rule = config[id];
+ const low = Math.round(rule[4]*100), step = Math.round(rule[6]*100);
+ if (p < rule[4] || p > rule[5] || (Math.round(p*100)-low) % step !== 0) return null;
+ return {t, p: p || 0};
+}
+function replayLink(id, t, p) {
+ if (typeof t !== 'number' || typeof p !== 'number') throw new RangeError('Invalid replay values');
+ const fragment = '#t='+t.toFixed(1)+'&p='+p;
+ const check = replayFrame(id, fragment);
+ if (!check || check.t !== t || check.p !== p) throw new RangeError('Unsupported replay step');
+ // Do not copy a local file name, a query string or a user-provided URL.
+ return 'https://makephysical-netizen.github.io/sr18-studio/apps/'+replayPages[id]+'.html'+fragment;
+}
+function csvSample(id, t, p) {
+ return sample(id, t, p).map(v => v == null ? '' : +v.toFixed(6)).join(',');
+}
+if(typeof module!=='undefined')module.exports={sample,config,replayLink,replayFrame,csvSample};
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id),id=document.body.dataset.task,d=config[id];
  const canvas=$('scene'),c=canvas.getContext('2d');
@@ -113,25 +139,90 @@ if(typeof document!=='undefined'){
   return metrics;
  }
  let timer=null;
+ let onFrame=()=>{};
  const pause=()=>{clearInterval(timer);timer=null;$('play').textContent='Play'};
  function update(){
   const t=+$('time').value,p=+$('parameter').value;
   $('clock').textContent=t.toFixed(1)+' s';$('value').textContent=p;
   const m=draw(t,p);$('result').textContent=[0,2,4].map(i=>m[i]+' '+m[i+1]).join(' · ');
+  onFrame(t,p,$('result').textContent);
  }
  $('play').onclick=()=>{
   if(timer)return pause();
   if(+$('time').value===10)$('time').value=0;
   update();$('play').textContent='Pause';
-  timer=setInterval(()=>{$('time').value=Math.min(10,+$('time').value+.1);update();if(+$('time').value===10)pause()},100);
+  timer=setInterval(()=>{$('time').value=Math.min(100,Math.round(+$('time').value*10)+1)/10;update();if(+$('time').value===10)pause()},100);
  };
  $('reset').onclick=()=>{pause();$('time').value=0;$('parameter').value=d[7];update()};
  $('end').onclick=()=>{pause();$('time').value=10;update()};
  $('time').oninput=()=>{pause();update()};$('parameter').oninput=update;
  $('export').onclick=()=>{
   const p=+$('parameter').value,rows=[d[15]];
-  for(let i=0;i<=100;i++)rows.push(sample(id,i/10,p).map(v=>v==null?'':+v.toFixed(6)).join(','));
+  for(let i=0;i<=100;i++)rows.push(csvSample(id,i/10,p));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));a.download=id+'-series.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  };
- update();
+ if ($('share')) {
+  let current;
+  const clearMessage = () => {
+   $('copy-status').textContent = '';
+   $('replay-state').hidden = true;
+  };
+  onFrame = (t, p, result) => {
+   clearMessage();
+   const row = Math.round(t*10)+1;
+   const link = replayLink(id,t,p);
+   const label = 'Data row '+row+' of 101';
+   const note = [
+    'SR18 Studio · '+d[0]+' · Synthetic demo',
+    t.toFixed(1)+' s · '+d[3]+' '+p+' · '+label,
+    result, d[15], csvSample(id,t,p), link
+   ].join('\n');
+   current = {link,note};
+   $('row-label').textContent = label+' · time_s = '+t.toFixed(1);
+   $('replay-preview').value = note;
+   $('reopen').href = link;
+  };
+  function changeFrame(t,p) {
+   pause();
+   $('time').value = t;
+   $('parameter').value = p;
+   update();
+  }
+  function loadFrame() {
+   const hash = location.hash;
+   if (!/^#(?:t|p)=/.test(hash)) return;
+   const frame = replayFrame(id,hash);
+   if (frame) changeFrame(frame.t,frame.p);
+   else changeFrame(0,d[7]);
+   $('replay-state').textContent = frame
+    ? 'Shared example · Paused at '+frame.t.toFixed(1)+' s'
+    : 'This replay has invalid settings. Showing the default example.';
+   $('replay-state').hidden = false;
+  }
+  if ($('jump')) $('jump').onclick = () => changeFrame(Number($('jump').dataset.time), +$('parameter').value);
+  $('share').ontoggle = () => { if ($('share').open) pause() };
+  async function copyFrame(linkOnly) {
+   pause();
+   const selected = current;
+   const text = linkOnly ? selected.link : selected.note;
+   const status = $('copy-status');
+   try {
+    await navigator.clipboard.writeText(text);
+    if (selected === current) status.textContent = linkOnly ? 'Replay link copied.' : 'Link, results and one data row copied.';
+   } catch {
+    if (selected !== current) return;
+    const preview = $('replay-preview');
+    preview.focus();
+    preview.setSelectionRange(linkOnly ? selected.note.length-selected.link.length : 0, selected.note.length);
+    status.textContent = 'The requested text is selected. Use Copy on your device.';
+   }
+  }
+  $('copy-link').onclick = () => copyFrame(true);
+  $('copy-note').onclick = () => copyFrame(false);
+  addEventListener('hashchange',loadFrame);
+  update();
+  loadFrame();
+ } else {
+  update();
+ }
 }

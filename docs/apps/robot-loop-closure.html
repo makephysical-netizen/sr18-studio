@@ -6,14 +6,28 @@
 <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css"></head>
 <body data-task="robotics"><nav><a href="index.html">SR18 Studio / Applications</a><a href="index.html#tasks">All six tasks</a><a href="https://makephysical-netizen.github.io/sr18-studio/start.html">Point cloud tools</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub</a></nav><main><header><small>03 / Robot mapping · Synthetic example</small><h1>Can a closed loop still have a bad map?</h1><p>Compare a reference route with a rotated estimate. The robot returns to the start even when the route is misaligned.</p><a href="#video">Watch the 14 s walkthrough</a> · <a href="#downloads">Get the files</a><p><a href="../checks/route-error.html"><strong>Check a robot route with your CSV →</strong></a> · <a href="../checks/route-error.zip" download>Offline tool · 37 KiB</a></p></header>
  <div class="flex"><div class="panel"><canvas width="1280" height="720" id="scene" aria-label="Loop closure animation with current metrics"></canvas><div>
- <div class="controls"><button class="primary" id="play">Play</button><button id="end">Show result</button><button id="reset">Reset</button><output id="clock" for="time"></output></div>
+ <p id="replay-state" role="status" hidden></p>
+ <div class="controls"><button class="primary" id="play">Play</button><button id="end">Show result</button><button id="jump" type="button" data-time="5" aria-label="Jump to 5 seconds with this setting">Jump to 5 s</button><button id="reset">Reset</button><output id="clock" for="time"></output></div>
  <input id="time" aria-label="Time in seconds" type="range" min="0" max="10" step="0.1" value="0">
  <label class="scale" for="parameter">Heading error (°)<output id="value" for="parameter"></output></label>
  <input type="range" id="parameter" min="-15" max="15" step="1" value="5">
- <p id="result"></p></div></div>
- <aside><small>Quick start</small><h2>Try it in a minute</h2><ol><li>Press <b>Play</b> or scrub the timeline. Use <b>Reset</b> to return to the starting values.</li><li>At 10 s the endpoint error is zero. Peak error is 0.49 m at 5°. Set the angle to 0° to remove the offset.</li><li>Select <b>Export my CSV</b> to save all 101 rows for your setting. Compare the last row with the screen.</li></ol>
- <button id="export" class="primary">Export my CSV</button><p class="note">This tests coordinate geometry on a known path. It does not run SLAM or control a robot.</p></aside></div>
+ <p id="result"></p>
+ <p id="row-label"></p>
+ <details id="share">
+  <summary>Share this moment</summary>
+  <p>Anyone with the link can replay this synthetic example at the same time and setting. Nothing is sent when you copy it.</p>
+  <div class="actions">
+   <button id="copy-link" class="primary" type="button">Copy replay link</button>
+   <button id="copy-note" type="button">Copy with results</button>
+  </div>
+  <p id="copy-status" role="status"></p>
+  <textarea id="replay-preview" rows="6" readonly spellcheck="false" aria-label="Preview of the link with results"></textarea>
+  <p><a id="reopen" href="robot-loop-closure.html#t=5.0&amp;p=5" target="_blank" rel="noreferrer">Open public replay in a new tab ↗</a></p>
+  <p>Which matters for your route, the worst error along the path or the error at the finish? <a href="https://github.com/makephysical-netizen/sr18-studio/discussions/6" target="_blank" rel="noreferrer">Share your view on GitHub</a>. Paste this example and say what you expected. Signing in is required to comment. Replies are public. Keep private data out.</p>
+ </details></div></div>
+ <aside><small>Quick start</small><h2>Try it in a minute</h2><ol><li>Press <b>Play</b> or scrub the timeline. Use <b>Reset</b> to return to the starting values.</li><li>At 10 s the endpoint error is zero. Peak error is 0.49 m at 5°. Set the angle to 0° to remove the offset.</li><li>Select <b>Export my CSV</b> to save all 101 rows for your setting. Find the row number below the chart. Start at row 1 after the header.</li></ol>
+ <button id="export" class="primary">Export my CSV</button><p class="note">This tests coordinate geometry on a known path. It does not run SLAM or control a robot.</p><p class="note"><a href="../cases/slam-heading-error.html">Separate a bend from a heading error</a> · <a href="../checks/route-error.html#first-csv">Try a short CSV</a></p></aside></div>
  <section class="flex" id="video"><div><h2>Watch the example</h2><video controls muted playsinline preload="none" poster="robotics.png" aria-label="Robot mapping silent walkthrough"><source src="robotics.mp4" type="video/mp4"></video><p class="note">Silent walkthrough · Follow the reference path. Inspect the offset at the far corner. Compare endpoint and peak errors.</p></div>
  <aside><h2>How to read the data</h2><p>Both routes start at the same origin. Error is the distance between corresponding positions in metres. A rigid rotation preserves the shape.</p><h2>Try this on site</h2><p>Mark three non-collinear landmarks. Compare their measured positions with the map and check frame orientation.</p><p class="note">These calculations use synthetic inputs. The page runs locally without a sensor, uploads or sign-in. It illustrates one step in a Benewake SR18 workflow.</p></aside></section>
  <section id="downloads"><h2>Take it offline</h2><p>Save the default series or download the whole set. Unzip the folder and open <b>index.html</b>. The CSV uses seconds and metric units.</p>
- <div class="actions"><a class="btn primary" href="robotics.csv" download>Example CSV</a><a class="btn" href="robotics.mp4" download>Download MP4</a><a href="six-lidar-labs.zip" download>All six labs · ZIP</a><a href="SHA256SUMS.txt">Checksums</a></div></section></main><footer><span>Independent hobby project by makephysical-netizen · Synthetic data only</span><a href="NOTICE.txt">Reuse terms</a><a href="LICENSE.txt">MIT license</a></footer><script src="lab.js"></script></body></html>
+ <div class="actions"><a class="btn primary" href="robotics.csv" download>Example CSV</a><a class="btn" href="robotics.mp4" download>Download MP4</a><a href="six-lidar-labs-1.1.zip" download>All six labs · ZIP 1.1</a><a href="SHA256SUMS.txt">Checksums</a></div></section></main><footer><span>Independent hobby project by makephysical-netizen · Synthetic data only</span><a href="NOTICE.txt">Reuse terms</a><a href="LICENSE.txt">MIT license</a></footer><script src="lab.js"></script></body></html>

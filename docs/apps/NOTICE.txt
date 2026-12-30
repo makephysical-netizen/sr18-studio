@@ -1,4 +1,4 @@
-Six LiDAR labs v1.0 · Independent hobby project by makephysical-netizen.
+Six LiDAR labs v1.1 · Independent hobby project by makephysical-netizen.
 Product names identify the intended workflow. No manufacturer endorsement is implied.
 Code, pages and guides are available under the MIT license in LICENSE.txt.
 Original synthetic data, visualizations, posters and silent videos are available under CC BY 4.0.
@@ -6,3 +6,4 @@ Credit Six LiDAR labs by makephysical-netizen, link to the source and license, a
 Source https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/apps
 License https://creativecommons.org/licenses/by/4.0/
 These terms apply only to this folder. No hardware recordings, SDK or private site plans are included.
+Version 1.1 adds links to synthetic replay frames, data row numbers and a result preview. The input data and simulation models are unchanged.
