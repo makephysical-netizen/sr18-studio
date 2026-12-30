@@ -5,6 +5,7 @@
 <meta name="description" content="View PCD files, replay LiDAR scans or check CSV data for people, pallets, robot paths, stockpiles, traffic and zone visits. Try samples in your browser.">
 <title>SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds</title>
 <link rel="canonical" href="https://makephysical-netizen.github.io/sr18-studio/">
+<link rel="alternate" type="application/rss+xml" title="SR18 Studio | LiDAR exercises" href="https://makephysical-netizen.github.io/sr18-studio/updates.xml">
 <meta property="og:url" content="https://makephysical-netizen.github.io/sr18-studio/">
 <meta property="og:title" content="SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds">
 <meta property="og:description" content="View PCD files, replay LiDAR scans or check CSV data for people, pallets, robot paths, stockpiles, traffic and zone visits. Try samples in your browser.">
@@ -51,8 +52,6 @@ details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
 .showcase video{display:block;width:100%;border:1px solid #29495d;background:#07141c;aspect-ratio:16/9;border-radius:16px}
 .showcase .cta{display:inline-block;margin:18px 0 8px;background:#85edd7;color:#09282c;border-radius:9px;padding:12px 17px;font-weight:720}
 .showcase .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0 26px}
-.showcase .cols a{border:1px solid #284455;background:#102433;border-radius:13px;overflow:hidden;transition:border-color .16s}
-.showcase .cols a:hover,.showcase .cols a:focus{border-color:#8de7d3}
 .showcase img{display:block;width:100%;aspect-ratio:16/9}
 .showcase .cols strong{display:block;padding:12px 14px 3px;color:white}
 .showcase .cols span{display:block;font-size:14px;color:#b6cdd5;padding:0 14px 15px}
@@ -60,6 +59,24 @@ details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
 .showcase .strip{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px 19px;margin:18px 0 26px}
 .showcase .strip a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:820px){.showcase .lead{grid-template-columns:1fr;gap:16px}.showcase .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase .cols strong,.showcase .cols span{padding-left:10px;padding-right:9px}}
+.showcase .task{display:flex;flex-direction:column;min-width:0;border:1px solid #284455;background:#102433;border-radius:13px;overflow:hidden}
+.showcase .task:focus-within,.showcase .task:hover{border-color:#8de7d3}
+.showcase .play-task{display:block;flex:1}
+.showcase .task a:focus-visible{outline-offset:-3px}
+.showcase .task .work{border-top:1px solid #2f4959;padding:3px 0}
+.showcase .work a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:7px 14px;font-size:14px}
+.showcase .work b{font-weight:600}
+.showcase .work em{font:inherit;font-size:12px;color:#bed1d8;text-align:right;overflow-wrap:anywhere}
+.showcase .task a:hover,.showcase .task a:focus-visible{background:#173547}
+.showcase .work a+a{border-top:1px solid #213c4a}
+#applications,#follow{scroll-margin-top:18px}
+#follow{border:1px solid #315057;border-radius:12px;padding:16px 18px;margin-bottom:24px;background:#11272e}
+#follow h3{font-size:1.05rem}
+#follow a{text-decoration:underline;text-underline-offset:3px}
+#follow small{overflow-wrap:anywhere}
+#follow code{user-select:all}
+@media(max-width:820px){.showcase .work a{padding-left:10px;padding-right:10px}}
+@media(max-width:560px){.showcase .cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head><body><main>
   <header><div><h1>SR18 Studio</h1><p>Independent LiDAR tools · No account or sensor required.</p></div>
@@ -70,8 +87,7 @@ details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
   <p>Try a simulated example or open your own track, event or measurement table. No installation or upload. For the ZIP, extract it and open <strong>START.html</strong>.</p>
   <p><a href="checks/"><strong>Open my CSV or choose a task →</strong></a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Checks.html" rel="noreferrer">Save all six as one HTML file · 210 KiB</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Quick-Checks.zip" rel="noreferrer">ZIP with samples · 239 KiB</a></p>
   <details class="download-mirror"><summary>Download not starting?</summary><p class="small">Try a direct copy from this site. <a href="checks/SR18-Checks.html" download>Six checks in one HTML file</a> · <a href="checks/SR18-Quick-Checks.zip" download>ZIP with examples</a></p></details>
-  <p><a href="checks/doorway-counts.html">Check door counts</a> · <a href="checks/pallet-bays.html">Check storage bays</a> · <a href="checks/route-error.html">Check a robot route</a> · <a href="checks/volume-change.html">Compare pile volumes</a> · <a href="checks/lane-counts.html">Count by lane</a> · <a href="checks/zone-events.html">Review zone events</a></p>
-  <p><a href="cases/"><strong>18 comparisons with Python and CSV</strong></a> · <a href="cases/retail-footfall.html">supervision</a> · <a href="cases/pallet-bay-dwell.html">SQLite</a> · <a href="cases/slam-heading-error.html">Open3D</a> · <a href="cases/aggregate-stockpile-volume.html">PyVista</a> · <a href="cases/two-lane-vehicle-counts.html">Norfair</a> · <a href="cases/zone-dwell-events.html">GeoPandas</a></p>
+  <p><a href="#applications"><strong>Choose an application ↓</strong></a> · <a href="cases/">18 comparisons with Python and CSV</a> · <a href="#follow">Follow new examples</a></p>
   </section>
 <p><a href="notes/"><b>Nine interactive LiDAR experiments →</b></a> Watch an 18-second clip, try a setting or download the scene.</p>
 <section class="showcase" aria-label="LiDAR examples"><div class="lead"><div>
@@ -82,7 +98,59 @@ details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
  <small>Choose <b>|z| ≤ 0.5</b>, then <b>All heights</b>.</small>
  </div><div><video controls playsinline preload="none" poster="tour/sector.jpg" aria-label="Silent animation of one real point cloud with an adjustable height filter" src="tour/sector.mp4"></video>
  <small>Velodyne VLP-16 · KUCL 04 · Kang &amp; Doh · <a href="tour/NOTICE.txt">CC BY 4.0 &amp; changes</a> · <a href="tour/sector.mp4" download>MP4</a></small></div></div>
- <div class="strip"><a href="scan-check/index.html">Open your PCD</a><a href="replay/index.html">Replay a sequence</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip">Download offline ZIP ↓</a><a href="reflection/">Try glass filtering</a><a href="https://github.com/makephysical-netizen/sr18-studio/discussions/6">Share feedback ↗</a></div><h3>Six interactive examples</h3><p>Synthetic data · Play a video, change a setting, then export the CSV.</p><div class="cols"><a href="apps/lidar-people-counting.html"><img src="apps/people.png" alt="At 5 seconds the simulated shopper is 1.5 m inside, with one entry and no exit yet." width="1280" height="720" style="height:auto"><strong>Count people ↗</strong><span>Move a gate. Check entries and exits.</span></a><a href="apps/warehouse-bay-occupancy.html"><img src="apps/warehouse.png" alt="Two pallet bays show a return. Only bay A has met the two-second minimum stay." width="1280" height="720" style="height:auto"><strong>Check a pallet bay ↗</strong><span>Change the threshold for occupancy.</span></a><a href="apps/robot-loop-closure.html"><img src="apps/robotics.png" alt="At the far corner the estimated path misses the reference square by 49 cm." width="1280" height="720" style="height:auto"><strong>Test a robot loop ↗</strong><span>Rotate the estimate. Check the route.</span></a><a href="apps/stockpile-volume.html"><img src="apps/measurement.png" alt="A simulated pile has grown by 0.51 cubic metres halfway through the example." width="1280" height="720" style="height:auto"><strong>Measure a stockpile ↗</strong><span>Change the final pile height.</span></a><a href="apps/traffic-counting.html"><img src="apps/traffic.png" alt="The first two vehicle crossings are split evenly between the two lanes." width="1280" height="720" style="height:auto"><strong>Count vehicles ↗</strong><span>Move the gate across two lanes.</span></a><a href="apps/zone-dwell-time.html"><img src="apps/safety.png" alt="The simulated track has been inside the zone for three seconds, triggering one event." width="1280" height="720" style="height:auto"><strong>Review time in a zone ↗</strong><span>Set a dwell threshold.</span></a></div></section><p>Offline ZIP · Extract and open <b>START.html</b>. Includes browser tools, five public PCDs and six synthetic labs. The native Mac app, live camera setup and vendor SDK are separate.</p><h2>Connect a sensor or explore more tools</h2>
+ <div class="strip"><a href="scan-check/index.html">Open your PCD</a><a href="replay/index.html">Replay a sequence</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip">Download offline ZIP ↓</a><a href="reflection/">Try glass filtering</a><a href="https://github.com/makephysical-netizen/sr18-studio/discussions/6">Share feedback ↗</a></div>
+<h2 id="applications">What do you want to check?</h2>
+<p>Choose a picture to run a simulation. Try a few rows of data, or explore why the result can change. All six examples use synthetic data.</p>
+<div class="cols">
+  <article class="task" aria-label="Count people at a door">
+    <a class="play-task" href="apps/lidar-people-counting.html"><img src="apps/people.png" alt="At 5 seconds the simulated shopper is 1.5 m inside, with one entry and no exit yet." width="1280" height="720" style="height:auto"><strong>Count people at a door →</strong><span>Move a gate. Check entries and exits.</span></a>
+    <div class="work">
+      <a href="checks/doorway-counts.html#first-csv" aria-label="Try 3 rows of CSV for people counting"><b>Try 3 rows</b><em>CSV</em></a>
+      <a href="cases/retail-footfall.html"><b>Test a changed ID</b><em>supervision</em></a>
+    </div>
+  </article>
+  <article class="task" aria-label="Check pallet bays">
+    <a class="play-task" href="apps/warehouse-bay-occupancy.html"><img src="apps/warehouse.png" alt="Two pallet bays show a return. Only bay A has met the two-second minimum stay." width="1280" height="720" style="height:auto"><strong>Check pallet bays →</strong><span>Change the threshold for occupancy.</span></a>
+    <div class="work">
+      <a href="checks/pallet-bays.html#first-csv" aria-label="Try 4 rows of CSV for warehouse occupancy"><b>Try 4 rows</b><em>CSV</em></a>
+      <a href="cases/pallet-bay-dwell.html"><b>Review a data gap</b><em>SQLite</em></a>
+    </div>
+  </article>
+  <article class="task" aria-label="Check a robot route">
+    <a class="play-task" href="apps/robot-loop-closure.html"><img src="apps/robotics.png" alt="At the far corner the estimated path misses the reference square by 49 cm." width="1280" height="720" style="height:auto"><strong>Check a robot route →</strong><span>Rotate the estimate. Check the route.</span></a>
+    <div class="work">
+      <a href="checks/route-error.html#first-csv" aria-label="Try 3 rows of CSV for robot mapping"><b>Try 3 rows</b><em>CSV</em></a>
+      <a href="cases/slam-heading-error.html"><b>Find a hidden bend</b><em>Open3D</em></a>
+    </div>
+  </article>
+  <article class="task" aria-label="Compare stockpiles">
+    <a class="play-task" href="apps/stockpile-volume.html"><img src="apps/measurement.png" alt="A simulated pile has grown by 0.51 cubic metres halfway through the example." width="1280" height="720" style="height:auto"><strong>Compare stockpiles →</strong><span>Change the final pile height.</span></a>
+    <div class="work">
+      <a href="checks/volume-change.html#first-csv" aria-label="Try 3 rows of CSV for stockpile volume"><b>Try 3 rows</b><em>CSV</em></a>
+      <a href="cases/aggregate-stockpile-volume.html"><b>Test a coarser mesh</b><em>PyVista</em></a>
+    </div>
+  </article>
+  <article class="task" aria-label="Count vehicles by lane">
+    <a class="play-task" href="apps/traffic-counting.html"><img src="apps/traffic.png" alt="The first two vehicle crossings are split evenly between the two lanes." width="1280" height="720" style="height:auto"><strong>Count vehicles by lane →</strong><span>Move the gate across two lanes.</span></a>
+    <div class="work">
+      <a href="checks/lane-counts.html#first-csv" aria-label="Try 3 rows of CSV for traffic counting"><b>Try 3 rows</b><em>CSV</em></a>
+      <a href="cases/two-lane-vehicle-counts.html"><b>Inspect a missed pass</b><em>Norfair</em></a>
+    </div>
+  </article>
+  <article class="task" aria-label="Time a zone visit">
+    <a class="play-task" href="apps/zone-dwell-time.html"><img src="apps/safety.png" alt="The simulated track has been inside the zone for three seconds, triggering one event." width="1280" height="720" style="height:auto"><strong>Time a zone visit →</strong><span>Set a dwell threshold.</span></a>
+    <div class="work">
+      <a href="checks/zone-events.html#first-csv" aria-label="Try 5 rows of CSV for zone dwell time"><b>Try 5 rows</b><em>CSV</em></a>
+      <a href="cases/zone-dwell-events.html"><b>Test the zone edge</b><em>GeoPandas</em></a>
+    </div>
+  </article>
+</div>
+<aside id="follow" aria-labelledby="follow-title">
+  <h3 id="follow-title">Follow the examples</h3>
+  <p>Copy the <a href="updates.xml">exercise feed (RSS)</a> into your reader for new walkthroughs and CSV examples. For download announcements, use the <a href="https://github.com/makephysical-netizen/sr18-studio/releases.atom">GitHub release feed (Atom)</a>.</p>
+  <small>Exercise feed address <code>https://makephysical-netizen.github.io/sr18-studio/updates.xml</code></small>
+</aside>
+</section><p>Offline ZIP · Extract and open <b>START.html</b>. Includes browser tools, five public PCDs and six synthetic labs. The native Mac app, live camera setup and vendor SDK are separate.</p><h2>Connect a sensor or explore more tools</h2>
   <nav class="routes" aria-label="Start here">
     <a href="connect/">Connect an SR18<span>USB to RS-485, port checks and driver options</span></a>
     <a href="reflection/">Filter glass reflections<span>Compare Raw, Indoor and Smart on a simulated LiDAR scan</span></a>

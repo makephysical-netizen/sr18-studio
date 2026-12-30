@@ -2,6 +2,8 @@
 
 ## Six LiDAR checks you can run in a browser
 
+[Choose a task by picture](https://makephysical-netizen.github.io/sr18-studio/#applications) · [Follow new exercises](https://makephysical-netizen.github.io/sr18-studio/#follow) · [Ask a question](https://github.com/makephysical-netizen/sr18-studio/discussions/6)
+
 **[Try a sample or open a CSV](https://makephysical-netizen.github.io/sr18-studio/checks/)** · [Download one HTML file · 210 KiB](https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Checks.html) · [Get the ZIP with samples and expected results · 239 KiB](https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Quick-Checks.zip)
 
 **Try this first.** [Open the shop doorway](https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html). One simulated shopper walks in and turns back. You should see **1 entry and 1 exit**. Select **Move line to 2 m**. Both fall to zero because the shopper turns at 1.5 m. Select **Reset** to try another line.
@@ -156,6 +158,10 @@ Run an interactive exercise in a browser, watch the short video or change one pa
 **[Try the point cloud in your browser](https://makephysical-netizen.github.io/sr18-studio/)**. Drag to orbit, scrub through seven synthetic frames, or download the current frame as a binary PCD. The demo runs without hardware or an app install.
 
 The Apple silicon Mac app is currently a local preview. The native viewer uses the Benewake SDK to view live point clouds, replay RAW and PCD recordings, and export frames as PCD or CSV. A publicly downloadable installer is pending Developer ID signing, notarization, and redistribution clearance. Follow this repository for updates.
+
+## Follow a workflow
+
+Paste the [exercise feed (RSS)](https://makephysical-netizen.github.io/sr18-studio/updates.xml) into your reader. Each item links to an interactive page and has two categories, the application and the type of exercise. For example, filter for **Warehouse occupancy** to compare two pallet bays, check a four-row CSV and investigate missing readings. To follow published downloads, use the [GitHub release feed (Atom)](https://github.com/makephysical-netizen/sr18-studio/releases.atom).
 
 ## Work with LiDAR data without a sensor
 

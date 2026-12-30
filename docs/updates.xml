@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>SR18 Studio | LiDAR exercises</title>
+    <link>https://makephysical-netizen.github.io/sr18-studio/</link>
+    <description>Short, reproducible LiDAR exercises from an independent project. Follow a simulation, check a CSV or investigate a result. All of these exercises use synthetic observations.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 30 Dec 2026 13:47:23 GMT</lastBuildDate>
+    <atom:link href="https://makephysical-netizen.github.io/sr18-studio/updates.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Check a doorway counter with three signed distances</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html</link>
+      <description>Choose the short CSV on the page. The track moves from −0.2 m to +0.1 m and back. Run the three synthetic rows, then move the line to 0.15 m. The visitor now turns around before crossing.</description>
+      <category>People counting</category>
+      <category>Short CSV</category>
+      <pubDate>Wed, 30 Dec 2026 13:47:23 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/5ba51e30134e4ebc62d4900dc49fac072ea927fa/docs/checks/doorway-counts.html</guid>
+    </item>
+    <item>
+      <title>Keep a passing pallet out of a four-row occupancy report</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html</link>
+      <description>Run the short synthetic CSV. Bay B has one positive reading. Bay A has enough consecutive observations for a stay of 0.4 seconds. Raise the minimum to 0.5 seconds and see why neither bay qualifies.</description>
+      <category>Warehouse occupancy</category>
+      <category>Short CSV</category>
+      <pubDate>Wed, 30 Dec 2026 13:47:23 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/5ba51e30134e4ebc62d4900dc49fac072ea927fa/docs/checks/pallet-bays.html</guid>
+    </item>
+    <item>
+      <title>Find a 5 cm error that vanishes at the finish</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html</link>
+      <description>Run the three synthetic pose pairs in the short CSV. The middle estimate is off by 5 cm. The final error is zero. To check your own route, match reference and estimated XY positions in one frame at the same times.</description>
+      <category>Robot mapping</category>
+      <category>Short CSV</category>
+      <pubDate>Wed, 30 Dec 2026 13:47:23 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/5ba51e30134e4ebc62d4900dc49fac072ea927fa/docs/checks/route-error.html</guid>
+    </item>
+    <item>
+      <title>A delivery added 2.50 m³. Why does inventory show only 1.50 m³ more?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html</link>
+      <description>Use the short CSV on the page. Three synthetic surveys read 12.5, 15 and 14 m³. Run the rows, then select row 2 to isolate the delivery. For your own surveys, use volumes calculated against one base and footprint.</description>
+      <category>Stockpile volume</category>
+      <category>Short CSV</category>
+      <pubDate>Wed, 30 Dec 2026 13:47:23 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/5ba51e30134e4ebc62d4900dc49fac072ea927fa/docs/checks/volume-change.html</guid>
+    </item>
+    <item>
+      <title>Count vehicles that arrived after the shift started</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html</link>
+      <description>Open the three-row example. The two counters start at 12 and 7. Subtract the baseline to get three new crossings over ten seconds. Shorten the interval to five seconds to count only the first vehicle.</description>
+      <category>Traffic counting</category>
+      <category>Short CSV</category>
+      <pubDate>Wed, 30 Dec 2026 13:47:23 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/5ba51e30134e4ebc62d4900dc49fac072ea927fa/docs/checks/lane-counts.html</guid>
+    </item>
+    <item>
+      <title>Check a dwell timer with five observations</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html</link>
+      <description>Run the short synthetic CSV. The first inside reading is at 0.2 seconds. With a 0.4 second threshold the first event occurs at 0.6 seconds. Raise the threshold to 0.7 seconds and the visit ends too soon to qualify.</description>
+      <category>Zone dwell time</category>
+      <category>Short CSV</category>
+      <pubDate>Wed, 30 Dec 2026 13:47:23 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/5ba51e30134e4ebc62d4900dc49fac072ea927fa/docs/checks/zone-events.html</guid>
+    </item>
+    <item>
+      <title>Can a missing sensor reading mean an empty bay?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/cases/pallet-bay-dwell.html</link>
+      <description>Compare the timer with the observation status in the warehouse example. A gap resets both timers. At 5 seconds the count is zero but both bays show returns. Replay the synthetic sequence or check the rows with SQLite.</description>
+      <category>Warehouse occupancy</category>
+      <category>Industry case</category>
+      <pubDate>Tue, 29 Dec 2026 10:27:22 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/0f48b4126b718498fb3e7c72c153cf9e81ece742/docs/cases/pallet-bay-dwell.html</guid>
+    </item>
+    <item>
+      <title>Five missing readings leave one crossing to review</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/cases/two-lane-vehicle-counts.html</link>
+      <description>Hide the second lane at the line. The simulated count falls from four to three. Follow the same track across the gap, then compare a turn back and a lost track. Use the Norfair example to keep a predicted crossing separate from confirmed counts.</description>
+      <category>Traffic counting</category>
+      <category>Industry case</category>
+      <pubDate>Tue, 29 Dec 2026 10:14:50 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/a87318dbdb6c9fba44cb40a78b0ce48fc66cd664/docs/cases/two-lane-vehicle-counts.html</guid>
+    </item>
+    <item>
+      <title>What if the tracker changes a shopper’s ID at the door?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/cases/retail-footfall.html</link>
+      <description>Compare a stable ID with a new ID at the doorway. The synthetic visit loses its entry but keeps the exit. Try reversing the line too. The totals can match even when the first direction is wrong. Includes a Python example with supervision.</description>
+      <category>People counting</category>
+      <category>Industry case</category>
+      <pubDate>Tue, 29 Dec 2026 08:10:49 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/e99b6316fdac32dfecb70c5370359b8190bbe067/docs/cases/retail-footfall.html</guid>
+    </item>
+    <item>
+      <title>Separate a heading error from a bend in a SLAM path</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/cases/slam-heading-error.html</link>
+      <description>Correct the five-degree heading offset and compare the far corner. Add a 20 cm bend and check the endpoint again. Reproduce the synthetic comparison with Open3D before judging map alignment from loop closure alone.</description>
+      <category>Robot mapping</category>
+      <category>Industry case</category>
+      <pubDate>Tue, 29 Dec 2026 08:10:49 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/e99b6316fdac32dfecb70c5370359b8190bbe067/docs/cases/slam-heading-error.html</guid>
+    </item>
+    <item>
+      <title>How much does a coarser mesh change a stockpile estimate?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/cases/aggregate-stockpile-volume.html</link>
+      <description>Switch from 128 sides to eight on the same synthetic stockpile. The estimated gain falls by almost ten percent. Check the closed meshes and the volume calculation in the accompanying PyVista example.</description>
+      <category>Stockpile volume</category>
+      <category>Industry case</category>
+      <pubDate>Tue, 29 Dec 2026 08:10:49 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/e99b6316fdac32dfecb70c5370359b8190bbe067/docs/cases/aggregate-stockpile-volume.html</guid>
+    </item>
+    <item>
+      <title>Does standing on a boundary count as time inside?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/cases/zone-dwell-events.html</link>
+      <description>Compare an inclusive boundary with the interior alone, then introduce a 600 ms gap. Review the synthetic visit with GeoPandas to see when a continuous stay can be established. This exercise is for offline review only.</description>
+      <category>Zone dwell time</category>
+      <category>Industry case</category>
+      <pubDate>Tue, 29 Dec 2026 08:10:49 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/e99b6316fdac32dfecb70c5370359b8190bbe067/docs/cases/zone-dwell-events.html</guid>
+    </item>
+    <item>
+      <title>One visitor, two crossings. How many visits?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/apps/lidar-people-counting.html</link>
+      <description>Play the synthetic doorway track to the end. One entry and one exit belong to the same shopper. Move the counting line to 2 m, beyond the turning point, and both counts fall to zero.</description>
+      <category>People counting</category>
+      <category>Interactive demo</category>
+      <pubDate>Mon, 21 Dec 2026 14:51:11 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/b011dcdebac214c3f8a8b74a170882fef6ed8f98/docs/apps/lidar-people-counting.html</guid>
+    </item>
+    <item>
+      <title>Which pallet actually stayed in its bay?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/apps/warehouse-bay-occupancy.html</link>
+      <description>Pause the warehouse demo at 5 seconds. Only bay A meets the minimum stay. Lower it to 0.5 seconds and the short visit in B qualifies too. Both bays are clear by the end of the synthetic run.</description>
+      <category>Warehouse occupancy</category>
+      <category>Interactive demo</category>
+      <pubDate>Mon, 21 Dec 2026 14:51:11 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/b011dcdebac214c3f8a8b74a170882fef6ed8f98/docs/apps/warehouse-bay-occupancy.html</guid>
+    </item>
+    <item>
+      <title>The robot got home. Did the rest of its route line up?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/apps/robot-loop-closure.html</link>
+      <description>Rotate the synthetic estimate by five degrees. The endpoint matches, yet the route misses a corner by 49 cm. Bring the angle back to zero and inspect the maximum error.</description>
+      <category>Robot mapping</category>
+      <category>Interactive demo</category>
+      <pubDate>Mon, 21 Dec 2026 14:51:11 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/b011dcdebac214c3f8a8b74a170882fef6ed8f98/docs/apps/robot-loop-closure.html</guid>
+    </item>
+    <item>
+      <title>How much does a taller stockpile add?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/apps/stockpile-volume.html</link>
+      <description>Change the final height of a simulated conical pile while keeping the base fixed. A rise from 1.0 m to 1.3 m adds about 1.02 m³. Choose 0.8 m to see a loss of about 0.68 m³.</description>
+      <category>Stockpile volume</category>
+      <category>Interactive demo</category>
+      <pubDate>Mon, 21 Dec 2026 14:51:11 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/b011dcdebac214c3f8a8b74a170882fef6ed8f98/docs/apps/stockpile-volume.html</guid>
+    </item>
+    <item>
+      <title>Which lane did the first vehicle cross?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/apps/traffic-counting.html</link>
+      <description>Watch a simulated two-lane gate. The first vehicle crosses in lane 1 at 2 seconds at 14.4 km/h. At 10 seconds the two counters show three and one. Move the gate to see why the crossing times change.</description>
+      <category>Traffic counting</category>
+      <category>Interactive demo</category>
+      <pubDate>Mon, 21 Dec 2026 14:51:11 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/b011dcdebac214c3f8a8b74a170882fef6ed8f98/docs/apps/traffic-counting.html</guid>
+    </item>
+    <item>
+      <title>When does a visit turn into a dwell event?</title>
+      <link>https://makephysical-netizen.github.io/sr18-studio/apps/zone-dwell-time.html</link>
+      <description>An anonymous simulated track visits the zone from 2 to 8 seconds. A three-second threshold triggers at 5 seconds. Set the threshold to seven seconds and replay the visit. Use this example for offline review only.</description>
+      <category>Zone dwell time</category>
+      <category>Interactive demo</category>
+      <pubDate>Mon, 21 Dec 2026 14:51:11 GMT</pubDate>
+      <guid isPermaLink="false">https://github.com/makephysical-netizen/sr18-studio/blob/b011dcdebac214c3f8a8b74a170882fef6ed8f98/docs/apps/zone-dwell-time.html</guid>
+    </item>
+  </channel>
+</rss>
