@@ -38,5 +38,6 @@
    }catch(err){el('error').textContent='Could not load this file. Previous scan retained. '+err.message}
   }
  }
+ prepareArt(n.id,refresh);
  refresh()
 })();

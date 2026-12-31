@@ -59,92 +59,46 @@ function replayLink(id, t, p) {
 function csvSample(id, t, p) {
  return sample(id, t, p).map(v => v == null ? '' : +v.toFixed(6)).join(',');
 }
-if(typeof module!=='undefined')module.exports={sample,config,replayLink,replayFrame,csvSample};
-if(typeof document!=='undefined'){
+if(typeof module!=='undefined')module.exports={sample,config,replayLink,replayFrame,csvSample,cars,replayPages};
+if(typeof document!=='undefined'&&document.body.dataset.task){
  const $=id=>document.getElementById(id),id=document.body.dataset.task,d=config[id];
  const canvas=$('scene'),c=canvas.getContext('2d');
- const mint='#68f3c7',blue='#83baff',amber='#ffbe75',ink='#eaf5fc',muted='#95afc2';
- function label(s,x,y,size=24,color=ink,weight=500){c.fillStyle=color;c.font=weight+' '+size+'px system-ui';c.fillText(s,x,y)}
- function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
- function line(a,b,u,v,color,w=3){c.beginPath();c.moveTo(a,b);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
- function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=color;c.fill()}
- function draw(t,p,video=false){
-  const row=sample(id,t,p);let metrics;
-  box(0,0,1280,720,'#0c1c2b');
-  label('SR18   /   '+d[0].toUpperCase(),48,56,26,mint,700);
-  label('SYNTHETIC     '+t.toFixed(1)+' s',959,56,24,muted,600);
-  box(44,91,802,464,'#10283b');
-  for(let i=0;i<20;i++)line(45+42*i,92,45+42*i,553,'#1b394e',1);
-  for(let j=0;j<12;j++)line(45,92+42*j,845,92+42*j,'#1b394e',1);
-  c.save();c.beginPath();c.rect(44,91,802,464);c.clip();
-  if(id==='people'||id==='safety'){
-   const X=v=>445+111*v,x=id==='people'?row[1]:(t-5)*.65;
-   if(id==='people'){
-    line(X(p),155,X(p),505,amber,5);label('GATE',X(p)+10,187,22,amber);
-    label(t<5?'INBOUND  →':'←  RETURN',82,513,24,blue);
-   }else{
-    box(X(-1.95),194,3.9*111,263,row[2]?'#654331':'#284961');
-    label('ZONE',X(-1.95)+15,231,22,amber);
-   }
-   for(let i=24;i>0;i--){
-    const s=Math.max(0,t-i*.065);
-    const v=id==='people'?sample(id,s,p)[1]:(s-5)*.65;
-    dot(X(v),325,6-i*.17,blue);
-   }
-   dot(X(x),325,21,mint);dot(X(x),325,11,'#10283b');
-   metrics=id==='people'?['Entries',row[3],'Exits',row[4],'Position',x.toFixed(2)+' m']:['In zone',row[2]?'Yes':'No','Dwell',row[3].toFixed(1)+' s','Events',row[4]];
-  }else if(id==='warehouse'){
-   for(let i=0;i<2;i++){
-    const x=100+i*388,inside=row[2+i],occ=row[4+i];
-    label('BAY '+(i?'B':'A'),x,159,26,ink,700);
-    box(x,188,292,252,occ?mint:inside?amber:muted);box(x+4,192,284,244,'#10283b');
-    if(inside)for(let j=0;j<6;j++)box(x+40+j*37,224,32,180,occ?mint:amber);
-    label(occ?'Occupied':inside?'Waiting':'Empty',x,491,30,occ?mint:ink);
-   }
-   metrics=['Present',row[2]+row[3],'Occupied',row[4]+row[5],'Minimum',p+' s'];
-  }else if(id==='robotics'){
-   const X=x=>260+x*72,Y=y=>477-y*72;
-   label('Reference',66,127,22,blue);label('Estimate',670,127,22,mint);
-   for(let j=1;j<=100;j++){
-    const a=sample(id,(j-1)/10,p),b=sample(id,j/10,p);
-    line(X(a[2]),Y(a[3]),X(b[2]),Y(b[3]),blue,5);
-    if(j<=t*10)line(X(a[4]),Y(a[5]),X(b[4]),Y(b[5]),mint,5);
-   }
-   dot(X(row[2]),Y(row[3]),12,blue);dot(X(row[4]),Y(row[5]),9,mint);
-   metrics=['Current error',row[6].toFixed(2)+' m','Peak so far',(t>=5?sample(id,5,p)[7]:row[7]).toFixed(2)+' m','Rotation',p+'°'];
-  }else if(id==='measurement'){
-   const H=490-row[2]*166;
-   for(let j=0;j<=42;j++){
-    const a=j/42;line(105+a*340,490-a*(490-H),785-a*340,490-a*(490-H),'#267470',5);
-   }
-   for(let j=0;j<=2;j++){
-    const y=490-j*166;label(j+' m',54,y,21,muted);line(105,y,786,y,'#627a8b',1)
-   }
-   for(const x of [105,785]){line(x,490,445,324,amber);line(x,490,445,H,mint,5)}
-   label('Reference 1 m',575,142,23,amber);
-   metrics=['Peak height',row[2].toFixed(2)+' m','Volume',row[3].toFixed(2)+' m³','Change',(row[4]>0?'+':'')+row[4].toFixed(2)+' m³'];
-  }else{
-   for(let j=0;j<2;j++){
-    const y=242+173*j;box(44,y-61,802,122,'#22435b');label(j?'L2  ←':'L1  →',65,y-72,22,ink);
-   }
-   const X=x=>445+x*34;
-   line(X(p),116,X(p),514,amber,5);
-   cars.forEach(([s,l,v],i)=>{const x=X((t-s)*v),y=l===1?242:415;box(x-40,y-21,80,42,l===1?mint:blue);label('V'+(i+1),x-15,y+7,20,'#10283b',700)});
-   metrics=['Lane 1',row[2],'Lane 2',row[3],'Last speed',row[4]==null?'—':row[4].toFixed(1)+' km/h'];
-  }
-  c.restore();
-  for(let j=0;j<3;j++){label(metrics[j*2],890,151+j*147,25,muted);label(String(metrics[2*j+1]),890,210+j*147,43,ink,700)}
-  label(video?d[t<3.3?12:t<6.7?13:14]:d[3]+'   '+p,48,630,32,ink,600);
-  box(48,670,1184,7,'#29485c');box(48,670,1184*t/10,7,mint);
-  return metrics;
+ const compact=window.matchMedia ? window.matchMedia("(max-width: 651px)") : {matches:false};
+ let art=null, style='live';
+ function draw(t,p){
+  return StudioScenes.frame(c,id,t,p,sample,cars,art,compact.matches&&art?"strip":style);
  }
  let timer=null;
+ // Refresh the picture without changing the shared row, slider, playing state or clipboard.
+ function repaint() { draw(+$('time').value,+$('parameter').value) }
+ if(compact.addEventListener)compact.addEventListener("change",repaint);
+ StudioScenes.load(id,ready=>{
+  art=ready; canvas.dataset.art='ready'; repaint();
+ },()=>{
+  style='fallback'; canvas.dataset.art='failed'; repaint();
+ });
  let onFrame=()=>{};
  const pause=()=>{clearInterval(timer);timer=null;$('play').textContent='Play'};
  function update(){
   const t=+$('time').value,p=+$('parameter').value;
   $('clock').textContent=t.toFixed(1)+' s';$('value').textContent=p;
   const m=draw(t,p);$('result').textContent=[0,2,4].map(i=>m[i]+' '+m[i+1]).join(' · ');
+  const readout=$('readout');
+  if(readout){
+   const pairs=id==='warehouse'?['Bay A','', 'Bay B','', 'Minimum',p+' s']:m;
+   if(id==='warehouse'){
+    const obs=sample(id,t,p);
+    for(let j=0;j<2;j++){
+     pairs[2*j+1]=obs[4+j]?'Occupied':obs[2+j]?'Waiting':'Empty';
+     if(obs[2+j])pairs[2*j]+=' · '+(t-(j?4:1)).toFixed(1)+' s';
+    }
+   }
+   const spans=[0,2,4].map(k=>{
+    const el=document.createElement('span'),value=document.createElement('strong');
+    el.textContent=pairs[k];value.textContent=pairs[k+1];el.append(value);return el;
+   });
+   readout.replaceChildren(...spans);
+  }
   onFrame(t,p,$('result').textContent);
  }
  $('play').onclick=()=>{

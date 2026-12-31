@@ -22,3 +22,15 @@ CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 02–09 are simulations. 10 plots the KUCL scan above in plan view
 with a transformed copy, changing units and axes and adding yaw.
 The original dataset authors do not endorse this project.
+
+Updated figures and silent walkthroughs use the published Field Notes
+settings and the same simulated observations. UI views 02 and 05-08
+also use original modeled scenes from ../apps/art/ under the same
+CC BY 4.0 terms. Note 10 shows a plan projection of KUCL scan 04 with
+a rotated copy. Its RMS value includes valid points outside the view.
+The previously released version 1.0 archives retain the original art.
+
+Field Notes archive 1.1 includes the updated illustrations and films.
+Open index.html in a browser after extracting the complete archive.
+Keep the apps/ folder beside the HTML files so the scenes can load.
+Links to original archives, related tools and discussions need a connection.

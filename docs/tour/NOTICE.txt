@@ -9,3 +9,7 @@ sector, applied a central height band and animated the virtual viewpoint.
 This is one static scan. Counts include points outside the viewport.
 The video is silent. No SR18 device recording or camera photos are used.
 Source PCD and original notices: ../real-scans/NOTICE.txt
+
+The poster pairs an oblique view of the scan with a scatter plot
+of all 66 points at 220-230 degrees, by horizontal range and height.
+46 are above +0.5 m and 20 below -0.5 m. No points are in that band.

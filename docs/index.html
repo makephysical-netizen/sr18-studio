@@ -10,223 +10,188 @@
 <meta property="og:title" content="SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds">
 <meta property="og:description" content="View PCD files, replay LiDAR scans or check CSV data for people, pallets, robot paths, stockpiles, traffic and zone visits. Try samples in your browser.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/tour/sector.jpg">
+<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/apps/show/bays.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:alt" content="One real KUCL point cloud with 66 returns in a gold sector.">
+<meta property="og:image:alt" content="A simulated loading dock at five seconds. Bay A meets the two-second rule while B is still waiting.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Where did 66 LiDAR returns go?", "description": "A height filter removes all 66 returns in a sector of one KUCL Velodyne scan. Switch it off to see the points again.", "thumbnailUrl": "https://makephysical-netizen.github.io/sr18-studio/tour/sector.jpg", "contentUrl": "https://makephysical-netizen.github.io/sr18-studio/tour/sector.mp4", "duration": "PT24S", "uploadDate": "2026-12-26T22:32:00+08:00", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Six LiDAR CSV checks","itemListElement":[{"@type":"ListItem","position":1,"name":"Count people entering and leaving a doorway","url":"https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html"},{"@type":"ListItem","position":2,"name":"Check occupied pallet bays and ignore brief passes","url":"https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html"},{"@type":"ListItem","position":3,"name":"Measure robot trajectory error beyond loop closure","url":"https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html"},{"@type":"ListItem","position":4,"name":"Measure stockpile volume and change after delivery","url":"https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html"},{"@type":"ListItem","position":5,"name":"Count vehicles by lane in a chosen time window","url":"https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html"},{"@type":"ListItem","position":6,"name":"Check dwell time and review zone entry events","url":"https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"}]}</script>
-<style>
-  :root { color-scheme:dark; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0b1419; color:#e8f3f5; }
-  * { box-sizing:border-box; }
-  body { margin:0; }
-  main { margin:auto; max-width:1100px; padding:34px clamp(16px,4vw,44px) 42px; }
-  header,.bar,footer { display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; }
-  header { justify-content:space-between; margin-bottom:22px; }
-  h1 { margin:0; font-size:clamp(2rem,6vw,3.25rem); line-height:1.1; letter-spacing:-.04em; }
-  p { margin:.35rem 0 0; color:#abc2c9; }
-  a { color:#8ce9d5; }
-  figure { margin:0; border:1px solid #31484f; border-radius:18px; overflow:hidden; background:#0e1e27; }
-  canvas { display:block; width:100%; height:clamp(250px,55vh,540px); touch-action:none; cursor:grab; }
-  canvas:active { cursor:grabbing; }
-  figcaption { padding:10px 14px; color:#abc2c9; border-top:1px solid #31484f; font-size:.9rem; }
-  .bar { margin-top:15px; }
-  button,select { border:1px solid #466469; border-radius:8px; padding:7px 11px; background:#142831; color:#e8f3f5; font:inherit; }
-  button { cursor:pointer; }
-  #play { min-width:68px; color:#0b2824; background:#8ce9d5; border-color:#8ce9d5; font-weight:650; }
-  label { display:flex; align-items:center; gap:8px; }
-  .scrub { flex:1 1 220px; }
-  input[type=range] { flex:1; min-width:70px; accent-color:#8ce9d5; }
-  output { color:#8ce9d5; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  :focus-visible { outline:2px solid #e1faf4; outline-offset:3px; }
-  footer { margin-top:24px; font-size:.9rem; }
-.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(213px,100%),1fr));gap:10px;margin-bottom:14px}
-.routes a{display:block;border:1px solid #35545e;border-radius:14px;padding:15px;background:#10232b;font-weight:650;text-decoration:none}
-.routes a:hover{border-color:#8ce9d5}.routes span{display:block;font-size:14px;font-weight:400;color:#bccdd4;margin-top:6px}
-details{margin:14px 0}summary{cursor:pointer;color:#8ce9d5}
-
-.showcase{font:16px/1.5 system-ui,sans-serif;color:#eff7fc;letter-spacing:0}
-.showcase h2,.showcase h3{margin:0;color:#f1f9ff}.showcase a{text-decoration:none;color:#93f5db}
-.showcase .lead{display:grid;grid-template-columns: .87fr 1.42fr;gap:32px;align-items:center;margin:26px 0 35px}
-.showcase .eyebrow{color:#86ead7;font:650 12px/1.5 system-ui;letter-spacing:.11em}
-.showcase h2{font-size:clamp(32px,3.4vw,48px);line-height:1.08;letter-spacing:-.045em;margin:13px 0 16px}
-.showcase video{display:block;width:100%;border:1px solid #29495d;background:#07141c;aspect-ratio:16/9;border-radius:16px}
-.showcase .cta{display:inline-block;margin:18px 0 8px;background:#85edd7;color:#09282c;border-radius:9px;padding:12px 17px;font-weight:720}
-.showcase .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0 26px}
-.showcase img{display:block;width:100%;aspect-ratio:16/9}
-.showcase .cols strong{display:block;padding:12px 14px 3px;color:white}
-.showcase .cols span{display:block;font-size:14px;color:#b6cdd5;padding:0 14px 15px}
-.showcase small{display:block;color:#a8c2ce;margin-top:9px;font-size:13px}
-.showcase .strip{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px 19px;margin:18px 0 26px}
-.showcase .strip a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:820px){.showcase .lead{grid-template-columns:1fr;gap:16px}.showcase .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase .cols strong,.showcase .cols span{padding-left:10px;padding-right:9px}}
-.showcase .task{display:flex;flex-direction:column;min-width:0;border:1px solid #284455;background:#102433;border-radius:13px;overflow:hidden}
-.showcase .task:focus-within,.showcase .task:hover{border-color:#8de7d3}
-.showcase .play-task{display:block;flex:1}
-.showcase .task a:focus-visible{outline-offset:-3px}
-.showcase .task .work{border-top:1px solid #2f4959;padding:3px 0}
-.showcase .work a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:7px 14px;font-size:14px}
-.showcase .work b{font-weight:600}
-.showcase .work em{font:inherit;font-size:12px;color:#bed1d8;text-align:right;overflow-wrap:anywhere}
-.showcase .task a:hover,.showcase .task a:focus-visible{background:#173547}
-.showcase .work a+a{border-top:1px solid #213c4a}
-#applications,#follow{scroll-margin-top:18px}
-#follow{border:1px solid #315057;border-radius:12px;padding:16px 18px;margin-bottom:24px;background:#11272e}
-#follow h3{font-size:1.05rem}
-#follow a{text-decoration:underline;text-underline-offset:3px}
-#follow small{overflow-wrap:anywhere}
-#follow code{user-select:all}
-@media(max-width:820px){.showcase .work a{padding-left:10px;padding-right:10px}}
-@media(max-width:560px){.showcase .cols{grid-template-columns:minmax(0,1fr)}}
-</style>
+<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<link rel="stylesheet" href="studio.css">
 </head><body><main>
-  <header><div><h1>SR18 Studio</h1><p>Independent LiDAR tools · No account or sensor required.</p></div>
-    <a href="start.html">All tasks →</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip" style="font-weight:700">Original Studio offline kit ↓</a>
-  </header>
-  <section aria-label="Check a CSV" style="border:1px solid #48777c;border-radius:14px;padding:1rem;margin:1rem auto">
-  <h2 style="margin:0">Check your LiDAR CSV in a browser</h2>
-  <p>Try a simulated example or open your own track, event or measurement table. No installation or upload. For the ZIP, extract it and open <strong>START.html</strong>.</p>
-  <p><a href="checks/"><strong>Open my CSV or choose a task →</strong></a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Checks.html" rel="noreferrer">Save all six as one HTML file · 210 KiB</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Quick-Checks.zip" rel="noreferrer">ZIP with samples · 239 KiB</a></p>
-  <details class="download-mirror"><summary>Download not starting?</summary><p class="small">Try a direct copy from this site. <a href="checks/SR18-Checks.html" download>Six checks in one HTML file</a> · <a href="checks/SR18-Quick-Checks.zip" download>ZIP with examples</a></p></details>
-  <p><a href="#applications"><strong>Choose an application ↓</strong></a> · <a href="cases/">18 comparisons with Python and CSV</a> · <a href="#follow">Follow new examples</a></p>
-  </section>
-<p><a href="notes/"><b>Nine interactive LiDAR experiments →</b></a> Watch an 18-second clip, try a setting or download the scene.</p>
-<section class="showcase" aria-label="LiDAR examples"><div class="lead"><div>
- <div class="eyebrow">REAL SCAN　/　24 SECOND DEMO</div>
- <h2>Is that gap really there?</h2>
- <p>Watch 66 returns disappear when you change one height filter. Try it yourself on the same indoor scan.</p>
- <a class="cta" href="real-scans/">Try the 66 → 0 test　→</a>
- <small>Choose <b>|z| ≤ 0.5</b>, then <b>All heights</b>.</small>
- </div><div><video controls playsinline preload="none" poster="tour/sector.jpg" aria-label="Silent animation of one real point cloud with an adjustable height filter" src="tour/sector.mp4"></video>
- <small>Velodyne VLP-16 · KUCL 04 · Kang &amp; Doh · <a href="tour/NOTICE.txt">CC BY 4.0 &amp; changes</a> · <a href="tour/sector.mp4" download>MP4</a></small></div></div>
- <div class="strip"><a href="scan-check/index.html">Open your PCD</a><a href="replay/index.html">Replay a sequence</a><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip">Download offline ZIP ↓</a><a href="reflection/">Try glass filtering</a><a href="https://github.com/makephysical-netizen/sr18-studio/discussions/6">Share feedback ↗</a></div>
-<h2 id="applications">What do you want to check?</h2>
-<p>Choose a picture to run a simulation. Try a few rows of data, or explore why the result can change. All six examples use synthetic data.</p>
-<div class="cols">
-  <article class="task" aria-label="Count people at a door">
-    <a class="play-task" href="apps/lidar-people-counting.html"><img src="apps/people.png" alt="At 5 seconds the simulated shopper is 1.5 m inside, with one entry and no exit yet." width="1280" height="720" style="height:auto"><strong>Count people at a door →</strong><span>Move a gate. Check entries and exits.</span></a>
-    <div class="work">
-      <a href="checks/doorway-counts.html#first-csv" aria-label="Try 3 rows of CSV for people counting"><b>Try 3 rows</b><em>CSV</em></a>
-      <a href="cases/retail-footfall.html"><b>Test a changed ID</b><em>supervision</em></a>
-    </div>
-  </article>
-  <article class="task" aria-label="Check pallet bays">
-    <a class="play-task" href="apps/warehouse-bay-occupancy.html"><img src="apps/warehouse.png" alt="Two pallet bays show a return. Only bay A has met the two-second minimum stay." width="1280" height="720" style="height:auto"><strong>Check pallet bays →</strong><span>Change the threshold for occupancy.</span></a>
-    <div class="work">
-      <a href="checks/pallet-bays.html#first-csv" aria-label="Try 4 rows of CSV for warehouse occupancy"><b>Try 4 rows</b><em>CSV</em></a>
-      <a href="cases/pallet-bay-dwell.html"><b>Review a data gap</b><em>SQLite</em></a>
-    </div>
-  </article>
-  <article class="task" aria-label="Check a robot route">
-    <a class="play-task" href="apps/robot-loop-closure.html"><img src="apps/robotics.png" alt="At the far corner the estimated path misses the reference square by 49 cm." width="1280" height="720" style="height:auto"><strong>Check a robot route →</strong><span>Rotate the estimate. Check the route.</span></a>
-    <div class="work">
-      <a href="checks/route-error.html#first-csv" aria-label="Try 3 rows of CSV for robot mapping"><b>Try 3 rows</b><em>CSV</em></a>
-      <a href="cases/slam-heading-error.html"><b>Find a hidden bend</b><em>Open3D</em></a>
-    </div>
-  </article>
-  <article class="task" aria-label="Compare stockpiles">
-    <a class="play-task" href="apps/stockpile-volume.html"><img src="apps/measurement.png" alt="A simulated pile has grown by 0.51 cubic metres halfway through the example." width="1280" height="720" style="height:auto"><strong>Compare stockpiles →</strong><span>Change the final pile height.</span></a>
-    <div class="work">
-      <a href="checks/volume-change.html#first-csv" aria-label="Try 3 rows of CSV for stockpile volume"><b>Try 3 rows</b><em>CSV</em></a>
-      <a href="cases/aggregate-stockpile-volume.html"><b>Test a coarser mesh</b><em>PyVista</em></a>
-    </div>
-  </article>
-  <article class="task" aria-label="Count vehicles by lane">
-    <a class="play-task" href="apps/traffic-counting.html"><img src="apps/traffic.png" alt="The first two vehicle crossings are split evenly between the two lanes." width="1280" height="720" style="height:auto"><strong>Count vehicles by lane →</strong><span>Move the gate across two lanes.</span></a>
-    <div class="work">
-      <a href="checks/lane-counts.html#first-csv" aria-label="Try 3 rows of CSV for traffic counting"><b>Try 3 rows</b><em>CSV</em></a>
-      <a href="cases/two-lane-vehicle-counts.html"><b>Inspect a missed pass</b><em>Norfair</em></a>
-    </div>
-  </article>
-  <article class="task" aria-label="Time a zone visit">
-    <a class="play-task" href="apps/zone-dwell-time.html"><img src="apps/safety.png" alt="The simulated track has been inside the zone for three seconds, triggering one event." width="1280" height="720" style="height:auto"><strong>Time a zone visit →</strong><span>Set a dwell threshold.</span></a>
-    <div class="work">
-      <a href="checks/zone-events.html#first-csv" aria-label="Try 5 rows of CSV for zone dwell time"><b>Try 5 rows</b><em>CSV</em></a>
-      <a href="cases/zone-dwell-events.html"><b>Test the zone edge</b><em>GeoPandas</em></a>
-    </div>
-  </article>
+<header>
+<a class="brand" href="./" aria-label="SR18 Studio home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="20" cy="12" rx="16.5" ry="7.2"/><path d="M3.5 17.3c0 4 7.4 7.3 16.5 7.3 9.1 0 16.5-3.3 16.5-7.3M3.5 23c0 4 7.4 7.3 16.5 7.3 9.1 0 16.5-3.3 16.5-7.3"/><path d="M3.5 28.6c0 4 7.4 7.3 16.5 7.3 9.1 0 16.5-3.3 16.5-7.3" stroke="#047960"/><circle cx="20" cy="12" r="2.8" fill="#047960" stroke="none"/></svg>SR18 Studio<span class="strap">Independent LiDAR tools</span></a>
+<nav aria-label="Main navigation">
+<a href="#applications">Applications</a><a href="#real-scan">Real scan</a><a href="#tools">Tools</a><a href="https://github.com/makephysical-netizen/sr18-studio">GitHub ↗</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="feature">
+<div class="lede">
+<h1 id="feature"><span>Two pallets.</span> <span>Why does only</span> <span>one count?</span></h1>
+<p>A has been in place for 4 seconds. B has been there for 1. Try a shorter time limit in this LiDAR simulation.</p>
+<div class="actions"><a class="primary" href="apps/warehouse-bay-occupancy.html#t=5.0&amp;p=2">Replay at 5 s <span aria-hidden="true">→</span></a>
+<a href="apps/six-lidar-labs-1.2.zip" download>Download six demos ↓</a></div>
 </div>
-<aside id="follow" aria-labelledby="follow-title">
-  <h3 id="follow-title">Follow the examples</h3>
-  <p>Copy the <a href="updates.xml">exercise feed (RSS)</a> into your reader for new walkthroughs and CSV examples. For download announcements, use the <a href="https://github.com/makephysical-netizen/sr18-studio/releases.atom">GitHub release feed (Atom)</a>.</p>
-  <small>Exercise feed address <code>https://makephysical-netizen.github.io/sr18-studio/updates.xml</code></small>
-</aside>
-</section><p>Offline ZIP · Extract and open <b>START.html</b>. Includes browser tools, five public PCDs and six synthetic labs. The native Mac app, live camera setup and vendor SDK are separate.</p><h2>Connect a sensor or explore more tools</h2>
-  <nav class="routes" aria-label="Start here">
-    <a href="connect/">Connect an SR18<span>USB to RS-485, port checks and driver options</span></a>
-    <a href="reflection/">Filter glass reflections<span>Compare Raw, Indoor and Smart on a simulated LiDAR scan</span></a>
-    <a href="scan-check/">Open a PCD file<span>Inspect coverage and measure a region</span></a>
-    <a href="live-ros2/">View a ROS 2 topic<span>Check PointCloud2 and preview a gate</span></a>
-    <a href="apps/">Try six applications<span>People, pallets, mapping, volume, traffic and dwell</span></a>
-  </nav>
-  <details><summary>Recording checks, downloads and more tools</summary><nav class="routes">
-    <a href="apps/index.html" style="font-weight:700">Six application demos</a>
-    <a href="live-ros2/">LiDAR scene evidence · ROS 2</a>
-    <a href="vehicle-path/">Trace a vehicle path</a>
-    <a href="replay/">Replay PCD sequences</a>
-    <a href="scan-check/">Scan Check · Measure your PCD</a>
-    <a href="real-scans/">Real indoor PCDs</a>
-    <a href="field/">Check your own PCD</a>
-    <a href="cases/">Industry cases + Python</a>
-    <a href="start.html" style="font-weight:700">Choose a task</a>
-    <a href="scan-gaps.html">Find a scan gap</a>
-    <a href="room-map.html">Measure a room</a>
-    <a href="offline-lab.html">Offline Lab</a>
-    <a href="mount-planner.html">Mounting &amp; blind spots</a>
-    <a href="point-cloud-roundtrip.html">MCAP to PCD and CSV</a> <a href="quality.html">Check a recording</a>
-    <a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
-  </nav></details>
+<figure class="demo">
+<div class="wipe">
+<img width="1920" height="1080" fetchpriority="high" src="apps/show/points.webp" alt="Point illustration of two pallets in a simulated loading dock. A qualifies after four seconds. B is still waiting after one.">
+<img width="1920" height="1080" fetchpriority="high" src="apps/show/model.webp" class="model" alt="The same view as a 3D model">
+<i aria-hidden="true"></i><input id="split" type="range" min="0" max="100" value="50" aria-label="Reveal the model over its sampled points" aria-describedby="compare">
+</div>
+<figcaption id="compare"><strong>Drag to compare</strong><span>3D model and sampled surfaces · Synthetic example</span></figcaption>
+</figure>
+</section>
+<nav aria-label="Start with your data" class="strip"><strong>Already have data?</strong><a href="checks/">Check a CSV</a><a href="scan-check/index.html">Open a PCD</a><a href="replay/index.html">Replay scans</a><a href="connect/">Connect an SR18</a></nav>
 
-  <h2>Orbit a synthetic point cloud</h2>
-  <figure>
-    <canvas id="cloud" tabindex="0" aria-label="3D point cloud. Drag or use arrow keys to orbit."></canvas>
-    <figcaption>Drag or use the arrow keys to orbit. Each frame has 10,800 points from the sample generator.</figcaption>
-  </figure>
-  <div class="bar">
-    <button id="play" type="button">Play</button>
-    <label class="scrub">Frame <input id="seek" type="range" min="1" max="7" step="1" value="1" aria-label="Frame"></label>
-    <output id="status" for="seek">1 / 7 · 0.0 s</output>
-    <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-    <button id="reset" type="button">Reset view</button>
-    <button id="download" type="button">Download frame (PCD)</button>
-  </div>
-  <noscript><p>Enable JavaScript to explore the point cloud.</p></noscript>
-  <section aria-labelledby="lab-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
-    <h2 id="lab-title" style="font-size:1.05rem;margin:0">Did the track cross the zone?</h2>
-    <p><a href="offline-lab.html">Replay eight anonymous tracks</a> and export visits, dwell and gaps. Have PCD files instead? <a href="offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence">Build tracks from a fixed sensor</a>. Use the full lab for ROS 2 Jazzy, Gazebo, CVAT, PCD to LAS and QGIS exercises. No sensor needed.</p>
-    <p><a id="download-lab" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip">Download the full lab (ZIP)</a> · <a id="download-lab-wheel" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl">Python wheel</a> · <a href="offline-lab-guide.html">Guides and test results</a></p>
-  </section>
-  <section aria-labelledby="mount-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
-    <h2 id="mount-title" style="font-size:1.05rem;margin:0">Can your LiDAR see a low box?</h2>
-    <p>Move the box, tilt the mount or add a post in the <a href="mount-planner.html">interactive 360° planner</a>. Select <strong>Try sample PCD</strong> to compare the model with a fictional scan. The sample uses an illustrative beam grid.</p>
-    <p><a id="download-mount" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip">Download the offline planner and Python kit (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/mount-planner">Check your own installation</a></p>
-  </section>
-  <section aria-labelledby="convert-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
-    <h2 id="convert-title" style="font-size:1.05rem;margin:0">Will the point timestamps survive the export?</h2>
-    <p>Try <strong>Download frame (PCD)</strong> above, then <a href="point-cloud-roundtrip.html#check">inspect the PCD header</a>. Look for <code>timestamp</code> and <code>channel</code> in the seven fields. Your file stays in your browser.</p>
-    <p>To test a full ROS 2 conversion, use the separate MCAP sample below. Its seven scans have 1,728 points each. Export them to PCD and CSV, then compare both restored bags with the original.</p>
-    <p><a href="point-cloud-roundtrip.html">Open the guide</a> · <a id="download-roundtrip" href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip">Download Roundtrip 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap">MCAP sample (12,096 points)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0">Release notes</a></p>
-  </section>
-  <section aria-labelledby="quality-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
-    <h2 id="quality-title" style="font-size:1.05rem;margin:0">Zero CRC errors but a slice of the scan is missing?</h2>
-    <p><a href="scan-gaps.html">Try the 50° angle probe</a> with the synthetic example or open a local Capture Quality RAW report.</p>
-    <p>Check SR18 RAW or ROS 2 MCAP for missing angles, IMU gaps and timestamp jumps. Run the synthetic example locally with Python 3.9+.</p>
-    <p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Download Capture Quality 0.1.0 (ZIP)</a> · <a href="quality-report-en.html">Open sample report</a> · <a href="quality.html">How to check your own file</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">SHA-256</a></p>
-    <p><a href="ros2-mcap.html">ROS 2 MCAP sample and command builder</a></p>
-  </section>
-  <section aria-labelledby="measure-title" style="margin-top:22px;padding:16px 18px;background:#11272e;border:1px solid #315057;border-radius:12px">
-    <h2 id="measure-title" style="font-size:1.05rem;margin:0">How close is the nearest point in a box?</h2>
-    <p>Try the same frame in two PCD layouts, then open your own file. Extract the ZIP and open <code>Measure.html</code>.</p>
-    <p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip">Download PCD Region 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/pcd-region-v0.1.0">Release notes</a></p>
-  </section>
-  <footer>
-    <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-sample-v0.1.0/SR18_Developer_Sample_0.1.0.zip">Download developer sample (ZIP)</a>
-    <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-kit-v0.1.0/SR18_Studio_Developer_Kit_0.1.0.zip">Download Developer Kit 0.1.0 (ZIP)</a>
-    <a href="https://github.com/makephysical-netizen/sr18-studio#reproduce-the-sample">Generate all seven frames</a>
-    <a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/COMPATIBILITY.md">Windows Viewer results</a>
-    <a href="https://github.com/makephysical-netizen/sr18-studio/issues">Share feedback</a>
-    <a href="llms.txt">Plain-text quick reference</a>
-  </footer>
-</main>
+<section class="gallery" aria-labelledby="applications">
+<div class="index-title"><h2 id="applications">What do you want to measure?</h2><a href="apps/">All demos and videos →</a></div>
+<p>Pick a simulation, try a few rows of data or inspect the Python example. No installation or sign-in needed.</p>
+<div class="cols">
+<article aria-label="Count people at a door" class="task">
+<a class="play-task" href="apps/lidar-people-counting.html"><picture><source srcset="apps/show/people.webp" type="image/webp"/><img alt="A simulated visitor crosses into the store. The counter shows one entry." decoding="async" height="720" loading="lazy" src="apps/people.png" width="1280"/></picture><strong>Count people at a door →</strong><span>See one visitor cross the line twice. Move the line to change the count.</span></a>
+<div class="work">
+<a aria-label="Try 3 rows of CSV for people counting" href="checks/doorway-counts.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
+<a href="cases/retail-footfall.html"><b>Test a changed ID</b> <em>supervision</em></a>
+</div>
+</article>
+<article aria-label="Check pallet bays" class="task">
+<a class="play-task" href="apps/warehouse-bay-occupancy.html"><picture><source srcset="apps/show/warehouse.webp" type="image/webp"/><img alt="Two simulated pallets at 5 seconds. One has met the two-second rule." decoding="async" height="720" loading="lazy" src="apps/warehouse.png" width="1280"/></picture><strong>Check pallet bays →</strong><span>Compare a passing load with a pallet that stays in the bay.</span></a>
+<div class="work">
+<a aria-label="Try 4 rows of CSV for warehouse occupancy" href="checks/pallet-bays.html#first-csv"><b>Try 4 rows</b> <em>CSV</em></a>
+<a href="cases/pallet-bay-dwell.html"><b>Review a data gap</b> <em>SQLite</em></a>
+</div>
+</article>
+<article aria-label="Check a robot route" class="task">
+<a class="play-task" href="apps/robot-loop-closure.html"><picture><source srcset="apps/show/robotics.webp" type="image/webp"/><img alt="The rotated path misses the corner despite sharing the start point." decoding="async" height="720" loading="lazy" src="apps/robotics.png" width="1280"/></picture><strong>Check a robot route →</strong><span>See why a robot can return home and still miss a corner by 49 cm.</span></a>
+<div class="work">
+<a aria-label="Try 3 rows of CSV for robot mapping" href="checks/route-error.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
+<a href="cases/slam-heading-error.html"><b>Find a hidden bend</b> <em>Open3D</em></a>
+</div>
+</article>
+<article aria-label="Compare stockpiles" class="task">
+<a class="play-task" href="apps/stockpile-volume.html"><picture><source srcset="apps/show/measurement.webp" type="image/webp"/><img alt="The pile gains 1.02 cubic metres. The original profile is dashed." decoding="async" height="720" loading="lazy" src="apps/measurement.png" width="1280"/></picture><strong>Compare stockpiles →</strong><span>Raise the peak by 30 cm and read the change in cubic metres.</span></a>
+<div class="work">
+<a aria-label="Try 3 rows of CSV for stockpile volume" href="checks/volume-change.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
+<a href="cases/aggregate-stockpile-volume.html"><b>Test a coarser mesh</b> <em>PyVista</em></a>
+</div>
+</article>
+<article aria-label="Count vehicles by lane" class="task">
+<a class="play-task" href="apps/traffic-counting.html"><picture><source srcset="apps/show/traffic.webp" type="image/webp"/><img alt="A virtual gate registers the first car. A second car approaches from the other side." decoding="async" height="720" loading="lazy" src="apps/traffic.png" width="1280"/></picture><strong>Count vehicles by lane →</strong><span>Watch the centre of each car cross the gate. Count both directions.</span></a>
+<div class="work">
+<a aria-label="Try 3 rows of CSV for traffic counting" href="checks/lane-counts.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
+<a href="cases/two-lane-vehicle-counts.html"><b>Inspect a missed pass</b> <em>Norfair</em></a>
+</div>
+</article>
+<article aria-label="Time a zone visit" class="task">
+<a class="play-task" href="apps/zone-dwell-time.html"><picture><source srcset="apps/show/safety.webp" type="image/webp"/><img alt="A simulated track has spent three seconds in the zone. One event was recorded." decoding="async" height="720" loading="lazy" src="apps/safety.png" width="1280"/></picture><strong>Time a zone visit →</strong><span>Set a time limit and check exactly when a visit becomes an event.</span></a>
+<div class="work">
+<a aria-label="Try 5 rows of CSV for zone dwell time" href="checks/zone-events.html#first-csv"><b>Try 5 rows</b> <em>CSV</em></a>
+<a href="cases/zone-dwell-events.html"><b>Test the zone edge</b> <em>GeoPandas</em></a>
+</div>
+</article>
+</div></section><section class="real" id="real-scan" aria-label="Inspect a Velodyne scan"><div class="lead"><div>
+<div class="eyebrow">REAL SCAN   /   24 SECONDS</div>
+<h2>Did the sensor miss a whole sector?</h2>
+<p>One height filter hides all 66 returns in this part of the scan. Change the filter on the same real recording to bring them back.</p>
+<a class="cta" href="real-scans/">Open the scan →</a>
+<small>Choose <b>|z| ≤ 0.5</b>, then <b>All heights</b>.</small>
+</div><div><video aria-label="Silent animation of one real point cloud with an adjustable height filter" controls="" height="720" playsinline="" poster="tour/sector.jpg" preload="none" src="tour/sector.mp4" width="1280"></video>
+<small>Velodyne VLP-16 · KUCL 04 · Kang &amp; Doh · <a href="tour/NOTICE.txt">CC BY 4.0 &amp; changes</a> · <a download="" href="tour/sector.mp4">MP4</a></small></div></div></section>
+<section class="csv" aria-labelledby="csv-heading"><div>
+<h2 id="csv-heading">Check your own CSV</h2>
+<p>Read a track, event or measurement table in your browser. Your rows stay on this device.</p><a class="cta" href="checks/">Choose a check →</a></div><div>
+<h3>Take the examples offline</h3>
+<p>For the six demos, extract <a href="apps/six-lidar-labs-1.2.zip" download>Labs 1.2</a> and open <b>index.html</b>. For the CSV checker, save the HTML file or unzip the sample kit and open <b>START.html</b>.</p>
+<div class="actions"><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Checks.html">CSV tool · 210 KiB</a>
+<a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/quick-checks-v1.0.0/SR18-Quick-Checks.zip">Sample ZIP · 239 KiB</a></div>
+<details><summary>Alternate downloads</summary><p><a href="checks/SR18-Checks.html" download>One HTML file</a> · <a href="checks/SR18-Quick-Checks.zip" download>Examples ZIP</a></p>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/studio-offline-v1.0/SR18-Studio-Offline-1.0.zip">Original Studio 1.0 ZIP</a> with five public PCD files and the earlier demos. Open <b>START.html</b>. The native app, hardware driver and vendor SDK are separate.</p></details></div></section><section class="resources" id="tools" aria-label="Tools and downloads">
+<div class="index-title"><h2>Use a sensor or recording</h2><a href="start.html">Browse all tools →</a></div>
+<nav aria-label="Start here" class="routes">
+<a href="connect/">Connect an SR18<span>USB to RS-485, port checks and driver options</span></a>
+<a href="reflection/">Filter glass reflections<span>Compare Raw, Indoor and Smart on a simulated LiDAR scan</span></a>
+<a href="scan-check/">Open a PCD file<span>Inspect coverage and measure a region</span></a>
+<a href="live-ros2/">View a ROS 2 topic<span>Check PointCloud2 and preview a gate</span></a>
+<a href="apps/">Try six applications<span>People, pallets, mapping, volume, traffic and dwell</span></a>
+<a href="notes/">Try nine short experiments<span>Adjust reflections, alignment and counting rules</span></a>
+</nav><details><summary>Recording checks, downloads and more tools</summary><nav class="routes">
+<a href="apps/index.html" style="font-weight:700">Six application demos</a>
+<a href="live-ros2/">LiDAR scene evidence · ROS 2</a>
+<a href="vehicle-path/">Trace a vehicle path</a>
+<a href="replay/">Replay PCD sequences</a>
+<a href="scan-check/">Scan Check · Measure your PCD</a>
+<a href="real-scans/">Real indoor PCDs</a>
+<a href="field/">Check your own PCD</a>
+<a href="cases/">Industry cases + Python</a>
+<a href="start.html" style="font-weight:700">Choose a task</a>
+<a href="scan-gaps.html">Find a scan gap</a>
+<a href="room-map.html">Measure a room</a>
+<a href="offline-lab.html">Offline Lab</a>
+<a href="mount-planner.html">Mounting &amp; blind spots</a>
+<a href="point-cloud-roundtrip.html">MCAP to PCD and CSV</a> <a href="quality.html">Check a recording</a>
+<a href="https://github.com/makephysical-netizen/sr18-studio">Project on GitHub</a>
+</nav></details><p><a href="notes/">Nine short experiments</a> · <a href="cases/">18 comparisons with Python</a> · <a href="reflection/">Inspect glass reflections</a></p></section><section class="cloud" aria-label="3D example"><h2>Orbit a synthetic point cloud</h2><figure>
+<canvas aria-label="3D point cloud. Drag or use arrow keys to orbit." id="cloud" tabindex="0"></canvas>
+<figcaption>Drag or use the arrow keys to orbit. Each frame has 10,800 points from the sample generator.</figcaption>
+</figure><div class="bar">
+<button id="play" type="button">Play</button>
+<label class="scrub">Frame <input aria-label="Frame" id="seek" max="7" min="1" step="1" type="range" value="1"/></label>
+<output for="seek" id="status">1 / 7 · 0.0 s</output>
+<label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<button id="reset" type="button">Reset view</button>
+<button id="download" type="button">Download frame (PCD)</button>
+</div><noscript><p>Enable JavaScript to explore the point cloud.</p></noscript></section><div class="kit"><section aria-labelledby="lab-title">
+<h2 id="lab-title">Did the track cross the zone?</h2>
+<p><a href="offline-lab.html">Replay eight anonymous tracks</a> and export visits, dwell and gaps. Have PCD files instead? <a href="offline-lab-guide.html#start-start-with-a-fixed-pcd-sequence">Build tracks from a fixed sensor</a>. Use the full lab for ROS 2 Jazzy, Gazebo, CVAT, PCD to LAS and QGIS exercises. No sensor needed.</p>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/SR18_Offline_Lab_0.1.0.zip" id="download-lab">Download the full lab (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/offline-lab-v0.1.0/sr18_offline_lab-0.1.0-py3-none-any.whl" id="download-lab-wheel">Python wheel</a> · <a href="offline-lab-guide.html">Guides and test results</a></p>
+</section><section aria-labelledby="mount-title">
+<h2 id="mount-title">Can your LiDAR see a low box?</h2>
+<p>Move the box, tilt the mount or add a post in the <a href="mount-planner.html">interactive 360° planner</a>. Select <strong>Try sample PCD</strong> to compare the model with a fictional scan. The sample uses an illustrative beam grid.</p>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip" id="download-mount">Download the offline planner and Python kit (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/mount-planner-v0.1.0/SR18_Mount_Planner_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/tree/main/mount-planner">Check your own installation</a></p>
+</section><section aria-labelledby="convert-title">
+<h2 id="convert-title">Will the point timestamps survive the export?</h2>
+<p>Try <strong>Download frame (PCD)</strong> above, then <a href="point-cloud-roundtrip.html#check">inspect the PCD header</a>. Look for <code>timestamp</code> and <code>channel</code> in the seven fields. Your file stays in your browser.</p>
+<p>To test a full ROS 2 conversion, use the separate MCAP sample below. Its seven scans have 1,728 points each. Export them to PCD and CSV, then compare both restored bags with the original.</p>
+<p><a href="point-cloud-roundtrip.html">Open the guide</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip" id="download-roundtrip">Download Roundtrip 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/SR18_Point_Cloud_Roundtrip_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/point-cloud-roundtrip-v0.1.0/sr18-roundtrip-demo.mcap">MCAP sample (12,096 points)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/point-cloud-roundtrip-v0.1.0">Release notes</a></p>
+</section><section aria-labelledby="quality-title">
+<h2 id="quality-title">Zero CRC errors but a slice of the scan is missing?</h2>
+<p><a href="scan-gaps.html">Try the 50° angle probe</a> with the synthetic example or open a local Capture Quality RAW report.</p>
+<p>Check SR18 RAW or ROS 2 MCAP for missing angles, IMU gaps and timestamp jumps. Run the synthetic example locally with Python 3.9+.</p>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip">Download Capture Quality 0.1.0 (ZIP)</a> · <a href="quality-report-en.html">Open sample report</a> · <a href="quality.html">How to check your own file</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/capture-quality-v0.1.0/SR18_Capture_Quality_0.1.0.zip.sha256">SHA-256</a></p>
+<p><a href="ros2-mcap.html">ROS 2 MCAP sample and command builder</a></p>
+</section><section aria-labelledby="measure-title">
+<h2 id="measure-title">How close is the nearest point in a box?</h2>
+<p>Try the same frame in two PCD layouts, then open your own file. Extract the ZIP and open <code>Measure.html</code>.</p>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip">Download PCD Region 0.1.0 (ZIP)</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/pcd-region-v0.1.0/SR18_PCD_Region_0.1.0.zip.sha256">SHA-256</a> · <a href="https://github.com/makephysical-netizen/sr18-studio/releases/tag/pcd-region-v0.1.0">Release notes</a></p>
+</section>
+<section aria-labelledby="notes-title"><h2 id="notes-title">Is that second track a reflection?</h2>
+<p>Move the mirror tolerance in a <a href="notes/glass.html">glass simulation</a>. Keep an eye on the separate target beyond the glass. A match is a clue to check before removing data.</p>
+<p><a href="notes/">Nine short experiments</a> · <a download href="notes/field-notes-1.1.zip">Field Notes 1.1 (ZIP)</a></p>
+</section></div><aside aria-labelledby="follow-title" class="end" id="follow">
+<h3 id="follow-title">Follow the examples</h3>
+<p>Copy the <a href="updates.xml">exercise feed (RSS)</a> into your reader for new walkthroughs and CSV examples. For download announcements, use the <a href="https://github.com/makephysical-netizen/sr18-studio/releases.atom">GitHub release feed (Atom)</a>.</p>
+<small>Exercise feed address <code>https://makephysical-netizen.github.io/sr18-studio/updates.xml</code></small>
+<p><a href="https://github.com/makephysical-netizen/sr18-studio/discussions/6">Share feedback on GitHub</a> · <a href="#follow">Follow the examples</a></p><p>Independent hobby project by makephysical-netizen. These educational examples are unsuitable for safety functions or vehicle control.</p></aside><footer>
+<a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-sample-v0.1.0/SR18_Developer_Sample_0.1.0.zip">Download developer sample (ZIP)</a>
+<a href="https://github.com/makephysical-netizen/sr18-studio/releases/download/developer-kit-v0.1.0/SR18_Studio_Developer_Kit_0.1.0.zip">Download Developer Kit 0.1.0 (ZIP)</a>
+<a href="https://github.com/makephysical-netizen/sr18-studio#reproduce-the-sample">Generate all seven frames</a>
+<a href="https://github.com/makephysical-netizen/sr18-studio/blob/main/COMPATIBILITY.md">Windows Viewer results</a>
+<a href="https://github.com/makephysical-netizen/sr18-studio/issues">Share feedback</a>
+<a href="llms.txt">Plain-text quick reference</a>
+</footer></main>
+<script>
+(() => {
+  const slider=document.querySelector('#split');
+  const box=slider.parentElement;
+  function showSplit(){
+    const percent=Number(slider.value);
+    box.style.setProperty('--split',percent+'%');
+    slider.setAttribute('aria-valuetext',percent+'% model, '+(100-percent)+'% sampled points');
+  }
+  slider.addEventListener('input',showSplit);
+  slider.addEventListener('dblclick',()=>{slider.value=50;showSplit()});
+  showSplit();
+})();
+</script>
 <script>
 const offsets = [0, 1.2, 3.2, 4.4, 6.4, 7.6, 9.6];
 const channels = 18;

@@ -20,3 +20,8 @@ No affiliation with or endorsement by the dataset authors is implied.
 Original site code, scripts and tutorial text: MIT, see LICENSE.
 pcd.py is adapted from the SR18 Mount Planner reader under MIT.
 The code license does not replace the data license.
+
+The refreshed poster and walkthrough show scan 04 at 220-230 degrees.
+The side plots pair each point's horizontal range with its Z value.
+The film also compares scan 04 and scan 02 at 310-320 degrees.
+Each frame is a separate projection, with no registration between scans.

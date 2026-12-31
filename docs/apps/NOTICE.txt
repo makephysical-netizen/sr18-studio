@@ -1,4 +1,4 @@
-Six LiDAR labs v1.1 · Independent hobby project by makephysical-netizen.
+Six LiDAR labs v1.2 · Independent hobby project by makephysical-netizen.
 Product names identify the intended workflow. No manufacturer endorsement is implied.
 Code, pages and guides are available under the MIT license in LICENSE.txt.
 Original synthetic data, visualizations, posters and silent videos are available under CC BY 4.0.
@@ -7,3 +7,16 @@ Source https://github.com/makephysical-netizen/sr18-studio/tree/main/docs/apps
 License https://creativecommons.org/licenses/by/4.0/
 These terms apply only to this folder. No hardware recordings, SDK or private site plans are included.
 Version 1.1 adds links to synthetic replay frames, data row numbers and a result preview. The input data and simulation models are unchanged.
+
+Version 1.2 adds new illustrated views and 14-second silent walkthroughs.
+The code, input CSVs and formulas in the sample() model determine every
+value. The scenes are original computer graphics made from geometric
+models. Background objects, clothing and vehicles are visual context.
+The split view in show/ uses surface sampling of a simulated warehouse.
+Point density, colour and appearance are illustrative. The SR18 did not
+capture the model, and these exercises do not benchmark a sensor.
+The MP4s pause on a teaching frame. Read time from the on-screen clock.
+art/ holds the static backgrounds and transparent animation sheets.
+show/ holds the comparison views and web previews. The v1.2 offline
+archive contains all six labs and the art they use. Earlier archives
+are separately available on the project site.
