@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join('docs', name));
 const {files, projection, metrics} = require('../docs/apps/scenes.js');
-const {sample, config, replayPages} = require('../docs/apps/lab.js');
+const {sample, config, replayPages, replayLink, csvSample} = require('../docs/apps/lab.js');
 
 function verifyFolder(dir) {
   const manifest = read(dir + '/SHA256SUMS.txt').toString().trim().split('\n');
@@ -51,6 +51,28 @@ for (const [id, rule] of Object.entries(config)) {
       checks++;
     }
   }
+}
+// A picture opens its illustrated frame. The separate text links can still
+// start a complete exercise or show the final result of a round trip.
+const overview = read('index.html').toString();
+const gallery = read('apps/index.html').toString();
+const readme = fs.readFileSync('README.md', 'utf8');
+const times = {people: 3.9, warehouse: 5, robotics: 5, measurement: 10, traffic: 3.6, safety: 5};
+for (const [id, t] of Object.entries(times)) {
+  const p = config[id][7];
+  const url = replayLink(id, t, p);
+  const local = url.split('/apps/')[1].replace('&', '&amp;');
+  assert(readme.includes('](docs/apps/' + id + '.png)](' + url + ')'), id);
+  assert(overview.includes('class="play-task" href="apps/' + local + '"><picture><source srcset="apps/show/' + id + '.webp"'), id);
+  assert(gallery.includes('<a href="' + local + '"><img src="' + id + '.png"'), id);
+  const rows = read('apps/' + id + '.csv').toString().trim().split(/\r?\n/);
+  assert.equal(rows[1 + Math.round(10 * t)], csvSample(id, t, p), id);
+}
+const card = 'https://makephysical-netizen.github.io/sr18-studio/apps/show/studio.jpg';
+const cover = read('apps/show/studio.jpg');
+assert(cover.length < 1000000 && cover.readUInt16BE(0) === 0xffd8);
+for (const tag of ['og:image', 'twitter:image']) {
+  assert(overview.includes('"' + tag + '" content="' + card + '"'));
 }
 for (const file of ['model', 'points']) webp('show/' + file);
 for (const file of ['demos', 'checks', 'cases']) still('apps/six-' + file + '.png', 1200, 630);

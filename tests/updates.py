@@ -20,6 +20,16 @@ TASKS = {
     "Traffic counting": ("traffic-counting", "lane-counts", "two-lane-vehicle-counts"),
     "Zone dwell time": ("zone-dwell-time", "zone-events", "zone-dwell-events"),
 }
+# A gallery picture opens the illustrated reading. The feed and sitemap
+# still point to the canonical page, which starts the exercise at zero.
+FRAMES = {
+    "lidar-people-counting": "#t=3.9&p=0",
+    "warehouse-bay-occupancy": "#t=5.0&p=2",
+    "robot-loop-closure": "#t=5.0&p=5",
+    "stockpile-volume": "#t=10.0&p=1.3",
+    "traffic-counting": "#t=3.6&p=0",
+    "zone-dwell-time": "#t=5.0&p=3",
+}
 
 
 class Gallery(HTMLParser):
@@ -76,7 +86,7 @@ def check(docs=DOCS):
     expected = {}
     for topic, (demo, quick, case) in TASKS.items():
         files = (f"apps/{demo}.html", f"checks/{quick}.html", f"cases/{case}.html")
-        assert gallery.cards.count((files[0], files[1] + "#first-csv", files[2])) == 1, topic
+        assert gallery.cards.count((files[0] + FRAMES[demo], files[1] + "#first-csv", files[2])) == 1, topic
         for kind, path in zip(KINDS, files):
             address = SITE + path
             assert address in urls and address not in expected, path

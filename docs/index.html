@@ -10,12 +10,15 @@
 <meta property="og:title" content="SR18 Studio | LiDAR viewer, PCD replay and ROS 2 point clouds">
 <meta property="og:description" content="View PCD files, replay LiDAR scans or check CSV data for people, pallets, robot paths, stockpiles, traffic and zone visits. Try samples in your browser.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/apps/show/bays.jpg">
+<meta property="og:image" content="https://makephysical-netizen.github.io/sr18-studio/apps/show/studio.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:alt" content="A simulated loading dock at five seconds. Bay A meets the two-second rule while B is still waiting.">
+<meta name="twitter:image" content="https://makephysical-netizen.github.io/sr18-studio/apps/show/studio.jpg">
+<meta name="twitter:image:alt" content="SR18 Studio. Six browser demos. The simulated warehouse shows one occupied bay and another still waiting.">
+<meta property="og:image:alt" content="SR18 Studio. Six browser demos. The simulated warehouse shows one occupied bay and another still waiting.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Where did 66 LiDAR returns go?", "description": "A height filter removes all 66 returns in a sector of one KUCL Velodyne scan. Switch it off to see the points again.", "thumbnailUrl": "https://makephysical-netizen.github.io/sr18-studio/tour/sector.jpg", "contentUrl": "https://makephysical-netizen.github.io/sr18-studio/tour/sector.mp4", "duration": "PT24S", "uploadDate": "2026-12-26T22:32:00+08:00", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Six LiDAR CSV checks","itemListElement":[{"@type":"ListItem","position":1,"name":"Count people entering and leaving a doorway","url":"https://makephysical-netizen.github.io/sr18-studio/checks/doorway-counts.html"},{"@type":"ListItem","position":2,"name":"Check occupied pallet bays and ignore brief passes","url":"https://makephysical-netizen.github.io/sr18-studio/checks/pallet-bays.html"},{"@type":"ListItem","position":3,"name":"Measure robot trajectory error beyond loop closure","url":"https://makephysical-netizen.github.io/sr18-studio/checks/route-error.html"},{"@type":"ListItem","position":4,"name":"Measure stockpile volume and change after delivery","url":"https://makephysical-netizen.github.io/sr18-studio/checks/volume-change.html"},{"@type":"ListItem","position":5,"name":"Count vehicles by lane in a chosen time window","url":"https://makephysical-netizen.github.io/sr18-studio/checks/lane-counts.html"},{"@type":"ListItem","position":6,"name":"Check dwell time and review zone entry events","url":"https://makephysical-netizen.github.io/sr18-studio/checks/zone-events.html"}]}</script>
-<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <link rel="stylesheet" href="studio.css">
 </head><body><main>
 <header>
@@ -44,45 +47,45 @@
 
 <section class="gallery" aria-labelledby="applications">
 <div class="index-title"><h2 id="applications">What do you want to measure?</h2><a href="apps/">All demos and videos →</a></div>
-<p>Pick a simulation, try a few rows of data or inspect the Python example. No installation or sign-in needed.</p>
+<p>Select a picture to pause on that frame. You can also try a few CSV rows or inspect the Python example.</p>
 <div class="cols">
 <article aria-label="Count people at a door" class="task">
-<a class="play-task" href="apps/lidar-people-counting.html"><picture><source srcset="apps/show/people.webp" type="image/webp"/><img alt="A simulated visitor crosses into the store. The counter shows one entry." decoding="async" height="720" loading="lazy" src="apps/people.png" width="1280"/></picture><strong>Count people at a door →</strong><span>See one visitor cross the line twice. Move the line to change the count.</span></a>
+<a class="play-task" href="apps/lidar-people-counting.html#t=3.9&amp;p=0"><picture><source srcset="apps/show/people.webp" type="image/webp"/><img alt="A simulated visitor crosses into the store. The counter shows one entry." decoding="async" height="720" loading="lazy" src="apps/people.png" width="1280"/></picture><strong>Count people at a door →</strong><span>See one visitor cross the line twice. Move the line to change the count.</span></a>
 <div class="work">
 <a aria-label="Try 3 rows of CSV for people counting" href="checks/doorway-counts.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
 <a href="cases/retail-footfall.html"><b>Test a changed ID</b> <em>supervision</em></a>
 </div>
 </article>
 <article aria-label="Check pallet bays" class="task">
-<a class="play-task" href="apps/warehouse-bay-occupancy.html"><picture><source srcset="apps/show/warehouse.webp" type="image/webp"/><img alt="Two simulated pallets at 5 seconds. One has met the two-second rule." decoding="async" height="720" loading="lazy" src="apps/warehouse.png" width="1280"/></picture><strong>Check pallet bays →</strong><span>Compare a passing load with a pallet that stays in the bay.</span></a>
+<a class="play-task" href="apps/warehouse-bay-occupancy.html#t=5.0&amp;p=2"><picture><source srcset="apps/show/warehouse.webp" type="image/webp"/><img alt="Two simulated pallets at 5 seconds. One has met the two-second rule." decoding="async" height="720" loading="lazy" src="apps/warehouse.png" width="1280"/></picture><strong>Check pallet bays →</strong><span>Compare a passing load with a pallet that stays in the bay.</span></a>
 <div class="work">
 <a aria-label="Try 4 rows of CSV for warehouse occupancy" href="checks/pallet-bays.html#first-csv"><b>Try 4 rows</b> <em>CSV</em></a>
 <a href="cases/pallet-bay-dwell.html"><b>Review a data gap</b> <em>SQLite</em></a>
 </div>
 </article>
 <article aria-label="Check a robot route" class="task">
-<a class="play-task" href="apps/robot-loop-closure.html"><picture><source srcset="apps/show/robotics.webp" type="image/webp"/><img alt="The rotated path misses the corner despite sharing the start point." decoding="async" height="720" loading="lazy" src="apps/robotics.png" width="1280"/></picture><strong>Check a robot route →</strong><span>See why a robot can return home and still miss a corner by 49 cm.</span></a>
+<a class="play-task" href="apps/robot-loop-closure.html#t=5.0&amp;p=5"><picture><source srcset="apps/show/robotics.webp" type="image/webp"/><img alt="The rotated path misses the corner despite sharing the start point." decoding="async" height="720" loading="lazy" src="apps/robotics.png" width="1280"/></picture><strong>Check a robot route →</strong><span>See why a robot can return home and still miss a corner by 49 cm.</span></a>
 <div class="work">
 <a aria-label="Try 3 rows of CSV for robot mapping" href="checks/route-error.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
 <a href="cases/slam-heading-error.html"><b>Find a hidden bend</b> <em>Open3D</em></a>
 </div>
 </article>
 <article aria-label="Compare stockpiles" class="task">
-<a class="play-task" href="apps/stockpile-volume.html"><picture><source srcset="apps/show/measurement.webp" type="image/webp"/><img alt="The pile gains 1.02 cubic metres. The original profile is dashed." decoding="async" height="720" loading="lazy" src="apps/measurement.png" width="1280"/></picture><strong>Compare stockpiles →</strong><span>Raise the peak by 30 cm and read the change in cubic metres.</span></a>
+<a class="play-task" href="apps/stockpile-volume.html#t=10.0&amp;p=1.3"><picture><source srcset="apps/show/measurement.webp" type="image/webp"/><img alt="The pile gains 1.02 cubic metres. The original profile is dashed." decoding="async" height="720" loading="lazy" src="apps/measurement.png" width="1280"/></picture><strong>Compare stockpiles →</strong><span>Raise the peak by 30 cm and read the change in cubic metres.</span></a>
 <div class="work">
 <a aria-label="Try 3 rows of CSV for stockpile volume" href="checks/volume-change.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
 <a href="cases/aggregate-stockpile-volume.html"><b>Test a coarser mesh</b> <em>PyVista</em></a>
 </div>
 </article>
 <article aria-label="Count vehicles by lane" class="task">
-<a class="play-task" href="apps/traffic-counting.html"><picture><source srcset="apps/show/traffic.webp" type="image/webp"/><img alt="A virtual gate registers the first car. A second car approaches from the other side." decoding="async" height="720" loading="lazy" src="apps/traffic.png" width="1280"/></picture><strong>Count vehicles by lane →</strong><span>Watch the centre of each car cross the gate. Count both directions.</span></a>
+<a class="play-task" href="apps/traffic-counting.html#t=3.6&amp;p=0"><picture><source srcset="apps/show/traffic.webp" type="image/webp"/><img alt="A virtual gate registers the first car. A second car approaches from the other side." decoding="async" height="720" loading="lazy" src="apps/traffic.png" width="1280"/></picture><strong>Count vehicles by lane →</strong><span>Watch the centre of each car cross the gate. Count both directions.</span></a>
 <div class="work">
 <a aria-label="Try 3 rows of CSV for traffic counting" href="checks/lane-counts.html#first-csv"><b>Try 3 rows</b> <em>CSV</em></a>
 <a href="cases/two-lane-vehicle-counts.html"><b>Inspect a missed pass</b> <em>Norfair</em></a>
 </div>
 </article>
 <article aria-label="Time a zone visit" class="task">
-<a class="play-task" href="apps/zone-dwell-time.html"><picture><source srcset="apps/show/safety.webp" type="image/webp"/><img alt="A simulated track has spent three seconds in the zone. One event was recorded." decoding="async" height="720" loading="lazy" src="apps/safety.png" width="1280"/></picture><strong>Time a zone visit →</strong><span>Set a time limit and check exactly when a visit becomes an event.</span></a>
+<a class="play-task" href="apps/zone-dwell-time.html#t=5.0&amp;p=3"><picture><source srcset="apps/show/safety.webp" type="image/webp"/><img alt="A simulated track has spent three seconds in the zone. One event was recorded." decoding="async" height="720" loading="lazy" src="apps/safety.png" width="1280"/></picture><strong>Time a zone visit →</strong><span>Set a time limit and check exactly when a visit becomes an event.</span></a>
 <div class="work">
 <a aria-label="Try 5 rows of CSV for zone dwell time" href="checks/zone-events.html#first-csv"><b>Try 5 rows</b> <em>CSV</em></a>
 <a href="cases/zone-dwell-events.html"><b>Test the zone edge</b> <em>GeoPandas</em></a>
